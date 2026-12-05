@@ -1,0 +1,209 @@
+@import "./tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--text);
+  scrollbar-color: var(--border-strong) transparent;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--anchor-offset);
+}
+
+/* The header is a single sticky row at every width (mobile menu), so the anchor offset always applies.
+   Very short viewports let the header scroll away (Header.module.css). */
+@media (max-height: 30rem) {
+  html { scroll-padding-top: var(--space-4); }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-display);
+  text-rendering: optimizeLegibility;
+  text-wrap: balance;
+  margin: 0;
+}
+
+p { margin: 0; text-wrap: pretty; }
+
+img, svg, video { max-width: 100%; height: auto; display: block; }
+
+/* Dark theme: tone photos down a touch, never invert. */
+img, video { filter: var(--image-filter); }
+
+a {
+  color: inherit;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.2em;
+  transition: color var(--dur-fast) var(--ease-out), text-decoration-color var(--dur-fast) var(--ease-out);
+}
+/* Body links: accent underline on hover (lime on dark, deep lime on ivory so the line stays visible). */
+a:hover { text-decoration-color: var(--accent-text); text-decoration-thickness: 0.15em; text-underline-offset: 0.15em; }
+
+/* One focus treatment everywhere: 2px ring, 3px offset. */
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+::selection { background: var(--accent); color: var(--accent-ink); }
+
+.container {
+  width: 100%;
+  max-width: calc(var(--width-content) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: -4rem;
+  z-index: 100;
+  padding: var(--space-3) var(--space-4);
+  background: var(--text);
+  color: var(--bg);
+  border-radius: var(--radius-sm);
+}
+.skip-link:focus { top: var(--space-4); }
+
+.text-link { font-weight: 500; }
+
+/* Native controls follow the theme. Autofill is neutralised so Chrome never paints yellow or blue. */
+input, textarea, select { color-scheme: inherit; caret-color: var(--text); accent-color: var(--accent-text); }
+::placeholder { color: var(--text-muted); opacity: 1; }
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px var(--surface) inset;
+  -webkit-text-fill-color: var(--text);
+  caret-color: var(--text);
+  transition: background-color 9999s ease-out;
+}
+
+/* Mono technical labels. */
+.mono { font-family: var(--font-mono); letter-spacing: 0.04em; }
+
+[data-nojs-only] { display: none; }
+
+/* Inverse tone: graphite in light mode, lifted charcoal in dark mode. Rebinds every token a
+   descendant may read so text, links, buttons, borders and focus rings stay AA inside. */
+[data-tone="inverse"] {
+  --bg: var(--inverse-bg);
+  --surface: var(--inverse-surface);
+  --surface-2: var(--inverse-surface);
+  --text: var(--text-on-inverse);
+  --text-muted: var(--text-muted-on-inverse);
+  --border: var(--border-on-inverse);
+  --border-ui: var(--border-ui-on-inverse);
+  --accent-text: var(--accent);
+  --focus-ring: var(--accent);
+  --wipe-bg: var(--text-on-inverse);
+  --wipe-ink: var(--inverse-bg);
+  --image-filter: none;
+  --color-canvas: var(--inverse-bg);
+  --color-surface: var(--inverse-surface);
+  --color-raised: var(--inverse-surface);
+  --color-sunk: var(--inverse-surface);
+  --color-ink: var(--text-on-inverse);
+  --color-ink-muted: var(--text-muted-on-inverse);
+  --color-line: var(--border-ui-on-inverse);
+  --color-line-soft: var(--border-on-inverse);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--text-on-inverse);
+  --color-focus: var(--accent);
+  --color-focus-offset: var(--inverse-bg);
+  --color-band-bg: var(--inverse-bg);
+  color-scheme: dark;
+  background: var(--inverse-bg);
+  color: var(--text-on-inverse);
+}
+
+/* Page transition: a light rise on <main> content (route change remounts template.tsx). */
+@keyframes fp-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes fp-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+.page-enter {
+  animation: fp-enter 350ms var(--ease-out) both;
+}
+
+/* Theme switch fallback (no View Transitions): colour-only, short. Class is toggled by ThemeToggle. */
+.theme-fade,
+.theme-fade *,
+.theme-fade *::before,
+.theme-fade *::after {
+  transition: background-color 150ms linear, color 150ms linear, border-color 150ms linear !important;
+}
+
+/* View Transitions: the circular reveal is driven from ThemeToggle via clip-path. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+
+/* Motion layer kill switch: <html data-motion="off"> (set from NEXT_PUBLIC_MOTION=off). */
+:root[data-motion="off"] *,
+:root[data-motion="off"] *::before,
+:root[data-motion="off"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-delay: 0ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0ms !important;
+}
+
+/* Reduced motion, applied globally: no smooth scroll, parallax, marquees or large movement. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}

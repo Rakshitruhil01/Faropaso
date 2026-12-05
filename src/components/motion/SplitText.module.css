@@ -1,0 +1,28 @@
+.word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* room for descenders so the mask never clips glyphs */
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.inner { display: inline-block; }
+
+@keyframes rise {
+  from { transform: translateY(105%); }
+  to { transform: none; }
+}
+
+:global([data-js="true"]) .load .inner {
+  animation: rise 900ms var(--ease-out) both;
+  animation-delay: calc(var(--i) * 80ms + var(--split-delay, 0ms));
+}
+
+.view .inner { transition: transform 900ms var(--ease-out) calc(var(--i) * 80ms + var(--split-delay, 0ms)); }
+.view[data-state="pending"] .inner { transform: translateY(105%); }
+.view[data-state="shown"] .inner { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  :global([data-js="true"]) .load .inner { animation: none; }
+  .view[data-state="pending"] .inner { transform: none; }
+}

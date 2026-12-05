@@ -1,0 +1,15 @@
+.section {
+  padding-block: var(--space-9);
+  background: var(--bg);
+  color: var(--text);
+}
+.canvas { background: var(--bg); }
+.raised {
+  background: var(--surface);
+  border-block: 1px solid var(--border);
+}
+.sunk { background: var(--surface-2); }
+
+/* Inverse tone (graphite / lifted charcoal) is applied by [data-tone="inverse"] in globals.css. */
+.band,
+.accent { border-block: 1px solid var(--border-on-inverse); }

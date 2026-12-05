@@ -1,0 +1,38 @@
+/* Visible by default. Only [data-state="pending"] (set after hydration, below the fold) hides. */
+.reveal {
+  transition: opacity var(--dur-slow) var(--ease-out) var(--reveal-delay, 0ms),
+    transform var(--dur-slow) var(--ease-out) var(--reveal-delay, 0ms);
+}
+.reveal[data-state="pending"] {
+  opacity: 0;
+  transform: translateY(1.5rem);
+}
+.reveal[data-state="shown"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Clip-path reveal: the box wipes open from the bottom, content settles from a 1.15 zoom. */
+.reveal[data-variant="clip"] {
+  transition: clip-path 1000ms var(--ease-in-out) var(--reveal-delay, 0ms);
+  clip-path: inset(-2rem);
+}
+.reveal[data-variant="clip"] > * {
+  transition: transform 1000ms var(--ease-out) var(--reveal-delay, 0ms);
+}
+.reveal[data-variant="clip"][data-state="pending"] {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(100% -2rem -2rem -2rem);
+}
+.reveal[data-variant="clip"][data-state="pending"] > * { transform: scale(1.15); }
+.reveal[data-variant="clip"][data-state="shown"] > * { transform: none; }
+
+@media (prefers-reduced-motion: reduce), print {
+  .reveal[data-state="pending"] {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal[data-variant="clip"][data-state="pending"] { clip-path: inset(-2rem); }
+  .reveal[data-variant="clip"][data-state="pending"] > * { transform: none; }
+}

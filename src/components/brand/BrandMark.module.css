@@ -1,0 +1,4 @@
+.mark { flex: none; display: block; }
+.tower, .steps { fill: currentColor; }
+.lantern { fill: var(--accent); stroke: currentColor; stroke-width: 1; }
+.beam { fill: var(--accent-text); opacity: 0.4; }

@@ -1,0 +1,60 @@
+.toggle {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-btn);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+@media (hover: hover) {
+  .toggle:hover { background: color-mix(in srgb, var(--text) 8%, transparent); border-color: var(--border); }
+}
+
+.icons { position: relative; width: 1.25rem; height: 1.25rem; }
+.icon {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: rotate(-60deg) scale(0.5);
+  transition: opacity var(--dur-fast) var(--ease-out), transform 300ms var(--ease-out);
+}
+.toggle[data-pref="light"] .sun,
+.toggle[data-pref="dark"] .moon,
+.toggle[data-pref="system"] .system { opacity: 1; transform: none; }
+.toggle[data-pref="dark"] .sun,
+.toggle[data-pref="system"] .sun { transform: rotate(60deg) scale(0.5); }
+
+/* Mono tooltip: THEME / SYSTEM */
+.tip {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  right: 0;
+  z-index: 5;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-sm);
+  background: var(--inverse-bg);
+  color: var(--text-on-inverse);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+.up .tip { top: auto; bottom: calc(100% + 0.35rem); transform: translateY(4px); }
+.toggle:focus-visible .tip { opacity: 1; transform: none; }
+@media (hover: hover) {
+  .toggle:hover .tip { opacity: 1; transform: none; }
+}
+
+@media (forced-colors: active) {
+  .toggle { border-color: ButtonText; }
+}

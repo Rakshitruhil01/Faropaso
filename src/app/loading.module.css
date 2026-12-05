@@ -1,0 +1,21 @@
+.wrap {
+  padding-block: var(--space-8) var(--space-9);
+  display: grid;
+  gap: var(--space-4);
+}
+.bar,
+.card {
+  background: var(--color-sunk);
+  border-radius: var(--radius-md);
+  animation: fp-pulse 1.4s var(--ease) infinite;
+}
+.eyebrow { width: 9rem; height: 1rem; border-radius: var(--radius-pill); }
+.title { width: min(36rem, 90%); height: 3rem; }
+.lead { width: min(28rem, 75%); height: 1.5rem; }
+.grid {
+  margin-top: var(--space-5);
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+.card { height: 14rem; border-radius: var(--radius-lg); }

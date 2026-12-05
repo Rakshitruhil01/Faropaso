@@ -1,0 +1,18 @@
+node_modules
+.next
+out
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+
+# data and Next.js
+.data/
+/coverage
+npm-debug.log*
+.DS_Store
+*.log
+.turbo
+
+.next-*/

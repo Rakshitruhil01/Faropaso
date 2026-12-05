@@ -1,0 +1,157 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  border-bottom: 1px solid transparent;
+  transition: transform var(--dur-base) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.header[data-scrolled="true"] { border-bottom-color: var(--border); background: var(--bg); }
+.header[data-hidden="true"] { transform: translateY(-100%); }
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: var(--header-height);
+  padding-block: var(--space-2);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  letter-spacing: var(--tracking-display);
+  text-decoration: none;
+  transform-origin: left center;
+  transition: transform var(--duration) var(--ease);
+}
+.wordmark:hover { color: var(--text); }
+.header[data-scrolled="true"] .wordmark { transform: scale(0.94); }
+
+.actions { display: flex; align-items: center; gap: var(--space-2); }
+
+.menuButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border-ui);
+  border-radius: var(--radius-btn);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+@media (hover: hover) {
+  .menuButton:hover { background: color-mix(in srgb, var(--text) 8%, transparent); }
+}
+
+/* Menu icon: two bars that cross when open. */
+.menuIcon { position: relative; width: 1.125rem; height: 0.75rem; flex: none; }
+.menuIcon::before,
+.menuIcon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% - 1px);
+  height: 2px;
+  background: currentColor;
+  border-radius: 1px;
+  transition: transform var(--duration) var(--ease);
+}
+.menuIcon::before { transform: translateY(-4px); }
+.menuIcon::after { transform: translateY(4px); }
+.header[data-open="true"] .menuIcon::before { transform: translateY(0) rotate(45deg); }
+.header[data-open="true"] .menuIcon::after { transform: translateY(0) rotate(-45deg); }
+
+.list { position: relative; display: flex; gap: var(--space-2) var(--space-5); list-style: none; margin: 0; padding: 0; }
+.list a {
+  display: inline-block;
+  padding-block: var(--space-2);
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: color var(--duration) var(--ease), border-color var(--duration) var(--ease);
+}
+.list a:hover { text-decoration: underline; }
+/* Current section/page: underline plus weight, not colour alone. */
+.list a.current { border-bottom-color: var(--accent-text); font-weight: 600; }
+.indicatorItem { display: none; }
+.themeMobile { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--border); }
+.themeLabel { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.themeDesktop { display: none; }
+
+/* Mobile and 200% zoom: a single row; links live in a menu panel under the bar. */
+@media (max-width: 47.99rem) {
+  .nav {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: calc(100dvh - var(--header-height));
+    overflow-y: auto;
+    padding: var(--space-4) var(--gutter) var(--space-5);
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+    opacity: 0;
+    transform: translateY(-0.5rem);
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity var(--duration-med) var(--ease), transform var(--duration-med) var(--ease), visibility 0s linear var(--duration-med);
+  }
+  .header[data-open="true"] .nav {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity var(--duration-med) var(--ease), transform var(--duration-med) var(--ease), visibility 0s linear 0s;
+  }
+  .list { flex-direction: column; gap: 0; margin-bottom: var(--space-4); }
+  .list a { display: block; padding-block: var(--space-3); font-size: var(--text-lg); }
+  .cta { display: flex; width: 100%; }
+}
+
+@media (min-width: 48rem) {
+  .menuButton { display: none; }
+  .themeMobile { display: none; }
+  .themeDesktop { display: inline-grid; }
+  /* Desktop: one lime underline slides between links (transform only). */
+  .list a { border-bottom-color: transparent !important; }
+  .indicatorItem { display: block; position: absolute; left: 0; bottom: 0; width: 100px; height: 2px; pointer-events: none; }
+  .indicator {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--accent-text);
+    transform-origin: left center;
+    transform: translateX(var(--ind-x, 0px)) scaleX(var(--ind-w, 0));
+    opacity: var(--ind-o, 0);
+    transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-fast) linear;
+  }
+  .nav { display: flex; align-items: center; gap: var(--space-5); order: 2; margin-left: auto; }
+  .actions { order: 3; }
+}
+
+/* Very short viewports (landscape phones, 200% zoom on small screens): a sticky bar would
+   cover too much of the page, so it scrolls away. */
+@media (max-height: 30rem) {
+  .header { position: relative; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wordmark, .menuIcon::before, .menuIcon::after, .nav, .header, .indicator { transition: none; }
+}
