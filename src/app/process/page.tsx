@@ -13,7 +13,7 @@ export default function ProcessPage() {
       <PageHeader eyebrow="Process" title={processPage.title} lead={processPage.lead} />
       <Process />
       <EstimatorSection />
-      <PageCta />
+      <PageCta label="Plan your build" />
     </>
   );
 }
