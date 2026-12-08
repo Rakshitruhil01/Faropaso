@@ -1,4 +1,4 @@
-﻿import { JsonLd, organizationJsonLd } from "@/lib/seo";
+import { JsonLd, organizationJsonLd } from "@/lib/seo";
 import { Hero } from "@/components/hero";
 import { Process } from "@/components/process";
 import { Team } from "@/components/team";
@@ -12,7 +12,7 @@ export default function Home() {
     <>
       <JsonLd data={organizationJsonLd()} />
       <Hero />
-      <Process />
+      <Process scene />
       <Team />
       <Faq items={faqItems.slice(0, 6)} moreHref="/faq" />
       <TalkClose />

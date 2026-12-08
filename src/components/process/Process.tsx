@@ -2,15 +2,39 @@ import { stockMedia } from "@/content";
 import { Photo } from "@/components/media";
 import { Eyebrow, Reveal, Section } from "@/components/ui";
 import { processCopy } from "@/content/team";
+import { ProcessScene } from "./ProcessScene";
 import styles from "./Process.module.css";
 
 /**
  * Process flow section (id="process"). Sticky overview + timing on the left,
  * connected 01-05 vertical customer journey on the right.
  */
-export function Process() {
+export function Process({ scene = false }: { scene?: boolean }) {
   const { timing } = processCopy;
-  return (
+  if (scene) {
+    return (
+      <Section variant="band" id={processCopy.id} labelledBy="process-title">
+        <ProcessScene
+          eyebrow={processCopy.eyebrow}
+          title={processCopy.title}
+          steps={processCopy.steps}
+        />
+        <div className={styles.sceneTiming}>
+          <h3 className={styles.timingTitle}>{timing.title}</h3>
+          <dl className={styles.timingList}>
+            {timing.items.map((it) => (
+              <div key={it.label} className={styles.timingItem}>
+                <dt>{it.label}</dt>
+                <dd>{it.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className={styles.timingNote}>{timing.note}</p>
+        </div>
+      </Section>
+    );
+  }
+return (
     <Section variant="band" id={processCopy.id} labelledBy="process-title">
       <div className={styles.layout}>
         <div className={styles.aside}>
