@@ -21,7 +21,7 @@ export const site = {
     emailApproved: false,
   },
   cta: {
-    label: "Start your launch",
+    label: "Start your brief",
     href: "/talk",
   },
   secondaryCta: {

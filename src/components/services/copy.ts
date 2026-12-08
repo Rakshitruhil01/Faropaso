@@ -10,19 +10,19 @@ export const servicesCopy = {
     estimateFactors: "What changes the estimate",
     exclusions: "Not included",
   },
-  cta: "Get this built",
+  cta: "Request a build",
   /**
    * Brief deep links. The enquiry form (task 005) reads `?type=` from the query string
    * and the target is the talk page: /talk?type=<enquiryType>
    */
   briefLinks: {
     figma: {
-      label: "Have a Figma file?",
+      label: "Share your design",
       hint: "Agency implementation",
       type: "agency-implementation",
     },
     launch: {
-      label: "Planning a launch?",
+      label: "Plan your launch",
       hint: "Launch brief",
       type: "founder-launch",
     },

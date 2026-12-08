@@ -47,8 +47,8 @@ export const serviceUi = {
   exclusions: "Not included",
   pricing: "We do not publish prices. After you send a brief we review the scope and reply with the next step.",
   noDesign: "No finished design yet? Send the brief anyway and we will start with discovery.",
-  cta: "Get this built",
-  other: "See the other service",
+  cta: "Request a build",
+  other: "Explore",
 };
 
 export const processPage = {
@@ -236,7 +236,7 @@ export const errorPages = {
     body: "The page failed to load. Try again, or go back home.",
     retry: "Try again",
   },
-  home: "Back to home",
+  home: "Go home",
   brief: "Start your brief",
 };
 

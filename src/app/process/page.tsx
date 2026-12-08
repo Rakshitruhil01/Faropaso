@@ -25,7 +25,7 @@ export default function ProcessPage() {
       </header>
       <Process />
       <EstimatorSection />
-      <PageCta />
+      <PageCta label="Plan your build" />
     </>
   );
 }

@@ -17,7 +17,7 @@ export function Faq({ items = faqItems, headingLevel = 2, moreHref, bare = false
           <Heading id="faq-title" className={styles.title}>{faqCopy.title}</Heading>
           <p className={styles.lead}>{faqCopy.intro}</p>
           {moreHref && items.length < faqItems.length && (
-            <Link className="text-link" href={moreHref}>Read all {faqItems.length} answers</Link>
+            <Link className="text-link" href={moreHref}>Read all FAQs</Link>
           )}
         </Reveal>
         )}

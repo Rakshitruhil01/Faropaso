@@ -67,8 +67,8 @@ export const enquiryContent = {
     copy: "Copy email address",
     copied: "Email address copied.",
     copyFailed: "Couldn’t copy. Select the address above instead.",
-    workCta: "See the work",
-    homeCta: "Back to the studio",
+    workCta: "Explore our work",
+    homeCta: "Visit the studio",
   },
   failureFallback: "You can also email us directly:",
 } as const;
