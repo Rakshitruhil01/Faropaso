@@ -20,7 +20,7 @@ export default function ProcessPage() {
           <p>{processPage.lead}</p>
         </div>
         <div className={styles.preview}>
-          <HeroVisual fallback={<DemoStage />} label="Tidemark sample shown on a laptop and phone" />
+          <HeroVisual fallback={<DemoStage />} label="Brief, build and launch panels turn to reveal the Tidemark sample website as you scroll." />
         </div>
       </header>
       <Process />

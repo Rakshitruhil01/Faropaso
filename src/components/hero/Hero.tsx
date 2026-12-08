@@ -41,7 +41,7 @@ export function Hero() {
               <Media item={mobile} priority frame="phone" sizes="(min-width: 64rem) 12rem, 40vw" className={styles.realPhone} />
             </div>
           ) : (
-            <HeroVisual fallback={<DemoStage />} label={heroContent.visualLabel} />
+            <HeroVisual fallback={<DemoStage />} label="Three printed panels turn to reveal a Tidemark sample website as you scroll." />
           )}
         </div>
       </div>

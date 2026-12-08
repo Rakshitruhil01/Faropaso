@@ -76,32 +76,36 @@
 }
 
 
-/* 3D hero scene (wide screens with WebGL). The canvas fills this box; the glow sits behind it. */
+/* The printed folio sits inside a neutral studio with a restrained lime bounce. */
 .scene {
   position: relative;
   width: 100%;
-  aspect-ratio: 1 / 0.95;
+  aspect-ratio: 1.36;
   isolation: isolate;
+  overflow: hidden;
+  color: #e4e8db;
+  border: 1px solid #43483e;
+  border-radius: var(--radius-lg);
+  background: radial-gradient(ellipse at 55% 23%, #485044 0, #30382e 32%, #1b211c 68%, #141814);
 }
 .scene::before {
   content: "";
   position: absolute;
-  z-index: -1;
-  inset: 12% 8%;
+  inset: 65% 15% 21%;
+  background: #080b08;
+  filter: blur(15px);
   border-radius: 50%;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 38%, transparent), transparent);
-  filter: blur(18px);
 }
-
-.scene {
-  overflow: hidden;
-  border: 1px solid var(--color-line-soft);
-  border-radius: var(--radius-lg);
-  background: radial-gradient(ellipse at 38% 34%, #485342, #262e29 54%, #161816 90%);
+.folio { position: absolute; inset: 0 0 7%; }
+.folio canvas { display: block; width: 100%; height: 100%; }
+.caption {
+  position: absolute;
+  inset: auto 5% 5%;
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  font: 500 0.8rem/1.2 var(--font-mono, monospace);
+  pointer-events: none;
 }
-.scene::before {
-  inset: auto 14% 15%;
-  height: 9%;
-  background: #0c100e;
-  filter: blur(14px);
-}
+.caption i { position: absolute; bottom: 0; width: 100%; height: 1px; background: #697465; }
+.caption i span { display: block; height: 100%; background: #ccff65; transform-origin: left; transform: scaleX(0); }
