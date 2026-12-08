@@ -17,66 +17,42 @@ function pill(c: Ctx, x: number, y: number, w: number, h: number, fill: string, 
   c.fill();
 }
 
-/** A tiny landing page, drawn in code. `s` is a scale so one drawing serves phone and desktop. */
-function drawPage(c: Ctx, w: number, h: number, scroll: number, wide: boolean) {
-  const s = w / (wide ? 960 : 390);
-  c.save();
-  c.scale(s, s);
-  const W = w / s;
-  const H = h / s;
+/** Tidemark is a self-initiated demo. Both devices show the same planning board. */
+function drawPage(c: Ctx, w: number, h: number, progress: number, wide: boolean) {
   c.fillStyle = CREAM;
-  c.fillRect(0, 0, W, H);
-  const pad = wide ? 56 : 24;
-  const loop = wide ? 900 : 1100;
-  const y0 = -((scroll * 60) % loop);
-  for (let k = 0; k < 2; k++) {
-    c.save();
-    c.translate(0, y0 + k * loop);
-    // nav
-    pill(c, pad, 22, 70, 14, INK, 4);
-    if (wide) { pill(c, W - pad - 250, 24, 40, 10, "#9a9a92"); pill(c, W - pad - 190, 24, 40, 10, "#9a9a92"); pill(c, W - pad - 130, 16, 130, 26, LIME); }
-    else pill(c, W - pad - 20, 22, 20, 14, INK, 4);
-    // hero
-    const hw = wide ? 430 : W - 2 * pad;
-    pill(c, pad, wide ? 100 : 80, hw, wide ? 30 : 26, INK, 8);
-    pill(c, pad, wide ? 142 : 116, hw * 0.78, wide ? 30 : 26, INK, 8);
-    pill(c, pad, wide ? 196 : 160, hw * 0.9, 9, "#b5b5ad");
-    pill(c, pad, wide ? 214 : 176, hw * 0.65, 9, "#b5b5ad");
-    pill(c, pad, wide ? 250 : 208, 150, 38, LIME);
-    pill(c, pad + 160, wide ? 250 : 208, 110, 38, "#e4e2da");
-    if (wide) {
-      // hero picture
-      c.fillStyle = INK; c.beginPath(); c.roundRect(W - pad - 330, 90, 330, 220, 18); c.fill();
-      pill(c, W - pad - 312, 108, 120, 12, LIME);
-      pill(c, W - pad - 312, 134, 250, 8, "#5a5c58");
-      pill(c, W - pad - 312, 150, 200, 8, "#5a5c58");
-      for (let i = 0; i < 3; i++) { c.fillStyle = "#2b2e2a"; c.beginPath(); c.roundRect(W - pad - 312 + i * 100, 190, 90, 96, 10); c.fill(); }
-    } else {
-      c.fillStyle = INK; c.beginPath(); c.roundRect(pad, 270, W - 2 * pad, 190, 16); c.fill();
-      pill(c, pad + 16, 288, 90, 10, LIME);
-      pill(c, pad + 16, 310, W - 2 * pad - 60, 8, "#5a5c58");
-      for (let i = 0; i < 2; i++) { c.fillStyle = "#2b2e2a"; c.beginPath(); c.roundRect(pad + 16 + i * ((W - 2 * pad - 48) / 2 + 16), 350, (W - 2 * pad - 48) / 2, 90, 10); c.fill(); }
-    }
-    // feature cards
-    const cy = wide ? 350 : 500;
-    const n = wide ? 3 : 2;
-    const cw = (W - 2 * pad - (n - 1) * 16) / n;
-    for (let i = 0; i < n; i++) {
-      c.fillStyle = "#fff"; c.strokeStyle = "#dedcd3"; c.lineWidth = 1.5;
-      c.beginPath(); c.roundRect(pad + i * (cw + 16), cy, cw, wide ? 150 : 130, 14); c.fill(); c.stroke();
-      c.fillStyle = LIME; c.beginPath(); c.arc(pad + i * (cw + 16) + 26, cy + 30, 12, 0, Math.PI * 2); c.fill();
-      pill(c, pad + i * (cw + 16) + 16, cy + 58, cw * 0.6, 9, INK, 4);
-      pill(c, pad + i * (cw + 16) + 16, cy + 76, cw * 0.8, 7, "#b5b5ad");
-      pill(c, pad + i * (cw + 16) + 16, cy + 90, cw * 0.5, 7, "#b5b5ad");
-    }
-    // signup band
-    const by = wide ? 540 : 660;
-    c.fillStyle = INK; c.beginPath(); c.roundRect(pad, by, W - 2 * pad, wide ? 110 : 120, 18); c.fill();
-    pill(c, pad + 24, by + 28, wide ? 220 : 150, 14, "#f5f3ee", 5);
-    pill(c, pad + 24, by + 54, wide ? 160 : 110, 8, "#8d8f8a");
-    pill(c, W - pad - (wide ? 150 : 110) - 16, by + (wide ? 36 : 70), wide ? 150 : 110, 38, LIME);
-    c.restore();
+  c.fillRect(0, 0, w, h);
+  c.save();
+  c.translate(0, -Math.round(progress * (wide ? 135 : 170)));
+  const pad = wide ? 42 : 24;
+  function text(value: string, x: number, y: number, size: number, color = INK, bold = false) {
+    c.fillStyle = color;
+    c.font = `${bold ? 650 : 450} ${size}px Arial, sans-serif`;
+    c.fillText(value, x, y);
   }
+  text("Tidemark", pad, 58, 29, INK, true);
+  text("Sample", w - pad - 69, 55, 18, "#525a52");
+  text("Plan the week", pad, 160, wide ? 65 : 47, INK, true);
+  text("in one calm view.", pad, wide ? 232 : 217, wide ? 65 : 43, INK, true);
+  pill(c, pad, 259, 164, 49, LIME);
+  text("Start planning", pad + 18, 290, 20, INK, true);
+  const boardX = wide ? 576 : pad;
+  const boardY = wide ? 102 : 347;
+  const boardW = w - pad - boardX;
+  pill(c, boardX, boardY, boardW, 250, "#25332e", 16);
+  text("THIS WEEK", boardX + 20, boardY + 37, 17, LIME, true);
+  ["Draft launch brief", "Review pricing page", "Send launch invites"].forEach((task, i) => {
+    const y = boardY + 61 + i * 58;
+    pill(c, boardX + 16, y, boardW - 32, 47, "#384a42", 8);
+    text(i === 0 ? "✓" : "○", boardX + 28, y + 30, 20, LIME);
+    text(task, boardX + 59, y + 30, 19, CREAM);
+  });
+  const sectionY = wide ? 416 : 662;
+  text("Your weekly rhythm", pad, sectionY, 32, INK, true);
+  ["Add your work", "Arrange the week", "Review on Friday"].forEach((label, i) => {
+    const y = sectionY + 22 + i * 62;
+    pill(c, pad, y, w - pad * 2, 54, "#e4e8dd", 8);
+    text(label, pad + 18, y + 35, 22);
+  });
   c.restore();
 }
 
@@ -96,7 +72,7 @@ function makeScreen(w: number, h: number, wide: boolean) {
  * A phone and a browser window showing a small landing page, floating with lime light.
  * It follows the pointer and the page scroll. Decorative: the parent carries the label.
  */
-export default function HeroScene({ onReady }: { onReady?: () => void }) {
+export default function HeroScene({ onUnavailable }: { onUnavailable: () => void }) {
   const host = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -108,6 +84,7 @@ export default function HeroScene({ onReady }: { onReady?: () => void }) {
     try {
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
     } catch {
+      onUnavailable();
       return;
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -175,18 +152,27 @@ export default function HeroScene({ onReady }: { onReady?: () => void }) {
     phone.rotation.set(0, -0.28, 0.04);
     rig.add(phone);
 
-    // Floating lime pieces
-    const bits: THREE.Mesh[] = [];
-    const limeMat = track(new THREE.MeshStandardMaterial({ color: LIME, roughness: 0.3, metalness: 0.1, emissive: LIME, emissiveIntensity: 0.25 }));
-    const bitGeo = [track(new THREE.IcosahedronGeometry(0.16, 0)), track(new RoundedBoxGeometry(0.28, 0.28, 0.28, 3, 0.07)), track(new THREE.TorusGeometry(0.15, 0.05, 12, 24))];
-    const spots: [number, number, number][] = [[-2.9, 1.7, 0.6], [2.9, 1.9, -0.2], [0.2, -2.0, 1.4], [-2.6, -1.6, 0.9], [3.2, -0.2, 0.4]];
-    spots.forEach((p, i) => {
-      const m = new THREE.Mesh(bitGeo[i % 3], limeMat);
-      m.position.set(...p);
-      rig.add(m);
-      bits.push(m);
-    });
-
+    const rim = new THREE.DirectionalLight(0xc7deff, 2);
+    rim.position.set(-4, 3, -2);
+    scene.add(rim);
+    const hinge = new THREE.Mesh(track(new RoundedBoxGeometry(4.85, 0.105, 1.72, 4, 0.05)), bodyMat);
+    hinge.position.set(0, -1.59, 0.76);
+    browser.add(hinge);
+    const keys = new THREE.Group();
+    const keyGeo = track(new RoundedBoxGeometry(0.24, 0.023, 0.17, 1, 0.012));
+    const keyMaterial = track(new THREE.MeshStandardMaterial({ color: "#424844" }));
+    const keyboard = new THREE.InstancedMesh(keyGeo, keyMaterial, 48);
+    for (let i = 0; i < 48; i++) {
+      keyboard.setMatrixAt(i, new THREE.Matrix4().makeTranslation((i % 12 - 5.5) * 0.31, -1.52, 0.27 + Math.floor(i / 12) * 0.22));
+    }
+    keys.add(keyboard);
+    browser.add(keys);
+    track(keyboard);
+    let raf = 0;
+    let visible = true;
+    function invalidate() {
+      if (!raf && visible && !document.hidden) raf = requestAnimationFrame(drawFrame);
+    }
     const resize = () => {
       const w = el.clientWidth || 1;
       const h = el.clientHeight || 1;
@@ -195,6 +181,7 @@ export default function HeroScene({ onReady }: { onReady?: () => void }) {
       // keep the whole composition in frame on narrow boxes
       camera.position.z = camera.aspect < 1.15 ? 12.5 * (1.15 / camera.aspect) ** 0.9 : 12.5;
       camera.updateProjectionMatrix();
+      invalidate();
     };
     resize();
     const ro = new ResizeObserver(resize);
@@ -203,59 +190,57 @@ export default function HeroScene({ onReady }: { onReady?: () => void }) {
     const target = { x: 0, y: 0 };
     const cur = { x: 0, y: 0 };
     const onMove = (e: PointerEvent) => {
+      invalidate();
       const r = el.getBoundingClientRect();
       target.x = ((e.clientX - r.left) / r.width - 0.5) * 2;
       target.y = ((e.clientY - r.top) / r.height - 0.5) * 2;
     };
-    if (!reduce) window.addEventListener("pointermove", onMove, { passive: true });
+    const resetPointer = () => { target.x = 0; target.y = 0; invalidate(); };
+    if (!reduce) el.addEventListener("pointermove", onMove, { passive: true });
+    el.addEventListener("pointerleave", resetPointer);
 
-    let visible = true;
-    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; invalidate(); });
     io.observe(el);
 
-    const clock = new THREE.Clock();
-    let raf = 0;
-    const frame_ = () => {
-      raf = requestAnimationFrame(frame_);
-      if (!visible) return;
-      const t = clock.getElapsedTime();
-      cur.x += (target.x - cur.x) * 0.06;
-      cur.y += (target.y - cur.y) * 0.06;
-      const sy = Math.min(window.scrollY / 700, 1);
-      rig.rotation.y = cur.x * 0.35 - sy * 0.35;
-      rig.rotation.x = cur.y * 0.18 + sy * 0.1;
-      rig.position.y = Math.sin(t * 0.9) * 0.08;
-      phone.position.y = -0.35 + Math.sin(t * 1.2 + 1) * 0.1;
-      browser.position.y = 0.25 + Math.sin(t * 0.8) * 0.07;
-      bits.forEach((b, i) => {
-        b.rotation.x = t * (0.5 + i * 0.12);
-        b.rotation.y = t * (0.7 - i * 0.08);
-        b.position.y += Math.sin(t + i) * 0.0015;
-      });
-      phoneScreen.draw(t);
-      deskScreen.draw(t * 0.7);
+    let previousScreen = -1;
+    function drawFrame() {
+      raf = 0;
+      if (!visible || document.hidden) return;
+      const rect = el!.getBoundingClientRect();
+      const progress = reduce ? 0 : THREE.MathUtils.clamp((window.innerHeight * 0.12 - rect.top) / rect.height, 0, 1);
+      cur.x += (target.x - cur.x) * 0.09;
+      cur.y += (target.y - cur.y) * 0.09;
+      rig.rotation.set(0.12 + cur.y * 0.1, cur.x * 0.17 - progress * 0.19, -0.02);
+      browser.rotation.x = 0.08 + progress * 0.08;
+      phone.position.set(1.55 + progress * 0.26, -0.31 + progress * 0.44, 0.9);
+      const screen = Math.round(progress * 60);
+      if (screen !== previousScreen) {
+        deskScreen.draw(screen / 60);
+        phoneScreen.draw(screen / 60);
+        previousScreen = screen;
+      }
       renderer.render(scene, camera);
-    };
-
-    if (reduce) {
-      phoneScreen.draw(0.4);
-      deskScreen.draw(0.4);
-      renderer.render(scene, camera);
-    } else {
-      frame_();
+      if (Math.abs(target.x - cur.x) + Math.abs(target.y - cur.y) > 0.004) invalidate();
     }
-    onReady?.();
+    window.addEventListener("scroll", invalidate, { passive: true });
+    document.addEventListener("visibilitychange", invalidate);
+    invalidate();
+    renderer.domElement.addEventListener("webglcontextlost", onUnavailable);
 
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("scroll", invalidate);
+      document.removeEventListener("visibilitychange", invalidate);
+      el.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerleave", resetPointer);
       ro.disconnect();
       io.disconnect();
       disposables.forEach((d) => d.dispose());
+      renderer.domElement.removeEventListener("webglcontextlost", onUnavailable);
       renderer.dispose();
       renderer.domElement.remove();
     };
-  }, [onReady]);
+  }, [onUnavailable]);
 
   return <div ref={host} style={{ position: "absolute", inset: 0 }} />;
 }

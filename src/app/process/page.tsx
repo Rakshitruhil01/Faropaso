@@ -1,7 +1,10 @@
 ﻿import { processPage } from "@/content/pages";
 import { Process } from "@/components/process";
 import { EstimatorSection } from "@/components/estimator";
-import { PageHeader } from "../_components/PageHeader";
+import { HeroVisual } from "@/components/hero/HeroVisual";
+import { DemoStage } from "@/components/demo";
+import { Eyebrow } from "@/components/ui";
+import styles from "./processHero.module.css";
 import { PageCta } from "../_components/PageCta";
 import { pageMetadata } from "@/lib/seo";
 
@@ -10,7 +13,16 @@ export const metadata = pageMetadata("/process", processPage.title, processPage.
 export default function ProcessPage() {
   return (
     <>
-      <PageHeader eyebrow="Process" title={processPage.title} lead={processPage.lead} />
+      <header className={`container ${styles.hero}`}>
+        <div className={styles.copy}>
+          <Eyebrow>Process</Eyebrow>
+          <h1>{processPage.title}</h1>
+          <p>{processPage.lead}</p>
+        </div>
+        <div className={styles.preview}>
+          <HeroVisual fallback={<DemoStage />} label="Tidemark sample shown on a laptop and phone" />
+        </div>
+      </header>
       <Process />
       <EstimatorSection />
       <PageCta />

@@ -92,3 +92,16 @@
   background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 38%, transparent), transparent);
   filter: blur(18px);
 }
+
+.scene {
+  overflow: hidden;
+  border: 1px solid var(--color-line-soft);
+  border-radius: var(--radius-lg);
+  background: radial-gradient(ellipse at 38% 34%, #485342, #262e29 54%, #161816 90%);
+}
+.scene::before {
+  inset: auto 14% 15%;
+  height: 9%;
+  background: #0c100e;
+  filter: blur(14px);
+}
