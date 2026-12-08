@@ -21,7 +21,7 @@
 }
 .tab[aria-pressed="true"] { background: var(--color-ink); color: var(--color-canvas); border-color: var(--color-ink); }
 @media (hover: hover) { .tab:hover { border-color: var(--color-ink); } }
-.sampleDot[data-playing="true"] { animation: :global(fp-pulse) 1.6s ease-in-out infinite; }
+.sampleDot[data-playing="true"] { animation: global(fp-pulse) 1.6s ease-in-out infinite; }
 
 /* Devices: desktop behind, tablet front left, phone front right. */
 .devices { position: relative; padding-bottom: calc(24% + 1.75rem); min-width: 0; }

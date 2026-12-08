@@ -78,7 +78,7 @@
   height: 0.5rem;
   border-radius: 50%;
   background: var(--accent-text);
-  animation: :global(fp-pulse) 2.4s ease-in-out infinite;
+  animation: global(fp-pulse) 2.4s ease-in-out infinite;
 }
 .stageFrame { min-width: 0; }
 

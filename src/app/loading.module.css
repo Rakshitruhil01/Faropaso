@@ -7,7 +7,7 @@
 .card {
   background: var(--color-sunk);
   border-radius: var(--radius-md);
-  animation: :global(fp-pulse) 1.4s var(--ease) infinite;
+  animation: global(fp-pulse) 1.4s var(--ease) infinite;
 }
 .eyebrow { width: 9rem; height: 1rem; border-radius: var(--radius-pill); }
 .title { width: min(36rem, 90%); height: 3rem; }
