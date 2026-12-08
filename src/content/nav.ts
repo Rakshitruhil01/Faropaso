@@ -28,10 +28,10 @@ export const navGroups: Record<NavGroup, string> = {
 };
 
 export const navRoutes: NavRoute[] = [
-  { label: "Work", href: "/#work", group: "explore", enabled: true, header: true, sectionId: "work", requiresWork: true },
-  { label: "Services", href: "/#services", group: "explore", enabled: true, header: true, sectionId: "services" },
+  { label: "Work", href: "/work", group: "explore", enabled: true, header: true, requiresWork: true },
+  { label: "Services", href: "/services", group: "explore", enabled: true, header: true },
   { label: "Process", href: "/#process", group: "explore", enabled: true, header: true, sectionId: "process" },
-  { label: "Start a brief", href: "/#brief", group: "explore", enabled: true, sectionId: "brief" },
+  { label: "Start a brief", href: "/talk", group: "explore", enabled: true },
   { label: "Landing pages", href: "/services/saas-landing-pages", group: "services", enabled: true, task: "017" },
   { label: "Launch websites", href: "/services/saas-product-websites", group: "services", enabled: true, task: "017" },
   { label: "How engagements work", href: "/engagement", group: "services", enabled: true, task: "017" },

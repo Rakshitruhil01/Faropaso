@@ -75,6 +75,11 @@ export const work: WorkCase[] = [
 /** UI copy for the work showcase. No claims: all case facts come from the case record. */
 export const workCopy = {
   eyebrow: "Selected work",
+  pageTitle: "One build, reviewed closely.",
+  pageLead: "One example, shown the way we would review it: the task, our contribution, and the page itself.",
+  stageLabel: "Review frame",
+  stageDevices: "Desktop and phone",
+  noteLabels: { audience: "Audience", constraint: "Constraint" },
   deviceLabel: "Device view",
   devices: { desktop: "Desktop", mobile: "Mobile" },
   compareTitle: "Figma to build",

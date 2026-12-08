@@ -31,7 +31,7 @@ export default async function WorkCasePage({ params }: Props) {
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: "Work", path: "/#work" },
+          { name: "Work", path: "/work" },
           { name: c.title, path },
         ])}
       />

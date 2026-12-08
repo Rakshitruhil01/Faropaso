@@ -127,6 +127,7 @@ select:-webkit-autofill {
   --border: var(--border-on-inverse);
   --border-ui: var(--border-ui-on-inverse);
   --accent-text: var(--accent);
+  --danger: #ff8a80; /* the light-theme red fails contrast on graphite */
   --focus-ring: var(--accent);
   --wipe-bg: var(--text-on-inverse);
   --wipe-ink: var(--inverse-bg);

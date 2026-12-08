@@ -2,15 +2,20 @@
 import type { EnquiryType } from "@/lib/enquiry/types";
 
 export const enquiryContent = {
-  heading: "Start your brief",
+  eyebrow: "Start a brief",
+  heading: "Let’s talk",
+  lead: "Name, email, and a few sentences. Anything else can wait.",
+  requiredNote: "Required",
+  submitNote: "We reply by email.",
+  optional: "Optional",
   fallbackPending:
     "Enquiries are not open on this preview yet. The enquiry inbox is still being confirmed.",
   submit: "Send enquiry",
   submitting: "Sending…",
   retry: "Try again",
-  successTitle: "Enquiry received",
+  successTitle: "Welcome. We have your brief.",
   successBody:
-    "Thanks. We’ll review the scope and reply to the email you gave with the next step.",
+    "Thanks for writing. We’ll read it and reply to the email you gave with the next step.",
   failure:
     "We couldn’t send your enquiry, so nothing was received. Your answers are still here. Please try again.",
   rateLimited: "Too many attempts from this connection. Please wait a few minutes and try again.",
@@ -44,6 +49,7 @@ export const enquiryContent = {
   stepLabel: "Step",
   next: "Continue",
   back: "Back",
+  more: "Add a link or a date",
   sendingStatus: "Sending your enquiry…",
   linkFigma: "Figma link recognised.",
   scopeFilled: "Scope summary added from the estimator.",
@@ -61,6 +67,8 @@ export const enquiryContent = {
     copy: "Copy email address",
     copied: "Email address copied.",
     copyFailed: "Couldn’t copy. Select the address above instead.",
+    workCta: "See the work",
+    homeCta: "Back to the studio",
   },
   failureFallback: "You can also email us directly:",
 } as const;

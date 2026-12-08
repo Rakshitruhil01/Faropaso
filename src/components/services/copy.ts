@@ -14,7 +14,7 @@ export const servicesCopy = {
   cta: "Start a brief for this",
   /**
    * Brief deep links. The enquiry form (task 005) reads `?type=` from the query string
-   * and the target is the #brief anchor: /?type=<enquiryType>#brief
+   * and the target is the talk page: /talk?type=<enquiryType>
    */
   briefLinks: {
     figma: {
@@ -33,5 +33,5 @@ export const servicesCopy = {
 } as const;
 
 export function briefHref(type: string): string {
-  return `/?type=${encodeURIComponent(type)}#brief`;
+  return `/talk?type=${encodeURIComponent(type)}`;
 }

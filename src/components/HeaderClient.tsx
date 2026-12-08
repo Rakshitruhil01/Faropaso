@@ -205,7 +205,9 @@ export function HeaderClient({
           <ul ref={listRef} className={styles.list}>
             {links.map((l) => {
               const isActive = l.sectionId !== null && active === l.sectionId;
-              const isPage = l.sectionId === null && pathname === l.href;
+              const isPage =
+                l.sectionId === null &&
+                (pathname === l.href || (l.href !== "/" && pathname.startsWith(`${l.href}/`)));
               return (
                 <li key={l.href}>
                   <Link

@@ -115,5 +115,5 @@ export function readScopeHandoff(): ScopeHandoff | null {
 
 /** Link to the brief carrying only the short code. */
 export function scopeBriefHref(scope: ScopeSelection): string {
-  return `/?${SCOPE_PARAM}=${encodeScope(scope)}#brief`;
+  return `/talk?${SCOPE_PARAM}=${encodeScope(scope)}`;
 }

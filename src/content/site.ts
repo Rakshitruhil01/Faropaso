@@ -22,15 +22,15 @@ export const site = {
   },
   cta: {
     label: "Discuss your launch",
-    href: "/#brief",
+    href: "/talk",
   },
   secondaryCta: {
     label: "See a working example",
-    href: "/#work",
+    href: "/work",
   },
   nav: [
-    { label: "Work", href: "/#work" },
-    { label: "Services", href: "/#services" },
+    { label: "Work", href: "/work" },
+    { label: "Services", href: "/services" },
   ] as NavLink[],
   hero: {
     title: "Landing pages that launch fast and convert.",

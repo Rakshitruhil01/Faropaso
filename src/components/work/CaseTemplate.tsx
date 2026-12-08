@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { WorkCase } from "@/content/work";
 import { caseLabel, resolveMedia } from "./lib";
 import { DemoStage } from "@/components/demo";
+import { Button } from "@/components/ui";
 import { WorkScreen } from "./WorkScreen";
 import { CaseViewed, DemoLink } from "./WorkTracking";
 import styles from "./work.module.css";
@@ -31,7 +32,7 @@ export function CaseTemplate({ c }: { c: WorkCase }) {
   return (
     <article className={`container ${styles.case}`}>
       <CaseViewed slug={c.slug} />
-      <p className={styles.eyebrow}><Link href="/#work">Selected work</Link></p>
+      <p className={styles.eyebrow}><Link href="/work">Selected work</Link></p>
       {label && <p className={styles.badge}>{label}</p>}
       <h1 className={styles.caseTitle}>{c.title}</h1>
       <p className={styles.summary}>{c.summary}</p>
@@ -111,7 +112,7 @@ export function CaseTemplate({ c }: { c: WorkCase }) {
       <aside className={styles.enquiry} aria-labelledby="case-enquiry">
         <h2 id="case-enquiry" className={styles.stepTitle}>Planning something similar?</h2>
         <p>Send your design or tell us what you’re launching. We’ll review the scope and reply with the next step.</p>
-        <Link className="btn" href={site.cta.href}>{site.cta.label}</Link>
+        <Button href={site.cta.href}>{site.cta.label}</Button>
       </aside>
     </article>
   );

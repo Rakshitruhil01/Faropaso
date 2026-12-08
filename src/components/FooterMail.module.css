@@ -1,0 +1,134 @@
+/* Footer email card. Lives inside the footer's inverse tone, so colour tokens are already dark-bound. */
+.card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: var(--space-6);
+  padding: var(--space-6);
+  margin-bottom: var(--space-8);
+  border: 1px solid var(--color-line-soft);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+/* Soft lime glow in the corner. Decorative only. */
+.card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto -10% -60% auto;
+  width: 28rem;
+  height: 28rem;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 22%, transparent), transparent);
+  pointer-events: none;
+}
+@media (min-width: 52rem) {
+  .card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    align-items: center;
+    gap: var(--space-8);
+    padding: var(--space-7);
+  }
+}
+
+.copy { display: grid; gap: var(--space-3); }
+.eyebrow {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-xl);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+.lead { margin: 0; max-width: var(--width-prose); color: var(--color-ink-muted); }
+
+.form { display: grid; gap: var(--space-3); min-width: 0; }
+
+/* One bordered control: the input and the button read as a single unit. */
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-canvas) 70%, transparent);
+  transition: border-color var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
+}
+@media (min-width: 40rem) {
+  .group { flex-direction: row; align-items: stretch; }
+}
+.group:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+.group[data-invalid="true"] {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 22%, transparent);
+}
+
+.input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0 var(--space-4);
+  font: inherit;
+  color: var(--color-ink);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-md);
+  outline: none; /* the group's :focus-within ring is the focus indicator */
+}
+.input::placeholder { color: var(--color-ink-muted); }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 3rem;
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--duration) var(--ease), transform var(--duration) var(--ease-spring);
+}
+.button:hover { background: var(--accent-hover); }
+.button:active { transform: scale(0.98); }
+.button:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+.arrow { width: 1.1em; height: 1.1em; transition: transform var(--dur-base) var(--ease-out); }
+@media (hover: hover) {
+  .button:hover .arrow { transform: translateX(3px); }
+}
+
+.hint { margin: 0; font-size: var(--text-sm); color: var(--color-ink-muted); }
+.error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--danger);
+  animation: rise var(--dur-base) var(--ease-out) both;
+}
+.error svg { flex: none; width: 1.1em; height: 1.1em; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}

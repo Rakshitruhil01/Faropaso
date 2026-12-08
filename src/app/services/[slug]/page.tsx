@@ -53,7 +53,7 @@ export default async function ServicePage({ params }: Props) {
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: "Services", path: "/#services" },
+          { name: "Services", path: "/services" },
           { name: page.title, path: page.path },
         ])}
       />

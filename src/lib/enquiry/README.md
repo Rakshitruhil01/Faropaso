@@ -7,4 +7,4 @@
 - Each record: submission id (retry dedupe), UTM + referrer host, service interest, owner (`ENQUIRY_OWNER`, default Rakshit to 6 Dec 2026 then Somdev), next action.
 - Enquiry text is never sent to analytics or put in URLs (no-JS fallback redirects only with `?enquiry=sent|invalid|failed|limited|unavailable`).
 - v2 (task 016): 3-step form with JS (progress, per-step validation, focus moves to the error summary or step heading); without JS all steps render and the form posts normally. Optional `scope` field (max 2000) is prefilled from the estimator via `src/components/estimator/handoff.ts` (`?scope=CODE` or sessionStorage) and cleared after a confirmed send. `reference` accepts plain text or an `https://` link (Figma or any site); other schemes, http and credentials are rejected.
-- Preselect: `/#brief?type=<value>` or `/?type=<value>#brief`; values `agency-implementation`, `founder-launch`, `not-sure`.
+- Preselect: `/talk?type=<value>`; values `agency-implementation`, `founder-launch`, `not-sure`.

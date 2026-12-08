@@ -30,7 +30,7 @@ function clientKey(req: Request): string {
 
 function done(wantsRedirect: boolean, req: Request, flag: string, body: object, status: number) {
   if (wantsRedirect) {
-    return NextResponse.redirect(new URL(`/?enquiry=${flag}#brief`, req.url), { status: 303, headers: NO_STORE });
+    return NextResponse.redirect(new URL(`/talk?enquiry=${flag}`, req.url), { status: 303, headers: NO_STORE });
   }
   return NextResponse.json(body, { status, headers: NO_STORE });
 }

@@ -13,7 +13,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const cases = work.filter((c) => c.status === "published" && c.publicationApproved);
   // Enabled routes only; home-page anchors (/#x) collapse into "/" and are de-duplicated.
   const paths = new Set<string>(["/"]);
-  for (const r of navRoutes) if (r.enabled) paths.add(r.href.split("#")[0] || "/");
+  const hasWork = cases.length > 0;
+  for (const r of navRoutes) {
+    if (r.enabled && (!r.requiresWork || hasWork)) paths.add(r.href.split("#")[0] || "/");
+  }
   for (const c of cases) paths.add(`/work/${c.slug}`);
   return [...paths].map((p) => ({ url: new URL(p, origin).toString() }));
 }

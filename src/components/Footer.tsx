@@ -5,6 +5,7 @@ import { hasVisibleWork } from "@/components/work";
 import { BrandMark } from "@/components/brand";
 import { ThemeToggle } from "./ThemeToggle";
 import { CopyEmail } from "./CopyEmail";
+import { FooterMail } from "./FooterMail";
 import styles from "./Footer.module.css";
 
 const sitemapOrder: NavGroup[] = ["explore", "services", "company"];
@@ -20,6 +21,10 @@ export function Footer() {
 
   return (
     <footer className={styles.footer} data-tone="inverse">
+      <div className="container">
+        <FooterMail />
+      </div>
+
       <div className={`container ${styles.inner}`}>
         <div className={styles.brand}>
           <p className={styles.mark}>
