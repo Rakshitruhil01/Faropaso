@@ -32,7 +32,7 @@ export function CaseTemplate({ c }: { c: WorkCase }) {
   return (
     <article className={`container ${styles.case}`}>
       <CaseViewed slug={c.slug} />
-      <p className={styles.eyebrow}><Link href="/work">Selected work</Link></p>
+      <p className={styles.eyebrow}><Link href="/work-we-do">Selected work</Link></p>
       {label && <p className={styles.badge}>{label}</p>}
       <h1 className={styles.caseTitle}>{c.title}</h1>
       <p className={styles.summary}>{c.summary}</p>

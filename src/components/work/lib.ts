@@ -23,7 +23,7 @@ export function resolveMedia(key?: string): MediaItem | undefined {
 }
 
 export function caseHref(slug: string): string {
-  return `/work/${slug}`;
+  return `/work-we-do/${slug}`;
 }
 
 /** Label shown beside a case; placeholders are dev-only because production excludes them. */

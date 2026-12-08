@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 import { PageCta } from "../_components/PageCta";
 
 export const metadata = pageMetadata(
-  "/work",
+  "/work-we-do",
   workCopy.eyebrow,
   "A selected Faropaso build: the task, our contribution, and the working example.",
 );

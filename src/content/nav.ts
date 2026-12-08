@@ -28,7 +28,7 @@ export const navGroups: Record<NavGroup, string> = {
 };
 
 export const navRoutes: NavRoute[] = [
-  { label: "Work", href: "/work", group: "explore", enabled: true, header: true, requiresWork: true },
+  { label: "Work", href: "/work-we-do", group: "explore", enabled: true, header: true, requiresWork: true },
   { label: "Services", href: "/services", group: "explore", enabled: true, header: true },
   { label: "Process", href: "/#process", group: "explore", enabled: true, header: true, sectionId: "process" },
   { label: "Start a brief", href: "/talk", group: "explore", enabled: true },

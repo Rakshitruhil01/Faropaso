@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const c = getVisibleWork().find((w) => w.slug === slug);
   if (!c) return { title: "Work not found", robots: { index: false, follow: false } };
-  return pageMetadata(`/work/${c.slug}`, c.title, c.summary, {
+  return pageMetadata(`/work-we-do/${c.slug}`, c.title, c.summary, {
     noindex: c.status !== "published" || !c.publicationApproved,
   });
 }
@@ -25,13 +25,13 @@ export default async function WorkCasePage({ params }: Props) {
   const { slug } = await params;
   const c = getVisibleWork().find((w) => w.slug === slug);
   if (!c) notFound();
-  const path = `/work/${c.slug}`;
+  const path = `/work-we-do/${c.slug}`;
   return (
     <>
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: "Work", path: "/work" },
+          { name: "Work", path: "/work-we-do" },
           { name: c.title, path },
         ])}
       />

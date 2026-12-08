@@ -17,6 +17,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const r of navRoutes) {
     if (r.enabled && (!r.requiresWork || hasWork)) paths.add(r.href.split("#")[0] || "/");
   }
-  for (const c of cases) paths.add(`/work/${c.slug}`);
+  for (const c of cases) paths.add(`/work-we-do/${c.slug}`);
   return [...paths].map((p) => ({ url: new URL(p, origin).toString() }));
 }

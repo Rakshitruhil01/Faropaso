@@ -73,14 +73,14 @@ export function getCaseBySlug(slug: string): WorkCase | undefined {
 }
 
 /**
- * Helper for /work/[slug] generateMetadata. Returns noindex metadata for
+ * Helper for /work-we-do/[slug] generateMetadata. Returns noindex metadata for
  * unknown or unpublished cases so nothing leaks into titles or descriptions.
  */
 export function caseMetadata(slug: string): Metadata {
   const c = getCaseBySlug(slug);
   if (!c) return { title: "Work not found", robots: { index: false, follow: false } };
 
-  const canonical = canonicalFor(`/work/${c.slug}`);
+  const canonical = canonicalFor(`/work-we-do/${c.slug}`);
   const desktop = c.assets.desktop ? media[c.assets.desktop] : undefined;
   const image = isPublishable(desktop) ? [{ url: desktop.src, width: desktop.width, height: desktop.height, alt: desktop.alt }] : undefined;
 

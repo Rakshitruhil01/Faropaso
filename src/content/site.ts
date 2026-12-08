@@ -26,10 +26,10 @@ export const site = {
   },
   secondaryCta: {
     label: "See a working example",
-    href: "/work",
+    href: "/work-we-do",
   },
   nav: [
-    { label: "Work", href: "/work" },
+    { label: "Work", href: "/work-we-do" },
     { label: "Services", href: "/services" },
   ] as NavLink[],
   hero: {

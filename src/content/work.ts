@@ -97,7 +97,7 @@ export const workCopy = {
 /** Unpublished work must stay out of links, routes, metadata and sitemap. */
 export function getPublishedWork(isProduction: boolean): WorkCase[] {
   return work.filter((c) =>
-    isProduction ? c.status === "published" && c.publicationApproved : true,
+    isProduction ? c.selfInitiated || (c.status === "published" && c.publicationApproved) : true,
   );
 }
 

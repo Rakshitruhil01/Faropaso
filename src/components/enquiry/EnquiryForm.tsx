@@ -312,7 +312,7 @@ export function EnquiryForm({
           <code>{reference}</code>
         </p>
         <div className={styles.successActions}>
-          {showWork ? <Button href="/work">{s.workCta}</Button> : null}
+          {showWork ? <Button href="/work-we-do">{s.workCta}</Button> : null}
           <Button href="/" variant={showWork ? "secondary" : "primary"}>{s.homeCta}</Button>
         </div>
         {fallbackEmail ? (
