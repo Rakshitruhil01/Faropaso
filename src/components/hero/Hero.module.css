@@ -75,3 +75,20 @@
   .realPhone { position: absolute; right: calc(var(--space-4) * -0.5); bottom: 0; width: 28%; max-width: 10rem; }
 }
 
+
+/* 3D hero scene (wide screens with WebGL). The canvas fills this box; the glow sits behind it. */
+.scene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 0.95;
+  isolation: isolate;
+}
+.scene::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 12% 8%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 38%, transparent), transparent);
+  filter: blur(18px);
+}

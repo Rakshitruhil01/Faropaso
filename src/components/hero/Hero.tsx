@@ -4,6 +4,7 @@ import { heroContent } from "@/content/hero";
 import { getVisibleWork, previewHref } from "@/components/work";
 import { Media } from "@/components/media";
 import { DemoStage } from "@/components/demo";
+import { HeroVisual } from "./HeroVisual";
 import { Button, Eyebrow } from "@/components/ui";
 import { Magnetic, SplitText } from "@/components/motion";
 import styles from "./Hero.module.css";
@@ -40,7 +41,7 @@ export function Hero() {
               <Media item={mobile} priority frame="phone" sizes="(min-width: 64rem) 12rem, 40vw" className={styles.realPhone} />
             </div>
           ) : (
-            <DemoStage />
+            <HeroVisual fallback={<DemoStage />} label={heroContent.visualLabel} />
           )}
         </div>
       </div>
