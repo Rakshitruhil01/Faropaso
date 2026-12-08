@@ -41,6 +41,7 @@ export const demoContent = {
     product: "Sample launch website walking through a headline, a setup checklist, a product overview, a getting-started guide and a sign-up form on desktop, tablet and phone. Invented sample data.",
   },
   tabsLabel: "Sample screen",
+  viewsLabel: "Preview size",
   walkthrough: {
     group: "Sample screen walkthrough",
     play: "Play",

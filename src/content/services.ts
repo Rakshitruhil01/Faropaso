@@ -19,7 +19,7 @@ export interface Service {
 export const services: Service[] = [
   {
     slug: "saas-landing-page",
-    title: "Landing page",
+    title: "Product Launch Landing Pages",
     audience: "One audience, one launch or campaign, one clear conversion goal.",
     summary: "A single high-converting responsive landing page built from an approved design or a clear brief.",
     inputs: ["Approved design or brief", "Final copy", "One reviewer", "Launch date"],
@@ -32,7 +32,7 @@ export const services: Service[] = [
   },
   {
     slug: "saas-product-website",
-    title: "Multi-page launch website",
+    title: "SaaS Marketing Websites",
     audience: "Teams that need a connected home, offer and supporting pages to convert visitors.",
     summary: "A connected set of landing and marketing pages built from clean, reusable templates.",
     inputs: ["Page inventory", "Design direction", "Content", "Editor or CMS needs"],
@@ -48,6 +48,7 @@ export const services: Service[] = [
 /** UI copy for the services cards (tabs and comparison). No prices or claims here. */
 export const servicesUi = {
   tabsLabel: "Service details",
+  moreLabel: "What you bring and what changes the estimate",
   tabs: { inputs: "You bring", deliverables: "We ship", estimateFactors: "Changes the estimate" },
   comparison: {
     title: "Side by side",

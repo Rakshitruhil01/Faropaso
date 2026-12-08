@@ -3,8 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { services } from "@/content";
 import { servicePages, serviceUi, type ServicePageKey } from "@/content/pages";
-import { briefHref } from "@/components/services";
-import { Button, Section } from "@/components/ui";
+import { Section } from "@/components/ui";
 import { PageHeader } from "../../_components/PageHeader";
 import { PageCta } from "../../_components/PageCta";
 import { JsonLd, breadcrumbJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
@@ -58,17 +57,12 @@ export default async function ServicePage({ params }: Props) {
         ])}
       />
       <JsonLd data={serviceJsonLd(service, page.description, page.path)} />
-      <PageHeader eyebrow="Service" title={page.title} lead={page.lead}>
-        <div className={styles.actions}>
-          <Button href={briefHref(service.enquiryType)}>{serviceUi.cta}</Button>
-        </div>
-      </PageHeader>
+      <PageHeader eyebrow="Service" title={page.title} lead={page.lead} />
 
       <Section variant="raised" labelledBy="fit-title">
         <div className={styles.block}>
           <h2 id="fit-title" className={styles.h2}>{page.fitTitle}</h2>
           <ul className={styles.list}>{page.fit.map((f) => <li key={f}>{f}</li>)}</ul>
-          <p className={styles.text}>{service.audience} {service.summary}</p>
         </div>
       </Section>
 
@@ -90,7 +84,7 @@ export default async function ServicePage({ params }: Props) {
         </div>
       </Section>
 
-      <PageCta href={briefHref(service.enquiryType)} />
+      <PageCta />
     </>
   );
 }

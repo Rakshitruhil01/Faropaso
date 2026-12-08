@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useRef } from "react";
 import { prefersReducedMotion } from "@/lib/motion";
@@ -13,6 +13,8 @@ interface RevealProps {
   /** "rise" (default): fade and rise. "clip": clip-path reveal with the content settling from a slight zoom. */
   variant?: "rise" | "clip";
   className?: string;
+  /** Rebinds colour tokens to the dark tone (see [data-tone="inverse"] in globals.css). */
+  tone?: "inverse";
   children: React.ReactNode;
 }
 
@@ -72,7 +74,7 @@ function flushBatch() {
  * Gentle scroll reveal. Content is fully visible in the server HTML and without JS.
  * Uses a single shared IntersectionObserver and batches layout reads before DOM writes.
  */
-export function Reveal({ as = "div", delay = 0, variant = "rise", className, children }: RevealProps) {
+export function Reveal({ as = "div", delay = 0, variant = "rise", className, tone, children }: RevealProps) {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -96,6 +98,7 @@ export function Reveal({ as = "div", delay = 0, variant = "rise", className, chi
     <Component
       ref={ref as React.RefObject<HTMLDivElement>}
       data-variant={variant}
+      data-tone={tone}
       className={[styles.reveal, className].filter(Boolean).join(" ")}
       style={delay ? ({ "--reveal-delay": `${delay}ms` } as React.CSSProperties) : undefined}
     >

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { demoContent } from "@/content/demo";
-import { BrowserFrame, PhoneFrame, TabletFrame } from "./DemoFrames";
+import { BrowserFrame, PhoneFrame } from "./DemoFrames";
 import { DemoMock } from "./DemoMock";
 import styles from "./demo.module.css";
 
@@ -30,10 +30,12 @@ function offsetWithin(el: HTMLElement, page: HTMLElement) {
  * appears, then the second sample starts. It runs only while visible, pauses on hover or focus, and is
  * static with reduced motion. Buttons are optional (pause, jump to a step).
  */
-export function DemoStage({ className }: { className?: string }) {
-  const [siteIndex, setSiteIndex] = useState(0);
+export function DemoStage({ className, hideLabel = false }: { className?: string; hideLabel?: boolean }) {
+  const siteIndex = 0;
+  const [view, setView] = useState<"desktop" | "phone">("desktop");
   const [step, setStep] = useState(0);
-  const [userPaused, setUserPaused] = useState(false);
+  // Starts on a stable first frame; the visitor presses Play to start the walkthrough.
+  const [userPaused, setUserPaused] = useState(true);
   const [inView, setInView] = useState(false);
   const [engaged, setEngaged] = useState(false);
   const [tabHidden, setTabHidden] = useState(false);
@@ -41,7 +43,6 @@ export function DemoStage({ className }: { className?: string }) {
   const [announce, setAnnounce] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const browserRef = useRef<HTMLDivElement>(null);
-  const tabletRef = useRef<HTMLDivElement>(null);
   const phoneRef = useRef<HTMLDivElement>(null);
 
   const site = demoContent.sites[siteIndex];
@@ -75,18 +76,14 @@ export function DemoStage({ className }: { className?: string }) {
     return () => io.disconnect();
   }, []);
 
-  // Auto-advance. After the last step, the next sample starts from the top.
+  // Auto-advance (only after Play). After the last step it loops back to the first frame.
   useEffect(() => {
     if (!playing) return;
     const id = window.setTimeout(() => {
-      if (step + 1 < total) setStep(step + 1);
-      else {
-        setSiteIndex((i) => (i + 1) % demoContent.sites.length);
-        setStep(0);
-      }
+      setStep(step + 1 < total ? step + 1 : 0);
     }, step === total - 1 ? LAST_STEP_MS : STEP_MS);
     return () => window.clearTimeout(id);
-  }, [playing, step, siteIndex, total]);
+  }, [playing, step, total]);
 
   const measure = useCallback((root: HTMLDivElement | null, n: number): { page: HTMLElement; pos: Pos } | null => {
     const page = root?.querySelector<HTMLElement>("[data-demo-page]");
@@ -108,20 +105,15 @@ export function DemoStage({ className }: { className?: string }) {
 
   useEffect(() => {
     // Batch DOM reads for all frames before writing styles (prevents layout thrashing).
-    const frames = [browserRef.current, tabletRef.current, phoneRef.current].map((r) => measure(r, step));
+    const frames = [browserRef.current, phoneRef.current].map((r) => measure(r, step));
     for (const f of frames) {
       if (!f) continue;
       f.page.style.setProperty("--demo-y", `${-f.pos.y}em`);
       f.page.style.setProperty("--cx", `${f.pos.cx}em`);
       f.page.style.setProperty("--cy", `${f.pos.cy}em`);
     }
-  }, [step, siteIndex, measure]);
+  }, [step, view, measure]);
 
-  const choose = (i: number) => {
-    setSiteIndex(i);
-    setStep(0);
-    setAnnounce(true);
-  };
   const jump = (n: number) => {
     setAnnounce(true);
     setStep(n);
@@ -142,47 +134,41 @@ export function DemoStage({ className }: { className?: string }) {
       }}
     >
       <div className={styles.topline}>
-        <p className={styles.sampleLabel}>
-          <span className={styles.sampleDot} aria-hidden="true" data-playing={playing ? "true" : "false"} />
-          {demoContent.label}
-        </p>
-        <div className={styles.tabs} role="group" aria-label={demoContent.tabsLabel}>
-          {demoContent.sites.map((s, i) => (
-            <button key={s.id} type="button" className={styles.tab} aria-pressed={i === siteIndex} onClick={() => choose(i)}>
-              {s.label}
+        {hideLabel ? <span /> : (
+          <p className={styles.sampleLabel}>
+            <span className={styles.sampleDot} aria-hidden="true" data-playing={playing ? "true" : "false"} />
+            {demoContent.label}
+          </p>
+        )}
+        <div className={styles.tabs} role="group" aria-label={demoContent.viewsLabel}>
+          {(["desktop", "phone"] as const).map((v) => (
+            <button key={v} type="button" className={styles.tab} aria-pressed={view === v} onClick={() => { setView(v); setAnnounce(true); }}>
+              {demoContent.devices[v]}
             </button>
           ))}
         </div>
       </div>
 
-      <div className={styles.devices} data-site={site.id}>
-        <BrowserFrame title={demoContent.frameTitles[site.id]} label={demoContent.alt[site.id]} className={styles.deviceBrowser}>
-          <div ref={browserRef} className={styles.viewport}>
-            <DemoMock site={site} variant="desktop" live={live} active={step} />
-          </div>
-        </BrowserFrame>
-        <TabletFrame label={`${demoContent.devices.tablet}: ${demoContent.alt[site.id]}`} className={styles.deviceTablet}>
-          <div ref={tabletRef} className={styles.viewport}>
-            <DemoMock site={site} variant="tablet" live={live} active={step} />
-          </div>
-        </TabletFrame>
-        <PhoneFrame label={`${demoContent.devices.phone}: ${demoContent.alt[site.id]}`} className={styles.devicePhone}>
-          <div ref={phoneRef} className={styles.viewport}>
-            <DemoMock site={site} variant="phone" live={live} active={step} />
-          </div>
-          <div className={styles.dock} aria-hidden="true">
-            <span key={dockLabel} className={styles.dockBtn}>{dockLabel}</span>
-          </div>
-        </PhoneFrame>
-        <p className={styles.deviceTags} aria-hidden="true">
-          <span>{demoContent.devices.desktop}</span>
-          <span>{demoContent.devices.tablet}</span>
-          <span>{demoContent.devices.phone}</span>
-        </p>
+      <div className={styles.devices} data-site={site.id} data-view={view}>
+        {view === "desktop" ? (
+          <BrowserFrame title={demoContent.frameTitles[site.id]} label={demoContent.alt[site.id]} className={styles.deviceBrowser}>
+            <div ref={browserRef} className={styles.viewport}>
+              <DemoMock site={site} variant="desktop" live={live} active={step} />
+            </div>
+          </BrowserFrame>
+        ) : (
+          <PhoneFrame label={`${demoContent.devices.phone}: ${demoContent.alt[site.id]}`} className={styles.devicePhone}>
+            <div ref={phoneRef} className={styles.viewport}>
+              <DemoMock site={site} variant="phone" live={live} active={step} />
+            </div>
+            <div className={styles.dock} aria-hidden="true">
+              <span key={dockLabel} className={styles.dockBtn}>{dockLabel}</span>
+            </div>
+          </PhoneFrame>
+        )}
       </div>
-
       <div className={styles.controls} role="group" aria-label={wt.group}>
-        <ol key={site.id} className={styles.progress}>
+        <ol key={`${site.id}-${view}`} className={styles.progress}>
           {site.steps.map((s, i) => (
             <li key={s.title}>
               <button
@@ -217,10 +203,6 @@ export function DemoStage({ className }: { className?: string }) {
           <strong>{wt.status(step + 1, total)}: {site.steps[step].title}.</strong> {site.steps[step].text}
         </p>
       </div>
-      <p className={styles.note}>
-        {demoContent.note}
-        {!reduced ? ` ${wt.auto}` : ""}
-      </p>
     </div>
   );
 }

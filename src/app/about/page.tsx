@@ -1,4 +1,4 @@
-﻿import { stockMedia } from "@/content";
+import { stockMedia } from "@/content";
 import { Team } from "@/components/team";
 import { Photo } from "@/components/media";
 import { aboutPage } from "@/content/pages";
@@ -20,20 +20,6 @@ export default function AboutPage() {
       </div>
 
       <Team />
-
-      <Section labelledBy="roles-title">
-        <div className={styles.block}>
-          <h2 id="roles-title" className={styles.h2}>{aboutPage.roles.title}</h2>
-          <dl className={styles.facts}>
-            {aboutPage.roles.items.map((i) => (
-              <div key={i.label}>
-                <dt>{i.label}</dt>
-                <dd>{i.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </Section>
 
       <Section variant="sunk" labelledBy="focus-title">
         <div className={styles.prose}>

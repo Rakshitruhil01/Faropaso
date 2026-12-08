@@ -21,12 +21,12 @@ export const site = {
     emailApproved: false,
   },
   cta: {
-    label: "Discuss your launch",
+    label: "Start your launch",
     href: "/talk",
   },
   secondaryCta: {
-    label: "See a working example",
-    href: "/work-we-do",
+    label: "See it in action",
+    href: "/work-we-do/tidemark-sample-landing-page#preview",
   },
   nav: [
     { label: "Work", href: "/work-we-do" },

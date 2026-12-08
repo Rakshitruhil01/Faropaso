@@ -3,7 +3,7 @@
   display: grid;
   gap: var(--space-4);
   justify-items: start;
-  padding-top: var(--space-8);
+  padding-top: var(--space-6);
 }
 .pageTitle {
   margin: 0;
@@ -17,14 +17,15 @@
 }
 .pageLead { margin: 0; max-width: var(--width-prose); font-size: var(--text-lg); color: var(--color-ink-muted); }
 
-.band { padding-block: var(--space-7) var(--space-9); scroll-margin-top: var(--anchor-offset); }
+.band { padding-block: var(--space-5) var(--space-9); scroll-margin-top: var(--anchor-offset); }
 
 /* minmax(0, 1fr) matters: a bare grid track grows to its content and pushes the page wider than the screen. */
-.sheet { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-7); align-items: start; }
-.copy { min-width: 0; }
+.sheet { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+.head, .body { min-width: 0; }
+.lead { max-width: var(--width-prose); margin: 0 0 var(--space-4); font-size: var(--text-lg); color: var(--color-ink); }
 .badge {
   display: inline-block;
-  margin: 0 0 var(--space-4);
+  margin: 0 0 var(--space-3);
   padding: var(--space-1) var(--space-3);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-pill);
@@ -33,7 +34,7 @@
   background: var(--color-surface);
 }
 .title {
-  margin: 0 0 var(--space-4);
+  margin: 0;
   font-family: var(--font-display);
   font-weight: 500;
   font-size: var(--text-xl);
@@ -81,6 +82,7 @@
   animation: global(fp-pulse) 2.4s ease-in-out infinite;
 }
 .stageFrame { min-width: 0; }
+.stage { scroll-margin-top: var(--anchor-offset); }
 
 .scene { position: relative; min-width: 0; }
 .sceneBg { box-shadow: var(--shadow-md); }
@@ -150,7 +152,21 @@
   .notes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
 }
 @media (min-width: 64rem) {
-  .sheet { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-8); }
+  .pageHead { padding-top: var(--space-8); }
+  .band { padding-block: var(--space-7) var(--space-9); }
+  .sheet {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-areas: "head stage" "body stage";
+    grid-template-rows: auto 1fr;
+    column-gap: var(--space-8);
+    row-gap: var(--space-5);
+  }
+  .head { grid-area: head; }
+  .stage { grid-area: stage; }
+  .body { grid-area: body; }
   .title { font-size: var(--text-2xl); }
   .results { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
 }
+
+/* Case page: the artifact comes first. */
+.previewBlock { margin-top: var(--space-5); scroll-margin-top: var(--anchor-offset); }

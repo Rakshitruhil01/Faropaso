@@ -20,9 +20,7 @@ export function Team({ headingLevel = 2 }: { headingLevel?: 2 | 3 }) {
               <span className={styles.index} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
               <Item className={styles.cardTitle}>{d.title}</Item>
               <p className={styles.body}>{d.body}</p>
-              <ul className={styles.owns} aria-label={`${d.title} responsibilities`}>
-                {d.owns.map((o) => <li key={o}>{o}</li>)}
-              </ul>
+              <p className={styles.owns}>{d.owns.join(" · ")}</p>
             </div>
           </Reveal>
         ))}

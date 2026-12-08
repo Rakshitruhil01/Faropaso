@@ -1,4 +1,4 @@
-﻿import { faqItems, faqJsonLd } from "@/content/faq";
+import { faqItems, faqJsonLd } from "@/content/faq";
 import { faqPage } from "@/content/pages";
 import { Faq } from "@/components/faq";
 import { PageHeader } from "../_components/PageHeader";
@@ -12,7 +12,7 @@ export default function FaqPage() {
     <>
       <JsonLd data={faqJsonLd(faqItems)} />
       <PageHeader eyebrow="FAQ" title={faqPage.title} />
-      <Faq items={faqItems} headingLevel={2} />
+      <Faq items={faqItems} headingLevel={2} bare />
       <PageCta />
     </>
   );

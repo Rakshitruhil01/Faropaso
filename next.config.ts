@@ -11,6 +11,13 @@ const nextConfig: NextConfig = {
     remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com", pathname: "/photo-*" }],
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
+  async redirects() {
+    return [
+      // Old public case URL (and the old /work route) keep working.
+      { source: "/work-we-do/example-placeholder", destination: "/work-we-do/tidemark-sample-landing-page", permanent: true },
+      { source: "/work/example-placeholder", destination: "/work-we-do/tidemark-sample-landing-page", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {
