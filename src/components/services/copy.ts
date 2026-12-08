@@ -1,7 +1,7 @@
 /** Section-level copy for Services. Per-service copy lives in src/content/services.ts. */
 export const servicesCopy = {
   id: "services",
-  title: "Two ways we build landing pages.",
+  title: "Find your website service.",
   intro:
     "Whether you need one focused campaign page or a connected multi-page launch website, we scope every build after reviewing your pages, content and launch plan.",
   labels: {
@@ -11,19 +11,19 @@ export const servicesCopy = {
     estimateFactors: "What changes the estimate",
     exclusions: "Not included",
   },
-  cta: "Start a brief for this",
+  cta: "Request a build",
   /**
    * Brief deep links. The enquiry form (task 005) reads `?type=` from the query string
    * and the target is the talk page: /talk?type=<enquiryType>
    */
   briefLinks: {
     figma: {
-      label: "Have a Figma file?",
+      label: "Share your design",
       hint: "Agency implementation",
       type: "agency-implementation",
     },
     launch: {
-      label: "Planning a launch?",
+      label: "Plan your launch",
       hint: "Launch brief",
       type: "founder-launch",
     },

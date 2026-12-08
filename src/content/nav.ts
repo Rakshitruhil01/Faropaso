@@ -31,7 +31,7 @@ export const navRoutes: NavRoute[] = [
   { label: "Work", href: "/work-we-do", group: "explore", enabled: true, header: true, requiresWork: true },
   { label: "Services", href: "/services", group: "explore", enabled: true, header: true },
   { label: "Process", href: "/#process", group: "explore", enabled: true, header: true, sectionId: "process" },
-  { label: "Start a brief", href: "/talk", group: "explore", enabled: true },
+  { label: "Start your brief", href: "/talk", group: "explore", enabled: true },
   { label: "Landing pages", href: "/services/saas-landing-pages", group: "services", enabled: true, task: "017" },
   { label: "Launch websites", href: "/services/saas-product-websites", group: "services", enabled: true, task: "017" },
   { label: "How engagements work", href: "/engagement", group: "services", enabled: true, task: "017" },

@@ -90,7 +90,7 @@ export const workCopy = {
   decisionLabel: "One decision",
   viewFull: "View full screen",
   close: "Close",
-  buildLink: "View the build",
+  buildLink: "Explore the build",
   factLabels: { task: "Buyer task", role: "Our contribution" },
 } as const;
 

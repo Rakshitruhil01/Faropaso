@@ -1,3 +1,5 @@
+import { stockMedia } from "@/content/media";
+import { Photo } from "@/components/media";
 import Link from "next/link";
 import { services, type Service } from "@/content/services";
 import { servicesUi } from "@/content/services";
@@ -6,6 +8,51 @@ import { servicesCopy, briefHref } from "./copy";
 import { ServiceIcon } from "./ServiceIcon";
 import { ServiceTabs } from "./ServiceTabs";
 import styles from "./Services.module.css";
+
+const additionalServices = [
+  {
+    title: "Campaign landing pages",
+    summary: "Give each campaign a focused page for signups, registrations or demo requests.",
+    photo: stockMedia.studioReview,
+    action: "Plan a campaign",
+    href: "/talk",
+  },
+  {
+    title: "Figma-to-code development",
+    summary: "Turn approved designs into responsive pages your team can review on staging.",
+    photo: stockMedia.studioBuild,
+    action: "Share your design",
+    href: "/talk?type=agency-implementation",
+  },
+  {
+    title: "Website redesign",
+    summary: "Rework an existing site around your current offer and the buyers you want to reach.",
+    photo: stockMedia.studioDesign,
+    action: "Discuss a redesign",
+    href: "/talk",
+  },
+  {
+    title: "Pricing & comparison pages",
+    summary: "Help visitors compare plans, evaluate alternatives and find their use case.",
+    photo: stockMedia.processWall,
+    action: "Plan a page",
+    href: "/talk",
+  },
+  {
+    title: "Resource hubs & customer stories",
+    summary: "Publish guides and customer stories with reusable page templates your editors can manage.",
+    photo: stockMedia.workDesk,
+    action: "Plan your library",
+    href: "/talk",
+  },
+  {
+    title: "Ongoing website support",
+    summary: "Agree on a regular scope for new campaign pages, product updates and website fixes.",
+    photo: stockMedia.aboutDesk,
+    action: "Discuss support",
+    href: "/talk",
+  },
+];
 
 const T = servicesUi.tabs;
 
@@ -43,6 +90,19 @@ export function Services() {
             />
             <Button href={briefHref(s.enquiryType)}>{servicesCopy.cta}</Button>
           </Reveal>
+        ))}
+      </div>
+
+      <div className={styles.photoGrid}>
+        {additionalServices.map(({ title, summary, photo, action, href }) => (
+          <article className={styles.photoCard} key={title}>
+            <Photo item={photo} ratio="2 / 1" sizes="(min-width: 64rem) 30vw, (min-width: 44rem) 45vw, 100vw" />
+            <div className={styles.photoCopy}>
+              <h3 className={styles.cardTitle}>{title}</h3>
+              <p className={styles.summary}>{summary}</p>
+              <Link className="text-link" href={href}>{action}</Link>
+            </div>
+          </article>
         ))}
       </div>
 

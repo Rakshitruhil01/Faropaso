@@ -21,11 +21,11 @@ export const site = {
     emailApproved: false,
   },
   cta: {
-    label: "Discuss your launch",
+    label: "Start your brief",
     href: "/talk",
   },
   secondaryCta: {
-    label: "See a working example",
+    label: "Explore our work",
     href: "/work-we-do",
   },
   nav: [
