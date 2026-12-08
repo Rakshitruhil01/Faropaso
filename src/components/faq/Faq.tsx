@@ -16,7 +16,7 @@ export function Faq({ items = faqItems, headingLevel = 2, moreHref }: { items?: 
           <Heading id="faq-title" className={styles.title}>{faqCopy.title}</Heading>
           <p className={styles.lead}>{faqCopy.intro}</p>
           {moreHref && items.length < faqItems.length && (
-            <Link className="text-link" href={moreHref}>See all {faqItems.length} questions</Link>
+            <Link className="text-link" href={moreHref}>Read all FAQs</Link>
           )}
         </Reveal>
         <Reveal delay={120}>

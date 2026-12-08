@@ -95,7 +95,7 @@ export const estimatorContent = {
       "Dependencies to confirm: design and copy readiness, one reviewer, launch date, who owns launch. Extra pages, CMS and custom motion are quoted separately. No price is implied.",
   },
   actions: {
-    use: "Use this in my brief",
+    use: "Add to my brief",
     copy: "Copy summary",
     copied: "Summary copied",
     copyFailed: "Could not copy. Select the text and copy it by hand.",

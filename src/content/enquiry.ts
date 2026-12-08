@@ -10,7 +10,7 @@ export const enquiryContent = {
   optional: "Optional",
   fallbackPending:
     "Enquiries are not open on this preview yet. The enquiry inbox is still being confirmed.",
-  submit: "Send enquiry",
+  submit: "Send my brief",
   submitting: "Sending…",
   retry: "Try again",
   successTitle: "Welcome. We have your brief.",
@@ -67,8 +67,8 @@ export const enquiryContent = {
     copy: "Copy email address",
     copied: "Email address copied.",
     copyFailed: "Couldn’t copy. Select the address above instead.",
-    workCta: "See the work",
-    homeCta: "Back to the studio",
+    workCta: "Explore our work",
+    homeCta: "Visit the studio",
   },
   failureFallback: "You can also email us directly:",
 } as const;

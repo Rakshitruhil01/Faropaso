@@ -5,14 +5,14 @@ export const heroContent = {
   audienceCards: [
     {
       id: "figma",
-      title: "Have a Figma file?",
+      title: "Share your design",
       text: "Send the approved design. We build it as a fast, responsive landing page.",
       cta: "Send your design",
       href: "/talk?type=agency-implementation",
     },
     {
       id: "launch",
-      title: "Planning a launch?",
+      title: "Plan your launch",
       text: "Tell us what you are launching. We shape the page and build it.",
       cta: "Tell us about your launch",
       href: "/talk?type=founder-launch",

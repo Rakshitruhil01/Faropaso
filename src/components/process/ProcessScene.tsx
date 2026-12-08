@@ -23,6 +23,14 @@ const DELIVERABLES = [
   "Source, access, handover video",
 ];
 
+const stepActions: Record<string, string> = {
+  Inputs: "See inputs",
+  Staging: "View staging",
+  Feedback: "Review feedback",
+  Deploy: "Explore launch",
+  Handover: "See handover",
+};
+
 const DESKTOP = "(min-width: 64em) and (prefers-reduced-motion: no-preference)";
 const STACK_ANIM = "(max-width: 63.99em) and (prefers-reduced-motion: no-preference)";
 
@@ -296,9 +304,9 @@ export function ProcessScene({ eyebrow, title, steps }: Props) {
         <ul className={styles.rail}>
           {steps.map((step, i) => (
             <li key={step.label}>
-              <button type="button" data-rail={i} className={styles.railItem} aria-label={`Go to step ${i + 1}: ${step.label}`}>
+              <button type="button" data-rail={i} className={styles.railItem} aria-label={`Step ${i + 1}: ${stepActions[step.label] ?? step.label}`}>
                 <span className={styles.railNum}>{pad(i + 1)}</span>
-                <span className={styles.railText}>{step.label}</span>
+                <span className={styles.railText}>{stepActions[step.label] ?? step.label}</span>
               </button>
             </li>
           ))}

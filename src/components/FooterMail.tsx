@@ -68,7 +68,7 @@ export function FooterMail() {
             }}
           />
           <button type="submit" className={styles.button}>
-            Continue
+            Open my brief
             <svg className={styles.arrow} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M4 10h12M11 5l5 5-5 5" />
             </svg>
