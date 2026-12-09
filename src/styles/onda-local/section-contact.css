@@ -1,0 +1,97 @@
+/*
+ * Closing "Let's talk" section. Replaces the generated section:contact.
+ *
+ * A light lavender field, a centred headline with one button, and seven tilted frames on an ellipse around it.
+ * The frames are positioned with CSS trigonometry from one angle each (--a), so the ring scales with the
+ * viewport and never needs a measuring script. The section clips them, so the lower ones slide behind the
+ * dark footer that follows: the two read as one closing piece.
+ */
+@layer sections {
+#contact {
+  --rx: min(51vw, 840px);
+  --ry: clamp(270px, 56svh, 500px);
+  --w: clamp(130px, 18vw, 290px);
+  position: relative; isolation: isolate; display: grid; place-items: center; overflow: clip;
+  min-height: max(100svh, 780px); padding: clamp(96px, 14vh, 160px) var(--space-1);
+  background:
+    radial-gradient(60% 50% at 50% 46%, rgb(255 255 255 / .9), rgb(255 255 255 / 0)),
+    linear-gradient(180deg, var(--color-2) 0%, #e9e3ff 34%, #e3dcfb 62%, var(--color-4) 100%);
+  color: var(--color-1);
+}
+#contact :focus-visible { outline-color: var(--color-3); }
+/* Soft top edge: the ring fades in from the white section above instead of being cut off by it. */
+#contact::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: clamp(90px, 16vh, 170px); pointer-events: none; background: linear-gradient(180deg, var(--color-2), rgb(255 255 255 / 0)); }
+
+/* ---------- The ring ---------- */
+#contact .cta__wheel { position: absolute; left: 50%; top: 54%; z-index: 0; width: 0; height: 0; pointer-events: none; }
+#contact .cta__card {
+  position: absolute; width: calc(var(--w) * var(--s, 1));
+  left: calc(cos(var(--a)) * var(--rx)); top: calc(sin(var(--a)) * var(--ry) * -1);
+  translate: -50% -50%; rotate: calc((90deg - var(--a)) * .32);
+}
+#contact .cta__card--phone { --w: clamp(92px, 11.6vw, 186px); }
+#contact .cta__ui {
+  position: relative; display: grid; gap: 6px; padding: 6px; border-radius: 16px; background: var(--color-2); color: var(--color-1);
+  box-shadow: 0 34px 60px -30px rgb(40 22 120 / .5), 0 0 0 1px rgb(30 14 90 / .07);
+}
+#contact .cta__card--phone .cta__ui { border-radius: 24px; padding: 5px; }
+#contact .cta__card--dark .cta__ui { background: #15121f; color: var(--color-2); box-shadow: 0 34px 60px -30px rgb(20 8 70 / .75), 0 0 0 1px rgb(255 255 255 / .06); }
+#contact .cta__card--tint .cta__ui { background: #efe9ff; }
+#contact .cta__bar { display: flex; align-items: center; gap: 4px; height: 16px; padding: 0 6px; }
+#contact .cta__bar i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .22; }
+#contact .cta__bar b { flex: 1; height: 7px; margin-left: 6px; border-radius: 4px; background: currentColor; opacity: .1; }
+#contact .cta__notch { width: 34%; height: 6px; margin: 4px auto 1px; border-radius: 4px; background: currentColor; opacity: .16; }
+#contact .cta__shot { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 11px; object-fit: cover; }
+#contact .cta__card--phone .cta__shot { aspect-ratio: 4 / 5; border-radius: 19px; }
+#contact .cta__lines { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding: 3px 5px 5px; }
+#contact .cta__lines span { height: 6px; border-radius: 3px; background: currentColor; opacity: .13; }
+#contact .cta__lines span:first-child { grid-column: 1 / -1; width: 72%; height: 8px; opacity: .2; }
+#contact .cta__lines em { grid-column: 1; width: 62%; height: 10px; border-radius: 6px; background: var(--color-3); }
+#contact .cta__card--phone .cta__lines { grid-template-columns: 1fr; }
+#contact .cta__card--phone .cta__lines span:nth-child(2) { display: none; }
+
+/* ---------- Centre ---------- */
+#contact .cta__body { position: relative; z-index: 1; display: grid; justify-items: center; gap: 22px; max-width: min(100%, 760px); text-align: center; }
+#contact .cta__title { max-width: 14ch; font-family: var(--font-1); font-size: clamp(40px, 5vw, 80px); font-weight: 800; line-height: .96; letter-spacing: -0.055em; text-wrap: balance; }
+#contact .cta__text { max-width: 29rem; font-size: clamp(17px, 1.5vw, 21px); color: var(--color-6); text-wrap: pretty; }
+/* Get in touch: a violet pill with a round arrow disc. On hover a light sweeps across, the disc grows and the arrow slides through; pressed it sinks a little. */
+#contact .cta__btn {
+  --pill: 68px; position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 22px; height: var(--pill); margin-top: 8px; padding: 0 10px 0 36px; overflow: hidden;
+  border-radius: 999px; background: linear-gradient(115deg, #7a4dff 0%, var(--color-3) 45%, #4a22dd 100%); color: var(--color-2);
+  font-family: var(--font-2); font-size: 15px; font-weight: 700; letter-spacing: .14em; line-height: 1; text-transform: uppercase; text-decoration: none;
+  box-shadow: 0 22px 44px -18px rgb(108 60 255 / .85), 0 0 0 1px rgb(255 255 255 / .22) inset, 0 2px 0 rgb(255 255 255 / .25) inset;
+  transition: transform .5s var(--cta-ease, cubic-bezier(.16, 1, .3, 1)), box-shadow .5s;
+}
+#contact .cta__btn::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / .38) 50%, transparent 70%); translate: -120% 0; }
+#contact .cta__btn-label { padding-block: 2px; }
+#contact .cta__btn-go { position: relative; display: grid; place-items: center; width: 48px; height: 48px; overflow: hidden; border-radius: 50%; background: var(--color-2); color: var(--color-3); transition: transform .5s var(--cta-ease, cubic-bezier(.16, 1, .3, 1)); }
+#contact .cta__btn-go svg { grid-area: 1 / 1; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: translate .5s var(--cta-ease, cubic-bezier(.16, 1, .3, 1)); }
+#contact .cta__btn-go svg:last-child { translate: -170% 0; }
+@media (hover: hover) {
+  #contact .cta__btn:hover { transform: translateY(-3px); box-shadow: 0 30px 56px -18px rgb(108 60 255 / .95), 0 0 0 1px rgb(255 255 255 / .3) inset, 0 2px 0 rgb(255 255 255 / .3) inset; }
+  #contact .cta__btn:hover .cta__btn-go { transform: scale(1.08) rotate(-6deg); }
+  #contact .cta__btn:hover .cta__btn-go svg:first-child { translate: 170% 0; }
+  #contact .cta__btn:hover .cta__btn-go svg:last-child { translate: 0 0; }
+}
+#contact .cta__btn:active { transform: translateY(1px) scale(.985); }
+#contact .cta__btn:focus-visible { outline: 3px solid var(--color-1); outline-offset: 4px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { #contact .cta__btn:hover::before { translate: 120% 0; transition: translate .9s var(--cta-ease, cubic-bezier(.16, 1, .3, 1)); } }
+#contact .cta__mail { font-family: var(--font-2); font-size: 15px; font-weight: 600; text-underline-offset: 4px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  #contact .cta__float { animation: cta-bob 7.5s ease-in-out infinite alternate; animation-delay: calc(var(--i, 0) * -1.7s); }
+}
+@keyframes cta-bob { from { translate: 0 -8px; } to { translate: 0 9px; } }
+
+@media (max-width: 699px) {
+  /* Narrow screens: a wider, shorter ring with five frames so none sit on the copy. */
+  #contact { --rx: 74vw; --ry: 360px; --w: 150px; min-height: max(100svh, 780px); }
+  #contact .cta__card--phone { --w: 96px; }
+  #contact .cta__card:nth-child(2),
+  #contact .cta__card:nth-child(3),
+  #contact .cta__card:nth-child(7),
+  #contact .cta__card:nth-child(8) { display: none; }
+  #contact .cta__title { font-size: clamp(36px, 10vw, 48px); }
+  #contact .cta__text { font-size: 16px; }
+}
+}

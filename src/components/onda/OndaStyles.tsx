@@ -42,8 +42,10 @@ const built = process.env.NODE_ENV === "production" ? merge() : null;
  * separate because the motion script switches off a single scene's <style data-8b-part="scene:id"> if that
  * scene fails. The home page is static, so in production this is read once at build time.
  */
-export function OndaStyles() {
-  const styles = built ?? merge();
+export function OndaStyles({ include }: { include?: readonly string[] } = {}) {
+  const all = built ?? merge();
+  // Parts named "page:*" belong to a single route and are only loaded where that route asks for them.
+  const styles = include ? all.filter((s) => include.includes(s.name)) : all.filter((s) => !s.name.startsWith("page:"));
   return (
     <>
       {styles.map((s) => (

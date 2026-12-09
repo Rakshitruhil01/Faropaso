@@ -1,16 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Gabarito, Instrument_Serif, Onest } from "next/font/google";
+import { Instrument_Serif } from "next/font/google";
 import { baseMetadata } from "@/lib/seo";
 import { OndaStyles } from "@/components/onda/OndaStyles";
 import { motionGate } from "@/components/onda/motion-gate";
+import { gabarito, onest } from "@/components/onda/fonts";
 
 /**
  * Second root layout: the home page is its own document (the rest of the site is in the (site) group), so
  * Onda's layered CSS and scroll script never meet the old global styles. Moving between the two is a full page load.
  */
-const gabarito = Gabarito({ subsets: ["latin", "latin-ext"], variable: "--font-gabarito", display: "swap" });
-const onest = Onest({ subsets: ["latin", "latin-ext"], variable: "--font-onest", display: "swap" });
 /**
  * Quotes only (the testimonials section): a serif against the grotesque headings reads as a person speaking.
  * One weight. preload is off so pages without that section (production, until real quotes exist) never fetch it.

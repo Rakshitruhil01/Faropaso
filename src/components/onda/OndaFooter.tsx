@@ -1,7 +1,9 @@
 import { site } from "@/content/site";
 import { homeContent as c } from "@/content/home";
 import { homeStock } from "@/content/media";
-import { ArrowLink, Dot, Stock, vars } from "./parts";
+import { Dot, Stock, vars } from "./parts";
+import { HomeQuickEmail } from "./talk/QuickEmail";
+import { LogoMark } from "./LogoMark";
 
 /** Closing "Bye" with the round photo full stop, link columns and the closing call to action. */
 export function OndaFooter() {
@@ -29,22 +31,22 @@ export function OndaFooter() {
         </nav>
         <div className="footer__col">
           <p className="m-text-6 footer__label">Talk</p>
-          <a className="m-link-2" href="#contact">Start your brief</a>
+          <a className="m-link-2" href={site.cta.href}>Start your brief</a>
           {site.contacts.emailApproved && site.contacts.email ? (
             <a className="m-link-2" href={`mailto:${site.contacts.email}`}>{site.contacts.email}</a>
           ) : null}
         </div>
         <div className="footer__news">
           <p className="m-text-7">{footer.ctaTitle}<Dot /></p>
-          <div className="footer__field">
-            <ArrowLink href="#contact" label={site.cta.label} />
-          </div>
+          <HomeQuickEmail {...c.contact.closing.quick} />
           <p className="m-text-6 footer__note">{footer.ctaNote}</p>
         </div>
       </div>
       <div className="footer__legal m-text-6">
-        <p>
-          © 2026 {site.brand.name} · Design: <a href="https://8b.com/" style={{ color: "inherit" }} data-8b-credit>8B</a>
+        <p style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
+          <LogoMark size={22} />
+          <span>© 2026 {site.brand.name}</span>
+          <span>· Design: <a href="https://8b.com/" style={{ color: "inherit" }} data-8b-credit>8B</a></span>
         </p>
         <p>
           {footer.legal.map((l, i) => (

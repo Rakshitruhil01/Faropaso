@@ -1,8 +1,22 @@
-import { ENQUIRY_TYPES, LIMITS } from "./types";
+import { BUDGET_VALUES, ENQUIRY_TYPES, LIMITS } from "./types";
 import type { EnquiryAttribution, EnquiryInput, EnquiryType, FieldErrors } from "./types";
 
 const CONTROL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]{2,}$/;
+
+/** Same email rule the form and the API use, for the small email boxes that only carry an address to /talk. */
+export function isValidEmail(v: string): boolean {
+  const s = v.trim();
+  return s.length > 0 && s.length <= LIMITS.email && EMAIL_RE.test(s);
+}
+
+/** Optional phone: digits with a leading + and common separators, 7 to 15 digits in total (E.164 length). */
+export function isValidPhone(v: string): boolean {
+  const s = v.trim();
+  if (s.length > LIMITS.phone || !/^\+?[0-9][0-9 ()\-.]*$/.test(s)) return false;
+  const digits = s.replace(/\D/g, "").length;
+  return digits >= 7 && digits <= 15;
+}
 
 function str(v: unknown): string {
   return typeof v === "string" ? v.replace(CONTROL, "").trim() : "";
@@ -59,6 +73,8 @@ export function validateEnquiry(raw: Record<string, unknown>): ValidationResult 
     projectType: (ENQUIRY_TYPES as readonly string[]).includes(rawType) ? (rawType as EnquiryType) : "",
     deadline: str(raw.deadline),
     scope: typeof raw.scope === "string" ? raw.scope.replace(CONTROL, "").trim().slice(0, LIMITS.scope + 1) : "",
+    phone: str(raw.phone),
+    budget: str(raw.budget),
   };
   const errors: FieldErrors = {};
 
@@ -81,6 +97,10 @@ export function validateEnquiry(raw: Record<string, unknown>): ValidationResult 
   }
 
   if (value.scope.length > LIMITS.scope) errors.scope = `Use ${LIMITS.scope} characters or fewer.`;
+
+  if (value.phone && !isValidPhone(value.phone)) errors.phone = "Enter a valid phone number, for example +91 81234 56789.";
+
+  if (value.budget && !BUDGET_VALUES.includes(value.budget)) errors.budget = "Choose one of the listed budgets.";
 
   if (rawType && !value.projectType) errors.projectType = "Choose one of the listed project types.";
 

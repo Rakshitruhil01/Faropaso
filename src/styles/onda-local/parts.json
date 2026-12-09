@@ -1,6 +1,10 @@
 [
   { "name": "chrome", "file": "chrome.css", "after": "base" },
   { "name": "section:navigation", "file": "section-navigation.css" },
+  { "name": "qm", "file": "quick-email.css", "after": "system" },
+  { "name": "page:talk", "file": "page-talk.css", "after": "qm" },
+  { "name": "section:contact", "file": "section-contact.css" },
+  { "name": "scene:contact", "file": "scene-contact.css" },
   { "name": "section:hero", "file": "section-hero.css" },
   { "name": "scene:hero", "file": "scene-hero.css" },
   { "name": "section:method", "file": "section-method.css" },

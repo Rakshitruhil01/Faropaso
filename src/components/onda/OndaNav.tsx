@@ -2,6 +2,7 @@ import { site } from "@/content/site";
 import { homeContent as c } from "@/content/home";
 import { Dot } from "./parts";
 import { OndaNavFx } from "./OndaNavFx";
+import { LogoMark } from "./LogoMark";
 
 /** Fixed top bar and phone menu overlay. Behaviour (open, close, focus trap) lives in public/onda/onda.js. */
 export function OndaNav() {
@@ -9,8 +10,8 @@ export function OndaNav() {
     <header id="navigation" className="nav" data-8b-section="navigation">
       <OndaNavFx />
       <a className="nav__brand" href="#hero" aria-label={`${site.brand.name}, back to the top`}>
-        {site.brand.name}
-        <Dot />
+        <LogoMark size={30} />
+        <span className="nav__word">{site.brand.name}<Dot /></span>
       </a>
       <nav className="nav__links" aria-label="Main">
         <ul data-8b-items=":scope > li">

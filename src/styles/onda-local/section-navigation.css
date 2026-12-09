@@ -35,10 +35,12 @@
 
 #navigation .nav__brand {
   grid-column: 1; justify-self: start;
-  display: inline-flex; align-items: baseline; height: var(--nav-h); padding: 9px 18px 0; box-sizing: border-box;
+  display: inline-flex; align-items: center; gap: 9px; height: var(--nav-h); padding: 0 18px 0 12px; box-sizing: border-box;
   border-radius: var(--radius-2); color: var(--color-2);
   font-family: var(--font-1); font-size: 25px; font-weight: 800; line-height: 1.2; letter-spacing: -0.05em; text-decoration: none;
 }
+#navigation .nav__word { display: inline-flex; align-items: baseline; padding-top: 3px; }
+#navigation .nav__brand .logo-mark { display: block; flex: none; object-fit: contain; }
 #navigation .nav__links {
   grid-column: 2;
   height: var(--nav-h); padding: 0 8px; box-sizing: border-box;
@@ -118,3 +120,4 @@
   #navigation .nav__brand, #navigation .nav__links, #navigation .nav__cta, #navigation .nav__menu { transition: none; }
 }
 }
+

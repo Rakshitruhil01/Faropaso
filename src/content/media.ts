@@ -100,6 +100,23 @@ export const homeStock = {
     unsplash("home-journal-3", "1581080247486-57989c1f14ab", "Bold yellow and blue type printed on a box", 1140, 1426),
     unsplash("home-journal-4", "1542626991-cbc4e32524cc", "Handwritten sticky notes pinned to a corkboard after a research session", 1140, 1426),
   ],
+  /**
+   * Closing "Let's talk" section: seven small crops (same registered photos as above, requested at card size
+   * so the arc stays light) shown inside generic browser and phone frames. Order matches CARDS in OndaContact.
+   * They are stand-ins for future project screens, never presented as client work.
+   */
+  closing: [
+    unsplash("home-closing-1", "1617825295690-28ae56c56135", "Pink and green printed boxes stacked together", 640, 480),
+    unsplash("home-closing-2", "1558324190-c940eb141401", "Rows of arcade machines glowing with neon light", 480, 600),
+    unsplash("home-closing-3", "1614149162883-504ce4d13909", "Black wireless headphones lit in red and blue", 640, 480),
+    unsplash("home-closing-4", "1769675353367-e581059c7c43", "Violet light trails curving across a dark background", 640, 480),
+    unsplash("home-closing-5", "1658296777645-0f389d06867c", "A hiker with a backpack standing on a rock above green mountains", 480, 600),
+    unsplash("home-closing-6", "1713371690087-baafaf440240", "A smiling woman in an orange sweater against a lilac wall", 640, 480),
+    unsplash("home-closing-7", "1544213456-bc37cb97df74", "Visitors walking among white statues in a gallery with blue walls", 480, 600),
+    unsplash("home-closing-8", "1601972599720-36938d4ecd31", "A hand holding a phone that shows a food ordering app", 640, 480),
+    unsplash("home-closing-9", "1587241321921-91a834d6d191", "A baker in front of warmly lit wooden shelves of bread", 640, 480),
+  ],
+
   /** Stand-in portraits for the testimonials layout preview only. Real quotes use the client's own approved photo, or none. */
   people: [
     unsplash("home-person-1", "1573496359142-b8d87734a5a2", "A smiling woman in a grey blazer beside an orange wall", 800, 1000),

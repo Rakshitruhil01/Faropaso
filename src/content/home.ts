@@ -7,6 +7,9 @@ import { site } from "./site";
  */
 export interface Link { label: string; href: string }
 
+/** The brief lives on its own page; every "start" call to action on the home page goes straight there. */
+const TALK = site.cta.href;
+
 export const homeContent = {
   nav: [
     { label: "Work", href: "#work" },
@@ -15,7 +18,7 @@ export const homeContent = {
     { label: "Team", href: "#studio" },
     { label: "Engagement", href: "#journal" },
   ] as Link[],
-  navCta: { label: site.cta.label, href: "#contact" } as Link,
+  navCta: { label: site.cta.label, href: TALK } as Link,
   menuFoot: "Landing page and web build studio",
 
   hero: {
@@ -36,7 +39,7 @@ export const homeContent = {
       { label: "How a project runs", href: "#method" },
       { label: "The team", href: "#studio" },
       { label: "How engagements work", href: "#journal" },
-      { label: site.cta.label, href: "#contact" },
+      { label: site.cta.label, href: TALK },
     ] as Link[],
   },
 
@@ -98,7 +101,7 @@ export const homeContent = {
       { name: "Front-end engineering", owns: "Figma to code, forms" },
       { name: "Quality and accessibility", owns: "Devices, handover" },
     ],
-    cta: { label: "Start your brief", href: "#contact" } as Link,
+    cta: { label: "Start your brief", href: TALK } as Link,
   },
 
   engagement: {
@@ -122,11 +125,14 @@ export const homeContent = {
   faq: { title: "Questions buyers ask first" },
 
   contact: {
-    lead: "Send your design or tell us what you’re launching. We’ll review the scope and reply with the next step. A written brief is enough: you do not need a call to start.",
-    audiences: [
-      { name: "Founders and product teams", text: "A clear product story and a working signup or demo path." },
-      { name: "Design and branding agencies", text: "A reliable build partner for approved Figma files: staging, predictable feedback, editable source and a clean handoff." },
-    ],
+    /** The closing call to action above the footer. The brief itself lives on its own page (/talk). */
+    closing: {
+      title: "Ready to discuss your project with us?",
+      text: "Let’s talk about how we can design, build, and grow a product that puts you in the top 1%",
+      button: { label: "Get in touch", href: TALK } as Link,
+      /** The small email box in the footer: it opens /talk with the address already filled in. */
+      quick: { label: "Start with your email", placeholder: "you@company.com", button: "Continue", hint: "We open the brief with it filled in." },
+    },
   },
 
   footer: {

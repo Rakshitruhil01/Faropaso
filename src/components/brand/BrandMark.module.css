@@ -1,7 +1,7 @@
+/* The Faropaso mark (white ring, violet disk) sits on a dark rounded tile, so it reads in light and dark themes. */
 .mark {
   flex: none;
   display: block;
-  background-color: currentColor;
-  -webkit-mask: url("/brand/logo-f.png") center / contain no-repeat;
-  mask: url("/brand/logo-f.png") center / contain no-repeat;
+  border-radius: 24%;
+  background: #0d0c11 url("/brand/faropaso-mark.png") center / 86% no-repeat;
 }

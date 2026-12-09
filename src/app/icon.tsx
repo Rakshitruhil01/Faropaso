@@ -5,9 +5,9 @@ import { join } from "node:path";
 export const size = { width: 32, height: 32 };
 export const contentType = "image/png";
 
-/** The stepped F on a lime tile, read from public/brand/logo-f.png. */
+/** The white ring and violet disk on a dark tile, read from public/brand/faropaso-mark.png. */
 export default async function Icon() {
-  const png = await readFile(join(process.cwd(), "public", "brand", "logo-f.png"));
+  const png = await readFile(join(process.cwd(), "public", "brand", "faropaso-mark.png"));
   const src = `data:image/png;base64,${png.toString("base64")}`;
   return new ImageResponse(
     (
@@ -18,12 +18,12 @@ export default async function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#ccff65",
+          background: "#0d0c11",
           borderRadius: 6,
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt="" height={20} width={Math.round(20 * 0.8)} />
+        <img src={src} alt="" height={26} width={26} />
       </div>
     ),
     size,

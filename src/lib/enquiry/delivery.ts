@@ -37,6 +37,8 @@ function formatEnquiryEmail(record: EnquiryRecord): { subject: string; text: str
     `Service: ${record.serviceInterest}`,
     `Name: ${enquiry.name}`,
     `Email: ${enquiry.email}`,
+    enquiry.phone ? `Phone: ${enquiry.phone}` : "",
+    enquiry.budget ? `Budget: ${enquiry.budget}` : "",
     enquiry.deadline ? `Deadline: ${enquiry.deadline}` : "",
     enquiry.reference ? `Reference link: ${enquiry.reference}` : "",
     "",
