@@ -1,5 +1,6 @@
 import { homeContent as c } from "@/content/home";
 import { getVisibleStats, type Stat } from "@/content/stats";
+import { isProduction } from "@/lib/seo";
 import { Dot, vars } from "./parts";
 
 /** Each digit is a reel of 0-9 twice over; the CSS rolls it from the top and parks it on `--d` in the second run. */
@@ -34,7 +35,7 @@ function spoken({ prefix = "", value, suffix = "" }: Stat) {
  * (src/content/stats.ts).
  */
 export function OndaStats() {
-  const items = getVisibleStats(process.env.NODE_ENV === "production");
+  const items = getVisibleStats(isProduction);
   if (items.length === 0) return null;
 
   return (

@@ -1,5 +1,6 @@
 import { homeContent as c } from "@/content/home";
 import { getVisibleTestimonials } from "@/content/testimonials";
+import { isProduction } from "@/lib/seo";
 import { Dot, Stock, vars } from "./parts";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -20,7 +21,7 @@ const initials = (name: string) =>
  * Renders nothing in production until a real, approved quote exists (src/content/testimonials.ts).
  */
 export function OndaTestimonials() {
-  const { items, preview } = getVisibleTestimonials(process.env.NODE_ENV === "production");
+  const { items, preview } = getVisibleTestimonials(isProduction);
   if (items.length === 0) return null;
 
   const t = c.testimonials;
