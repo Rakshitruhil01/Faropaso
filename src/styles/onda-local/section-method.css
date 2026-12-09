@@ -1,0 +1,29 @@
+@layer sections {
+#method { position: relative; padding: var(--space-2) var(--space-1); background: var(--color-2); }
+#method .method__head { display: grid; gap: 24px; max-width: 60rem; margin-bottom: clamp(48px, 9vh, 110px); }
+#method .method__lead { max-width: 34rem; }
+#method .method__body { display: grid; grid-template-columns: minmax(0, 1fr) 92px; gap: 20px; align-items: start; }
+/* inline-size container: the counter in the middle scales with the ring, not the viewport. */
+#method .method__ring { position: relative; grid-column: 2; grid-row: 1; width: 100%; aspect-ratio: 1; container-type: inline-size; }
+#method .method__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; rotate: -90deg; }
+#method .method__track { fill: none; stroke: color-mix(in srgb, var(--color-1) 14%, transparent); stroke-width: 1.5; }
+#method .method__glow { fill: none; stroke: var(--color-3); stroke-width: 16; stroke-linecap: round; opacity: 0.16; }
+#method .method__arc { fill: none; stroke: var(--color-3); stroke-width: 5; stroke-linecap: round; }
+#method .method__station { position: absolute; left: calc(50% + 42.5% * var(--x)); top: calc(50% + 42.5% * var(--y)); width: 9%; height: 9%; margin: -4.5% 0 0 -4.5%; border-radius: var(--radius-2); background: var(--color-3); }
+#method .method__station::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--color-3); border-radius: inherit; opacity: 0; }
+#method .method__arm { position: absolute; inset: 7.5%; }
+#method .method__runner { position: absolute; left: 50%; top: 0; width: 15%; height: 15%; margin: -7.5% 0 0 -7.5%; border: 3px solid var(--color-3); border-radius: var(--radius-2); background: var(--color-2); }
+/* Step counter: only shown when the scroll animation runs (see scene-method.css). */
+#method .method__core { display: none; }
+#method .method__count { display: grid; justify-items: center; gap: 0.35em; color: var(--color-1); text-align: center; }
+#method .method__count b { font-family: var(--font-1); font-size: clamp(2.75rem, 34cqi, 9rem); font-weight: 800; line-height: 0.85; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
+#method .method__count i { font-family: var(--font-2); font-size: clamp(0.75rem, 6.5cqi, 1.25rem); font-style: normal; font-weight: 600; letter-spacing: 0.02em; color: var(--color-3); }
+#method .method__steps { grid-column: 1; grid-row: 1; display: grid; gap: clamp(56px, 18vh, 170px); }
+#method .step { display: grid; gap: 14px; max-width: 34rem; }
+#method .step__text { color: var(--color-6); }
+@media (min-width: 900px) {
+  #method .method__body { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 7vw; }
+  #method .method__ring { width: min(100%, 50svh); justify-self: center; grid-column: 1; }
+  #method .method__steps { grid-column: 2; padding-block: 8svh 14svh; }
+}
+}

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, IBM_Plex_Mono } from "next/font/google";
+import { Gabarito, IBM_Plex_Mono, Onest } from "next/font/google";
 import { baseMetadata } from "@/lib/seo";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -8,11 +8,9 @@ import { ScrollProgress } from "@/components/motion";
 import { THEME_COLORS, themeInitScript } from "@/lib/theme";
 import "@/styles/globals.css";
 
-const geist = Geist({
-  subsets: ["latin"],
-  variable: "--font-geist",
-  display: "swap",
-});
+/** Same families as the Onda home page, so both root layouts feel like one site. */
+const gabarito = Gabarito({ subsets: ["latin"], variable: "--font-gabarito", display: "swap" });
+const onest = Onest({ subsets: ["latin"], variable: "--font-onest", display: "swap" });
 /** Technical labels only; not needed for the first paint, so it is not preloaded. */
 const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
@@ -38,7 +36,7 @@ const noJsStyles = `[data-nojs-show="block"]{display:block!important}[data-nojs-
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${geist.variable} ${plexMono.variable}`}
+    <html lang="en" className={`${gabarito.variable} ${onest.variable} ${plexMono.variable}`}
       data-theme="light"
       data-motion={process.env.NEXT_PUBLIC_MOTION === "off" ? "off" : undefined}
       suppressHydrationWarning

@@ -1,0 +1,10 @@
+/*
+ * Page chrome. The native scrollbar is hidden on the home page: it cut a grey strip through the full-bleed
+ * photos and the dark sections, and made the layout 15px narrower than the screen. Scrolling itself is
+ * untouched (wheel, touch, keyboard, drag on the page all work); position is shown by the progress line in the
+ * navigation instead. Both rules are needed: the first covers Firefox and current Chromium, the second older WebKit.
+ */
+@layer base {
+  html { scrollbar-width: none; -ms-overflow-style: none; }
+  html::-webkit-scrollbar { display: none; width: 0; height: 0; }
+}

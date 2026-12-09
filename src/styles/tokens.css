@@ -1,4 +1,4 @@
-/* Faropaso design tokens: "Modern Precision" (ivory, graphite, electric lime).
+/* Faropaso design tokens: Onda palette (white, ink, violet) with Gabarito and Onest.
    Single source of truth. Components use the semantic tokens; raw hex lives only in this file.
    Contrast ratios are recorded in docs/THEME.md. Theme is set via <html data-theme="light|dark">
    by the inline script in layout.tsx (system preference is resolved there). */
@@ -9,46 +9,47 @@
   color-scheme: light;
 
   /* Surfaces */
-  --bg: #f5f4ef;
-  --surface: #fbfaf6;
-  --surface-2: #ecebe4;
-  --inverse-bg: #161816;
-  --inverse-surface: #1e211e;
+  --bg: #ffffff;
+  --surface: #f7f6fa;
+  --surface-2: #efeef4;
+  --inverse-bg: #0d0c11;
+  --inverse-surface: #1f1d26;
 
   /* Text */
-  --text: #161816;
-  --text-muted: #5b5f58;
-  --text-on-inverse: #f5f4ef;
-  --text-muted-on-inverse: #a3a89f;
+  --text: #0d0c11;
+  --text-muted: #5d5a67;
+  --text-on-inverse: #ffffff;
+  --text-muted-on-inverse: #aaa7b4;
 
   /* Lines */
-  --border: #dadbd4;
-  --border-strong: #bfc3b8;
-  --border-ui: #858a7f; /* >= 3:1 non-text contrast, for input outlines and controls */
-  --border-on-inverse: #2d312d;
+  --border: #e4e2ec;
+  --border-strong: #cbc8d6;
+  --border-ui: #858194; /* >= 3:1 non-text contrast, for input outlines and controls */
+  --border-on-inverse: #2e2b39;
 
-  /* Accent: electric lime. Fills only on light backgrounds; --accent-text for text. */
-  --accent: #ccff65;
-  --accent-ink: #161816;
-  --accent-hover: #bdf24f;
-  --accent-text: #4d6b00;
+  /* Accent: Onda violet. White ink on fills; --accent-text for text; --accent-on-inverse for text on dark bands. */
+  --accent: #6c3cff;
+  --accent-ink: #ffffff;
+  --accent-hover: #5a2ae6;
+  --accent-text: #6c3cff;
+  --accent-on-inverse: #9b7bff; /* violet text on near-black needs a lighter step to keep 4.5:1 */
 
   /* Button hover wipe (graphite on ivory) */
-  --wipe-bg: #161816;
-  --wipe-ink: #f5f4ef;
+  --wipe-bg: #0d0c11;
+  --wipe-ink: #ffffff;
 
   /* Focus and feedback */
-  --focus-ring: #161816;
+  --focus-ring: #6c3cff;
   --success: #2f7d32;
   --danger: #b3261e;
 
   /* Elevation: prefer borders over shadows */
-  --shadow-sm: 0 1px 0 rgb(22 24 22 / 0.04);
-  --shadow-md: 0 8px 24px -12px rgb(22 24 22 / 0.18);
-  --shadow-lg: 0 14px 32px -16px rgb(22 24 22 / 0.22);
-  --shadow-screen: 0 1px 0 rgb(22 24 22 / 0.06), 0 18px 40px -24px rgb(22 24 22 / 0.3);
-  --shadow-card-hover: 0 10px 24px -14px rgb(22 24 22 / 0.22);
-  --overlay: rgb(22 24 22 / 0.8);
+  --shadow-sm: 0 1px 0 rgb(13 12 17 / 0.04);
+  --shadow-md: 0 8px 24px -12px rgb(13 12 17 / 0.18);
+  --shadow-lg: 0 14px 32px -16px rgb(13 12 17 / 0.22);
+  --shadow-screen: 0 1px 0 rgb(13 12 17 / 0.06), 0 18px 40px -24px rgb(13 12 17 / 0.3);
+  --shadow-card-hover: 0 10px 24px -14px rgb(13 12 17 / 0.22);
+  --overlay: rgb(13 12 17 / 0.8);
   --image-filter: none;
 }
 
@@ -56,46 +57,47 @@
 :root[data-theme="dark"] [data-tone="base"] {
   color-scheme: dark;
 
-  --bg: #0e100e;
-  --surface: #161816;
-  --surface-2: #1e211e;
-  --inverse-bg: #181b18;
-  --inverse-surface: #222622;
+  --bg: #0d0c11;
+  --surface: #17151d;
+  --surface-2: #1f1d26;
+  --inverse-bg: #14121a;
+  --inverse-surface: #232030;
 
-  --text: #f5f4ef;
-  --text-muted: #a3a89f;
-  --text-on-inverse: #f5f4ef;
-  --text-muted-on-inverse: #a3a89f;
+  --text: #f4f3f8;
+  --text-muted: #aaa7b4;
+  --text-on-inverse: #f4f3f8;
+  --text-muted-on-inverse: #aaa7b4;
 
-  --border: #2a2e2a;
-  --border-strong: #3a3f3a;
-  --border-ui: #6b716a;
-  --border-on-inverse: #303530;
+  --border: #2a2733;
+  --border-strong: #3b3748;
+  --border-ui: #716d80;
+  --border-on-inverse: #322f3d;
 
-  --accent: #ccff65;
-  --accent-ink: #161816;
-  --accent-hover: #daff8a;
-  --accent-text: #ccff65;
+  --accent: #7c52ff;
+  --accent-ink: #ffffff;
+  --accent-hover: #9168ff;
+  --accent-text: #9b7bff;
+  --accent-on-inverse: #9b7bff;
 
-  --wipe-bg: #f5f4ef;
-  --wipe-ink: #161816;
+  --wipe-bg: #f4f3f8;
+  --wipe-ink: #0d0c11;
 
-  --focus-ring: #ccff65;
+  --focus-ring: #9b7bff;
   --success: #7bd389;
   --danger: #ff8a80;
 
   --shadow-sm: none;
-  --shadow-md: 0 0 0 1px rgb(245 244 239 / 0.06);
-  --shadow-lg: 0 0 0 1px rgb(245 244 239 / 0.08);
-  --shadow-screen: 0 0 0 1px rgb(245 244 239 / 0.08);
-  --shadow-card-hover: 0 0 0 1px rgb(245 244 239 / 0.14);
+  --shadow-md: 0 0 0 1px rgb(244 243 248 / 0.06);
+  --shadow-lg: 0 0 0 1px rgb(244 243 248 / 0.08);
+  --shadow-screen: 0 0 0 1px rgb(244 243 248 / 0.08);
+  --shadow-card-hover: 0 0 0 1px rgb(244 243 248 / 0.14);
   --overlay: rgb(0 0 0 / 0.82);
   --image-filter: brightness(0.92) contrast(1.02);
 }
 
 :root,
 [data-tone="base"] {
-  --border-ui-on-inverse: #6b716a; /* >= 3:1 on the inverse surfaces in both themes */
+  --border-ui-on-inverse: #716d80; /* >= 3:1 on the inverse surfaces in both themes */
 
   /* Legacy aliases: existing components keep using --color-*; they resolve to the semantic tokens. */
   --color-canvas: var(--bg);
@@ -113,15 +115,15 @@
   --color-focus-offset: var(--bg);
   --color-footer-bg: var(--inverse-bg);
   --color-footer-ink: var(--text-on-inverse);
-  --color-footer-accent: var(--accent);
+  --color-footer-accent: var(--accent-on-inverse);
   --color-band-bg: var(--inverse-bg);
   --color-band-ink: var(--text-on-inverse);
   --color-band-muted: var(--text-muted-on-inverse);
-  --color-band-accent: var(--accent);
+  --color-band-accent: var(--accent-on-inverse);
 
   /* Type families (set by next/font in layout.tsx) */
-  --font-display: var(--font-geist), system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-body: var(--font-geist), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-gabarito), "Arial Black", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: var(--font-onest), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
   /* Type scale (fluid, rem-based so it respects user zoom) */
@@ -151,11 +153,11 @@
   --gutter: clamp(1.25rem, 0.5rem + 3.5vw, 3rem);
 
   /* Radius */
-  --radius-btn: 8px;
-  --radius-card: 14px;
+  --radius-btn: 999px;
+  --radius-card: 24px;
   --radius-sm: 6px;
   --radius-md: 12px;
-  --radius-lg: 16px;
+  --radius-lg: 24px;
   --radius-pill: 999px;
 
   /* Content widths */

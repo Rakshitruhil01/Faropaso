@@ -1,0 +1,92 @@
+/*
+ * How a project runs: a ring the scroll draws round, beside four steps.
+ *
+ * Everything hangs off ONE scroll timeline (--method-steps, the step list passing through the viewport), so
+ * the arc, the runner, the stops, the counter and the step text can never drift apart.
+ *
+ * Progress p runs 0..1 over the ring's trip: the runner reaches stop i at p = i/n. Each piece reads its own
+ * window out of that range with --m-from (scroll before the trip starts) and --m-run (its length).
+ * Only opacity, translate, scale and stroke-dashoffset animate. Gated by [data-8b-live], so reduced motion
+ * and browsers without scroll timelines get the static ring (fully drawn, no counter).
+ */
+@layer scenes {
+[data-8b-live] #method { --m-from: 38vh; --m-run: calc(100% - 100vh); }
+
+[data-8b-live] #method .method__ring { position: sticky; top: 104px; }
+@media (min-width: 900px) {
+  [data-8b-live] #method .method__ring { top: calc(50svh - min(25svh, 21vw)); }
+  [data-8b-live] #method .method__core { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+  [data-8b-live] #method .method__count { grid-area: 1 / 1; opacity: 0; }
+}
+
+[data-8b-live] #method .method__body { timeline-scope: --method-steps; }
+[data-8b-live] #method .method__steps { view-timeline: --method-steps block; }
+
+/* The trip: arc, its glow and the runner share the full range, linear. */
+[data-8b-live] #method :is(.method__arc, .method__glow, .method__arm) {
+  animation-timeline: --method-steps;
+  animation-range: cover var(--m-from) cover calc(var(--m-from) + var(--m-run));
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+[data-8b-live] #method :is(.method__arc, .method__glow) { animation-name: method-arc-draw; }
+[data-8b-live] #method .method__arm { animation-name: method-arm-turn; }
+
+/* Per-stop windows. --m-at is when the runner arrives; --m-lead starts a little early so text is ready. */
+[data-8b-live] #method :is(.step, .method__count, .method__station) {
+  --m-at: calc(var(--i) / var(--n));
+  --m-lead: max(0, var(--m-at) - 0.03);
+  --m-next: calc(var(--m-at) + 1 / var(--n) - 0.03);
+  animation-timeline: --method-steps, --method-steps;
+  animation-timing-function: linear;
+}
+
+/* Step text: rises and lights as the runner approaches, then recedes once it has moved on. */
+[data-8b-live] #method .step {
+  animation-name: method-step-in, method-step-out;
+  animation-range:
+    cover calc(var(--m-from) + var(--m-lead) * var(--m-run)) cover calc(var(--m-from) + (var(--m-lead) + 0.07) * var(--m-run)),
+    cover calc(var(--m-from) + var(--m-next) * var(--m-run)) cover calc(var(--m-from) + (var(--m-next) + 0.07) * var(--m-run));
+  animation-fill-mode: both, forwards;
+}
+[data-8b-live] #method .step:last-child { animation-name: method-step-in; }
+
+/* Counter in the ring: the current stage swaps in as the runner arrives. */
+@media (min-width: 900px) {
+  [data-8b-live] #method .method__count {
+    animation-name: method-count-in, method-count-out;
+    animation-range:
+      cover calc(var(--m-from) + var(--m-lead) * var(--m-run)) cover calc(var(--m-from) + (var(--m-lead) + 0.07) * var(--m-run)),
+      cover calc(var(--m-from) + var(--m-next) * var(--m-run)) cover calc(var(--m-from) + (var(--m-next) + 0.05) * var(--m-run));
+    animation-fill-mode: both, forwards;
+  }
+  [data-8b-live] #method .method__count:last-child { animation-name: method-count-in; }
+}
+
+/* Stops: fill and swell on arrival (overshoot easing), settle, and send out one ring. */
+[data-8b-live] #method .method__station {
+  animation-name: method-station-swell, method-station-settle;
+  animation-range:
+    cover calc(var(--m-from) + var(--m-at) * var(--m-run)) cover calc(var(--m-from) + (var(--m-at) + 0.05) * var(--m-run)),
+    cover calc(var(--m-from) + (var(--m-at) + 0.06) * var(--m-run)) cover calc(var(--m-from) + (var(--m-at) + 0.14) * var(--m-run));
+  animation-timing-function: linear(0, 0.1444, 0.278, 0.4011, 0.514, 0.6172, 0.711, 0.7958, 0.872, 0.9399, 1, 1.0526, 1.098, 1.1367, 1.169, 1.1953, 1.216, 1.2314, 1.242, 1.2481, 1.25, 1.2482, 1.243, 1.2348, 1.224, 1.2109, 1.196, 1.1796, 1.162, 1.1437, 1.125, 1.1063, 1.088, 1.0704, 1.054, 1.0391, 1.026, 1.0152, 1.007, 1.0018, 1), linear;
+  animation-fill-mode: both, forwards;
+}
+[data-8b-live] #method .method__station::after {
+  animation-name: method-station-ping;
+  animation-timeline: --method-steps;
+  animation-range: cover calc(var(--m-from) + var(--m-at) * var(--m-run)) cover calc(var(--m-from) + (var(--m-at) + 0.12) * var(--m-run));
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-fill-mode: forwards;
+}
+
+@keyframes method-arc-draw { 0% { stroke-dashoffset: 1; } 100% { stroke-dashoffset: 0; } }
+@keyframes method-arm-turn { 0% { rotate: 0deg; } 100% { rotate: 360deg; } }
+@keyframes method-step-in { 0% { opacity: 0.18; translate: 0 28px; } 100% { opacity: 1; translate: 0 0; } }
+@keyframes method-step-out { 0% { opacity: 1; } 100% { opacity: 0.38; } }
+@keyframes method-count-in { 0% { opacity: 0; translate: 0 22px; scale: 0.92; } 100% { opacity: 1; translate: 0 0; scale: 1; } }
+@keyframes method-count-out { 0% { opacity: 1; translate: 0 0; } 100% { opacity: 0; translate: 0 -22px; } }
+@keyframes method-station-swell { 0% { scale: 0.4; background-color: var(--color-5); } 100% { scale: 1.35; background-color: var(--color-3); } }
+@keyframes method-station-settle { 0% { scale: 1.35; } 100% { scale: 1; } }
+@keyframes method-station-ping { 0% { opacity: 0.7; scale: 1; } 100% { opacity: 0; scale: 3.2; } }
+}

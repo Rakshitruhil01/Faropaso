@@ -2,7 +2,7 @@
 
 export const THEME_STORAGE_KEY = "faropaso-theme";
 export const THEME_EVENT = "faropaso-themechange";
-export const THEME_COLORS = { light: "#F5F4EF", dark: "#0E100E" } as const;
+export const THEME_COLORS = { light: "#FFFFFF", dark: "#0D0C11" } as const;
 
 export type ThemePref = "system" | "light" | "dark";
 export type ResolvedTheme = "light" | "dark";

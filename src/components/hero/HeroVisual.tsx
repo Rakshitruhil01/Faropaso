@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import styles from "./Hero.module.css";
 
-const HeroScene = dynamic(() => import("./HeroScene"), { ssr: false });
+const HeroBeaconCanvas = dynamic(() => import("./HeroBeaconCanvas"), { ssr: false });
 
 function hasWebGL() {
   try {
@@ -16,25 +16,24 @@ function hasWebGL() {
 }
 
 /**
- * 3D phone and browser on wide screens with WebGL. Everything else (phones, no WebGL, data saver)
- * keeps the code-drawn demo that is passed in as `fallback`, so nothing is lost.
+ * Loads the persistent WebGL hero scene ("The Beacon Step") client-side when WebGL is available
+ * and data-saver is off. The scene rests on the slot below. Everything else keeps the code-drawn
+ * demo passed in as `fallback`.
  */
 export function HeroVisual({ fallback, label }: { fallback: React.ReactNode; label: string }) {
   const [on, setOn] = useState(false);
+  const [slot, setSlot] = useState<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    const wide = window.matchMedia("(min-width: 48em)");
     const saver = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-    const apply = () => setOn(wide.matches && !saver && hasWebGL());
-    apply();
-    wide.addEventListener("change", apply);
-    return () => wide.removeEventListener("change", apply);
+    setOn(!saver && hasWebGL());
   }, []);
 
   if (!on) return <>{fallback}</>;
   return (
-    <div className={styles.scene} role="img" aria-label={label}>
-      <HeroScene />
-    </div>
+    <>
+      <div ref={setSlot} className={styles.beaconSlot} role="img" aria-label={label} />
+      {slot && <HeroBeaconCanvas anchor={slot} />}
+    </>
   );
 }

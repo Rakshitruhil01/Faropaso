@@ -1,0 +1,93 @@
+.page { background: #e8e7e0; }
+.bar {
+  position: sticky;
+  top: var(--header-height);
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  padding: 0.6rem var(--gutter);
+  background: #161816;
+  color: #f5f4ef;
+  font-size: 0.875rem;
+}
+.barTitle { margin: 0; font-weight: 600; margin-right: auto; }
+.toggle { display: inline-flex; border: 1px solid #5b5f58; border-radius: 999px; overflow: hidden; }
+.toggle button { min-height: 2.5rem; padding: 0 1rem; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.toggle button[aria-pressed="true"] { background: #ccff65; color: #161816; font-weight: 600; }
+.toggle button:focus-visible { outline: 2px solid #ccff65; outline-offset: -2px; }
+.check { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; cursor: pointer; }
+@media (min-width: 72em) { .toggle { display: none; } }
+
+.cols { display: grid; grid-template-columns: minmax(0, 1fr); }
+.col { min-width: 0; }
+@media (max-width: 71.99em) { .col[data-hidden="true"] { display: none; } }
+@media (min-width: 72em) {
+  .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 4px; }
+}
+.tag {
+  margin: 0;
+  padding: 0.5rem var(--gutter);
+  background: #ccff65;
+  color: #161816;
+  font: 600 0.8125rem/1.2 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.live, .warm, .dark { background: var(--bg); color: var(--text); }
+
+/* B: the light tokens, forced. Same rule shape as tokens.css, with more specificity so it wins inside a dark page. */
+:root[data-theme] .warm,
+:root[data-theme] .warm [data-tone="base"] {
+  color-scheme: light;
+  --bg: #f5f4ef;
+  --surface: #fbfaf6;
+  --surface-2: #ecebe4;
+  --text: #161816;
+  --text-muted: #5b5f58;
+  --border: #dadbd4;
+  --border-strong: #bfc3b8;
+  --border-ui: #858a7f;
+  --accent: #ccff65;
+  --accent-ink: #161816;
+  --accent-hover: #bdf24f;
+  --accent-text: #4d6b00;
+  --wipe-bg: #161816;
+  --wipe-ink: #f5f4ef;
+  --focus-ring: #161816;
+  --shadow-sm: 0 1px 0 rgb(22 24 22 / 0.04);
+  --shadow-md: 0 8px 24px -12px rgb(22 24 22 / 0.18);
+  --shadow-card-hover: 0 10px 24px -14px rgb(22 24 22 / 0.22);
+  --image-filter: none;
+}
+
+/* A, pinned to the dark tokens (optional). */
+:root[data-theme] .dark,
+:root[data-theme] .dark [data-tone="base"] {
+  color-scheme: dark;
+  --bg: #0e100e;
+  --surface: #161816;
+  --surface-2: #1e211e;
+  --text: #f5f4ef;
+  --text-muted: #a3a89f;
+  --border: #2a2e2a;
+  --border-strong: #3a3f3a;
+  --border-ui: #6b716a;
+  --accent: #ccff65;
+  --accent-ink: #161816;
+  --accent-hover: #daff8a;
+  --accent-text: #ccff65;
+  --wipe-bg: #f5f4ef;
+  --wipe-ink: #161816;
+  --focus-ring: #ccff65;
+  --shadow-sm: none;
+  --shadow-md: 0 0 0 1px rgb(245 244 239 / 0.06);
+  --shadow-card-hover: 0 0 0 1px rgb(245 244 239 / 0.14);
+  --image-filter: brightness(0.92) contrast(1.02);
+}
+
+.slice { overflow: hidden; }
+/* Only the first stretch of the projects section. */
+.workClip { max-height: 34rem; overflow: hidden; }

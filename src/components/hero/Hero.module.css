@@ -1,5 +1,6 @@
 .hero {
   position: relative;
+  z-index: 1;
   overflow: clip;
   padding-block: var(--space-5) var(--space-6);
   display: grid;
@@ -29,6 +30,8 @@
 
 /* Dark studio delivery standards & live ticker band */
 .proofBand {
+  position: relative;
+  z-index: 1;
   background: var(--color-band-bg);
   color: var(--color-band-ink);
   padding-block: var(--space-6) var(--space-5);
@@ -76,19 +79,19 @@
 }
 
 
-/* 3D hero scene (wide screens with WebGL). The canvas fills this box; the glow sits behind it. */
-.scene {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1 / 0.95;
-  isolation: isolate;
+/* Persistent WebGL hero scene ("The Beacon Step"). Sits fixed behind the hero; the slot reserves space on the right. */
+.beaconCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0; /* first child of <body>: page content (later in the DOM) paints above it */
 }
-.scene::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 12% 8%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 38%, transparent), transparent);
-  filter: blur(18px);
+.beaconSlot {
+  width: 100%;
+  min-height: 16rem;
+}
+@media (min-width: 64rem) {
+  .beaconSlot { min-height: 28rem; }
 }
