@@ -35,11 +35,29 @@ export function CaseTemplate({ c }: { c: WorkCase }) {
       <p className={styles.eyebrow}><Link href="/work-we-do">Selected work</Link></p>
       {label && <p className={styles.badge}>{label}</p>}
       <h1 className={styles.caseTitle}>{c.title}</h1>
-      <p className={styles.summary}>{c.summary}</p>
-      <dl className={styles.facts}>
-        <div><dt>Buyer task</dt><dd>{c.buyerTask}</dd></div>
-        <div><dt>Our contribution</dt><dd>{c.role}</dd></div>
-      </dl>
+
+      {/* The artifact comes first; the Work page already carries the summary, task and contribution. */}
+      <section id="preview" className={styles.previewBlock} aria-labelledby="case-preview">
+        <h2 id="case-preview" className="visually-hidden">Guided preview</h2>
+        {c.sampleDemo && !(desktop?.src || mobile?.src) ? (
+          <DemoStage hideLabel />
+        ) : (
+          <div className={styles.results}>
+            {desktop && (
+              <figure className={styles.figure}>
+                <WorkScreen item={desktop} label="desktop result" />
+                <figcaption>Desktop</figcaption>
+              </figure>
+            )}
+            {mobile && (
+              <figure className={`${styles.figure} ${styles.mobileFig}`}>
+                <WorkScreen item={mobile} label="mobile result" />
+                <figcaption>Mobile</figcaption>
+              </figure>
+            )}
+          </div>
+        )}
+      </section>
 
       {(c.audience || c.problem) && (
         <Step n="audience" title="Audience and problem">
@@ -62,29 +80,6 @@ export function CaseTemplate({ c }: { c: WorkCase }) {
               <figcaption>{c.decision.caption}</figcaption>
             </figure>
           ) : null}
-        </Step>
-      )}
-      {c.sampleDemo && !(desktop?.src || mobile?.src) && (
-        <Step n="sample" title="Sample screens">
-          <DemoStage />
-        </Step>
-      )}
-      {(desktop?.src || mobile?.src || !c.sampleDemo) && (desktop || mobile) && (
-        <Step n="result" title="Result on desktop and mobile">
-          <div className={styles.results}>
-            {desktop && (
-              <figure className={styles.figure}>
-                <WorkScreen item={desktop} label="desktop result" />
-                <figcaption>Desktop</figcaption>
-              </figure>
-            )}
-            {mobile && (
-              <figure className={`${styles.figure} ${styles.mobileFig}`}>
-                <WorkScreen item={mobile} label="mobile result" />
-                <figcaption>Mobile</figcaption>
-              </figure>
-            )}
-          </div>
         </Step>
       )}
       {(c.evidence.length > 0 || links.length > 0) && (

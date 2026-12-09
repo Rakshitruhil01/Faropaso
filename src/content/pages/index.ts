@@ -7,7 +7,7 @@ export const servicePages = {
   "saas-landing-pages": {
     serviceSlug: "saas-landing-page",
     path: "/services/saas-landing-pages",
-    title: "Landing pages",
+    title: "Product Launch Landing Pages",
     description:
       "A responsive landing page for one audience, one launch or campaign and one main action, built from an approved design or a clear brief.",
     lead: "One audience, one launch or campaign, one main action. Built from an approved Figma design or a clear brief.",
@@ -23,7 +23,7 @@ export const servicePages = {
   "saas-product-websites": {
     serviceSlug: "saas-product-website",
     path: "/services/saas-product-websites",
-    title: "Multi-page launch websites",
+    title: "SaaS Marketing Websites",
     description:
       "A connected multi-page launch website: home, offer and supporting pages built from reusable templates and scoped after review.",
     lead: "A connected home, offer and supporting pages that explain what you do and convert visitors, built from reusable templates.",
@@ -47,8 +47,8 @@ export const serviceUi = {
   exclusions: "Not included",
   pricing: "We do not publish prices. After you send a brief we review the scope and reply with the next step.",
   noDesign: "No finished design yet? Send the brief anyway and we will start with discovery.",
-  cta: "Request a build",
-  other: "Explore",
+  cta: "Get this built",
+  other: "See the other service",
 };
 
 export const processPage = {
@@ -236,11 +236,17 @@ export const errorPages = {
     body: "The page failed to load. Try again, or go back home.",
     retry: "Try again",
   },
-  home: "Go home",
+  home: "Back to home",
   brief: "Start your brief",
 };
 
 export const pageCta = {
   title: "Send your design or tell us what you’re launching.",
   body: "We’ll review the scope and reply with the next step.",
+  /** The same promise as three steps, so it reads at a glance. */
+  steps: [
+    { title: "You send", text: "A design file or a short brief" },
+    { title: "We review", text: "Scope, pages and what you have" },
+    { title: "We reply", text: "With the next step" },
+  ],
 };

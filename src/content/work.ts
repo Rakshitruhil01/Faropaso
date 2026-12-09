@@ -47,13 +47,13 @@ export interface WorkCase {
 
 export const work: WorkCase[] = [
   {
-    slug: "example-placeholder",
+    slug: "tidemark-sample-landing-page",
     status: "draft",
     title: "Tidemark: a sample landing page",
     buyerTask: "Launch a planning tool with one page: a clear promise, three features and a signup.",
     role: "Built in code by Faropaso as a sample: layout, responsive behaviour and the guided walkthrough.",
     summary:
-      "A self-initiated build with invented sample data. It shows how we turn a design into a calm, responsive page with one clear action, ready to review on staging. A real client case replaces it once one is approved for publication.",
+      "A self-initiated build with invented sample data. It shows how we turn a design into a calm, responsive page with one clear action, ready to review on staging.",
     assets: { desktop: "hero-screen", mobile: "hero-screen-mobile" },
     links: {},
     evidence: [],
@@ -90,7 +90,8 @@ export const workCopy = {
   decisionLabel: "One decision",
   viewFull: "View full screen",
   close: "Close",
-  buildLink: "Explore the build",
+  buildLink: "See it in action",
+  caseLink: "Read the story",
   factLabels: { task: "Buyer task", role: "Our contribution" },
 } as const;
 

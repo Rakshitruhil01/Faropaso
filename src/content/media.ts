@@ -61,3 +61,49 @@ export function isDisplayable(m: MediaItem | undefined): m is MediaItem {
   if (!m || m.src === "") return false;
   return m.permission === "temporary-stock" || isPublishable(m);
 }
+
+/* ---- Home page (Onda design) stock photography. Same rules as above: atmosphere only, swap for owner media later. ---- */
+export const homeStock = {
+  hero: unsplash("home-hero", "1754738381783-f9a2847bfef2", "Purple abstract 3D shape", 940, 940),
+  cases: [
+    unsplash("home-case-1", "1620802090791-fd9420668913", "A rider on an electric bike on a seaside promenade under a wide blue sky", 1140, 713),
+    unsplash("home-case-2", "1713371690087-baafaf440240", "A smiling woman in an orange sweater against a lilac wall", 1140, 713),
+    unsplash("home-case-3", "1587241321921-91a834d6d191", "A baker in front of warmly lit wooden shelves of bread", 1140, 713),
+    unsplash("home-case-4", "1544213456-bc37cb97df74", "Visitors walking among white statues in a gallery with blue walls", 1140, 713),
+    unsplash("home-case-5", "1614149162883-504ce4d13909", "Black wireless headphones lit in red and blue", 1360, 850),
+  ],
+  partners: [
+    unsplash("home-partner-1", "1594386245199-289c2fe0bd0a", "A sunset sky and a wing seen through an airplane window", 1460, 1826),
+    unsplash("home-partner-2", "1532713107108-dfb5d8d2fc42", "A barista pouring milk into a latte", 1460, 1826),
+    unsplash("home-partner-3", "1658296777645-0f389d06867c", "A hiker with a backpack standing on a rock above green mountains", 1460, 1826),
+    unsplash("home-partner-4", "1558324190-c940eb141401", "Rows of arcade machines glowing with neon light", 1460, 1826),
+    unsplash("home-partner-5", "1641675301559-468f9f4ca037", "A cyclist riding past a red-brick city hall under a blue sky", 1460, 1826),
+    unsplash("home-partner-6", "1761234852163-23f2ededd04e", "A nurse comforting a young child on a sofa", 1460, 1826),
+  ],
+  services: [
+    unsplash("home-service-1", "1617825295690-28ae56c56135", "Pink and green printed boxes stacked together", 1440, 1080),
+    unsplash("home-service-2", "1601972599720-36938d4ecd31", "A hand holding a phone that shows a food ordering app", 1440, 1080),
+    unsplash("home-service-3", "1720175646447-e37d994007fc", "A large advertisement on the side of a city building", 1440, 1080),
+    unsplash("home-service-4", "1512758017271-d7b84c2113f1", "A wall of printed sticky notes from a research workshop", 1440, 1080),
+    unsplash("home-service-5", "1769675353367-e581059c7c43", "Violet light trails curving across a dark background", 1440, 1080),
+  ],
+  studio: [
+    unsplash("home-studio-1", "1787647559705-d2ad3322020e", "A team working together around a desk in a colourful studio", 900, 600),
+    unsplash("home-studio-2", "1643373977342-73cfc7cc0c5e", "Two colleagues laughing together on a blue chair", 420, 560),
+    unsplash("home-studio-3", "1745434159123-4908d0b9df94", "A smiling designer standing in front of a warm wall", 400, 534),
+    unsplash("home-studio-4", "1787647560262-ebfcf6c5f979", "Four people collaborating around a table seen from above", 920, 614),
+    unsplash("home-studio-5", "1623652653308-d49d335c92eb", "A team discussing ideas in front of a wall of notes", 880, 586),
+  ],
+  journal: [
+    unsplash("home-journal-1", "1769755409781-9e8924c57362", "A speaker on a stage addressing a large audience in a dim hall", 1140, 1426),
+    unsplash("home-journal-2", "1783094269325-4ba186e8e01b", "A smiling woman working on a laptop at a bright desk", 1140, 1426),
+    unsplash("home-journal-3", "1581080247486-57989c1f14ab", "Bold yellow and blue type printed on a box", 1140, 1426),
+    unsplash("home-journal-4", "1542626991-cbc4e32524cc", "Handwritten sticky notes pinned to a corkboard after a research session", 1140, 1426),
+  ],
+  /** Stand-in portraits for the testimonials layout preview only. Real quotes use the client's own approved photo, or none. */
+  people: [
+    unsplash("home-person-1", "1573496359142-b8d87734a5a2", "A smiling woman in a grey blazer beside an orange wall", 800, 1000),
+    unsplash("home-person-2", "1507003211169-0a1dd7228f2d", "A smiling man in a white t-shirt against a marble wall", 800, 1000),
+    unsplash("home-person-3", "1500648767791-00dcc994a43e", "A man in a grey sweater against a blue-grey backdrop", 800, 1000),
+  ],
+};

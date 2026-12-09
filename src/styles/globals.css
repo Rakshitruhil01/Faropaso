@@ -34,7 +34,7 @@ body {
 
 h1, h2, h3, h4 {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 700;
   line-height: var(--leading-snug);
   letter-spacing: var(--tracking-display);
   text-rendering: optimizeLegibility;
@@ -126,9 +126,9 @@ select:-webkit-autofill {
   --text-muted: var(--text-muted-on-inverse);
   --border: var(--border-on-inverse);
   --border-ui: var(--border-ui-on-inverse);
-  --accent-text: var(--accent);
+  --accent-text: var(--accent-on-inverse);
   --danger: #ff8a80; /* the light-theme red fails contrast on graphite */
-  --focus-ring: var(--accent);
+  --focus-ring: var(--accent-on-inverse);
   --wipe-bg: var(--text-on-inverse);
   --wipe-ink: var(--inverse-bg);
   --image-filter: none;
@@ -140,9 +140,9 @@ select:-webkit-autofill {
   --color-ink-muted: var(--text-muted-on-inverse);
   --color-line: var(--border-ui-on-inverse);
   --color-line-soft: var(--border-on-inverse);
-  --color-accent: var(--accent);
+  --color-accent: var(--accent-on-inverse);
   --color-accent-hover: var(--text-on-inverse);
-  --color-focus: var(--accent);
+  --color-focus: var(--accent-on-inverse);
   --color-focus-offset: var(--inverse-bg);
   --color-band-bg: var(--inverse-bg);
   color-scheme: dark;

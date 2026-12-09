@@ -2,7 +2,7 @@
 import type { EnquiryType } from "@/lib/enquiry/types";
 
 export const enquiryContent = {
-  eyebrow: "Start a brief",
+  eyebrow: "Start your brief",
   heading: "Let’s talk",
   lead: "Name, email, and a few sentences. Anything else can wait.",
   requiredNote: "Required",
@@ -47,7 +47,7 @@ export const enquiryContent = {
     { title: "Details", hint: "Optional. Add links and timing if you have them." },
   ],
   stepLabel: "Step",
-  next: "Continue",
+  next: "Next step",
   back: "Back",
   more: "Add a link or a date",
   sendingStatus: "Sending your enquiry…",

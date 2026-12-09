@@ -1,6 +1,7 @@
 import { stockMedia } from "@/content";
 import { Photo } from "@/components/media";
-import { Eyebrow, Reveal, Section } from "@/components/ui";
+import { site } from "@/content";
+import { Button, Eyebrow, Reveal, Section } from "@/components/ui";
 import { processCopy } from "@/content/team";
 import { ProcessScene } from "./ProcessScene";
 import styles from "./Process.module.css";
@@ -30,6 +31,7 @@ export function Process({ scene = false }: { scene?: boolean }) {
             ))}
           </dl>
           <p className={styles.timingNote}>{timing.note}</p>
+          <Button href={site.cta.href} size="lg">{site.cta.label}</Button>
         </div>
       </Section>
     );

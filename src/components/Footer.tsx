@@ -6,6 +6,7 @@ import { BrandMark } from "@/components/brand";
 import { ThemeToggle } from "./ThemeToggle";
 import { CopyEmail } from "./CopyEmail";
 import { FooterMail } from "./FooterMail";
+import { HideOnInvitePages } from "./HideOnInvitePages";
 import styles from "./Footer.module.css";
 
 const sitemapOrder: NavGroup[] = ["explore", "services", "company"];
@@ -21,9 +22,11 @@ export function Footer() {
 
   return (
     <footer className={styles.footer} data-tone="inverse">
-      <div className="container">
-        <FooterMail />
-      </div>
+      <HideOnInvitePages>
+        <div className="container">
+          <FooterMail />
+        </div>
+      </HideOnInvitePages>
 
       <div className={`container ${styles.inner}`}>
         <div className={styles.brand}>
@@ -32,7 +35,9 @@ export function Footer() {
             <span>{site.brand.name}</span>
           </p>
           <p className={styles.note}>{site.footer.note}</p>
-          <Link className={styles.cta} href={site.cta.href}>{site.cta.label}</Link>
+          <HideOnInvitePages>
+            <Link className={styles.cta} href={site.cta.href}>{site.cta.label}</Link>
+          </HideOnInvitePages>
           {site.contacts.emailApproved && site.contacts.email ? (
             <CopyEmail email={site.contacts.email} className={styles.email} toastClassName={styles.toast} />
           ) : null}

@@ -1,0 +1,110 @@
+[
+  {
+    "name": "layers",
+    "file": "layers.css"
+  },
+  {
+    "name": "tokens",
+    "file": "tokens.css"
+  },
+  {
+    "name": "base",
+    "file": "base.css"
+  },
+  {
+    "name": "system",
+    "file": "system.css"
+  },
+  {
+    "name": "section:navigation",
+    "file": "section-navigation.css"
+  },
+  {
+    "name": "section:hero",
+    "file": "section-hero.css"
+  },
+  {
+    "name": "section:statement",
+    "file": "section-statement.css"
+  },
+  {
+    "name": "section:work",
+    "file": "section-work.css"
+  },
+  {
+    "name": "section:again",
+    "file": "section-again.css"
+  },
+  {
+    "name": "section:capabilities",
+    "file": "section-capabilities.css"
+  },
+  {
+    "name": "section:method",
+    "file": "section-method.css"
+  },
+  {
+    "name": "section:studio",
+    "file": "section-studio.css"
+  },
+  {
+    "name": "section:journal",
+    "file": "section-journal.css"
+  },
+  {
+    "name": "section:faq",
+    "file": "section-faq.css"
+  },
+  {
+    "name": "section:contact",
+    "file": "section-contact.css"
+  },
+  {
+    "name": "section:footer",
+    "file": "section-footer.css"
+  },
+  {
+    "name": "motion",
+    "file": "motion.css"
+  },
+  {
+    "name": "scene:hero",
+    "file": "scene-hero.css"
+  },
+  {
+    "name": "scene:statement",
+    "file": "scene-statement.css"
+  },
+  {
+    "name": "scene:work",
+    "file": "scene-work.css"
+  },
+  {
+    "name": "scene:again",
+    "file": "scene-again.css"
+  },
+  {
+    "name": "scene:capabilities",
+    "file": "scene-capabilities.css"
+  },
+  {
+    "name": "scene:method",
+    "file": "scene-method.css"
+  },
+  {
+    "name": "scene:studio",
+    "file": "scene-studio.css"
+  },
+  {
+    "name": "scene:journal",
+    "file": "scene-journal.css"
+  },
+  {
+    "name": "scene:contact",
+    "file": "scene-contact.css"
+  },
+  {
+    "name": "scene:footer",
+    "file": "scene-footer.css"
+  }
+]

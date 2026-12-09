@@ -1,15 +1,16 @@
-import { stockMedia } from "@/content";
-import { demoContent } from "@/content/demo";
-import { workCopy } from "@/content/work";
-import { BrowserFrame, DemoMock, PhoneFrame } from "@/components/demo";
-import { Photo } from "@/components/media";
+﻿import { workCopy } from "@/content/work";
+import { DemoStage } from "@/components/demo";
 import { Button, Eyebrow, Reveal } from "@/components/ui";
-import { caseHref, caseLabel, getVisibleWork, resolveMedia } from "./lib";
+import { caseHref, caseLabel, getVisibleWork, previewHref, resolveMedia } from "./lib";
 import { WorkShowcase } from "./WorkShowcase";
 import { WorkViewed } from "./WorkTracking";
 import styles from "./work.module.css";
 
-/** The selected work page body: a page header, one case laid out as a review sheet, and notes. Renders nothing when no visible work exists. */
+/**
+ * The selected work page body. DOM order is the reading order on every screen: heading and one disclosure,
+ * the preview, then the written context (intro, task, contribution). On desktop the context sits under the
+ * heading in the left column beside the preview. Renders nothing when no visible work exists.
+ */
 export function SelectedWork() {
   const items = getVisibleWork();
   if (items.length === 0) return null;
@@ -18,7 +19,6 @@ export function SelectedWork() {
   const desktop = resolveMedia(c.assets.desktop);
   const mobile = resolveMedia(c.assets.mobile);
   const hasRealScreens = !!(desktop?.src || mobile?.src);
-  const sample = demoContent.sites[0];
 
   const notes: { label: string; value: string }[] = [];
   if (c.audience) notes.push({ label: workCopy.noteLabels.audience, value: c.audience });
@@ -30,15 +30,28 @@ export function SelectedWork() {
       <header className={`container ${styles.pageHead}`}>
         <Eyebrow>{workCopy.eyebrow}</Eyebrow>
         <h1 className={styles.pageTitle}>{workCopy.pageTitle}</h1>
-        <p className={styles.pageLead}>{workCopy.pageLead}</p>
       </header>
 
       <WorkViewed slug={c.slug} id="work" className={styles.band} labelledBy="work-title">
         <div className="container">
           <div className={styles.sheet}>
-            <Reveal className={styles.copy}>
+            <div className={styles.head}>
               {label && <p className={styles.badge}>{label}</p>}
               <h2 id="work-title" className={styles.title}>{c.title}</h2>
+            </div>
+
+            <div className={styles.stage}>
+              <Reveal variant="clip" className={styles.stageFrame}>
+                {hasRealScreens || !c.sampleDemo ? (
+                  <WorkShowcase desktop={desktop} mobile={mobile} />
+                ) : (
+                  <DemoStage hideLabel />
+                )}
+              </Reveal>
+            </div>
+
+            <div className={styles.body}>
+              <p className={styles.lead}>{workCopy.pageLead}</p>
               <p className={styles.summary}>{c.summary}</p>
               <dl className={styles.facts}>
                 <div>
@@ -51,36 +64,9 @@ export function SelectedWork() {
                 </div>
               </dl>
               <div className={styles.actions}>
-                <Button href={caseHref(c.slug)}>{workCopy.buildLink}</Button>
+                <Button href={previewHref(c.slug)}>{workCopy.buildLink}</Button>
+                <a className="text-link" href={caseHref(c.slug)}>{workCopy.caseLink}</a>
               </div>
-            </Reveal>
-
-            <div className={styles.stage}>
-              <p className={styles.stageBar}>
-                <span className={styles.stageLabel}>
-                  <span className={styles.stageDot} aria-hidden="true" />
-                  {workCopy.stageLabel}
-                </span>
-                <span>{workCopy.stageDevices}</span>
-              </p>
-              <Reveal variant="clip" className={styles.stageFrame}>
-                {hasRealScreens || !c.sampleDemo ? (
-                  <WorkShowcase desktop={desktop} mobile={mobile} />
-                ) : (
-                  <div className={styles.scene}>
-                    <Photo item={stockMedia.workDesk} ratio="5 / 4" className={styles.sceneBg} sizes="(min-width: 64rem) 55vw, 100vw" />
-                    <div className={styles.sceneScreens}>
-                      <BrowserFrame title={demoContent.frameTitles.saas} label={demoContent.alt.saas} className={styles.sceneBrowser}>
-                        <DemoMock site={sample} />
-                      </BrowserFrame>
-                      <PhoneFrame label={demoContent.alt.saas} className={styles.scenePhone}>
-                        <DemoMock site={sample} compact />
-                      </PhoneFrame>
-                    </div>
-                  </div>
-                )}
-              </Reveal>
-              {!hasRealScreens && c.sampleDemo ? <p className={styles.sceneNote}>{demoContent.note}</p> : null}
             </div>
           </div>
 

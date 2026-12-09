@@ -1,0 +1,12 @@
+[
+  { "name": "chrome", "file": "chrome.css", "after": "base" },
+  { "name": "section:navigation", "file": "section-navigation.css" },
+  { "name": "section:hero", "file": "section-hero.css" },
+  { "name": "scene:hero", "file": "scene-hero.css" },
+  { "name": "section:method", "file": "section-method.css" },
+  { "name": "scene:method", "file": "scene-method.css" },
+  { "name": "section:testimonials", "file": "section-testimonials.css", "after": "section:journal" },
+  { "name": "scene:testimonials", "file": "scene-testimonials.css", "after": "scene:journal" },
+  { "name": "section:stats", "file": "section-stats.css", "after": "section:testimonials" },
+  { "name": "scene:stats", "file": "scene-stats.css", "after": "scene:testimonials" }
+]

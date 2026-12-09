@@ -1,0 +1,121 @@
+/*
+ * In their words: quotes change on a pinned stage while you scroll.
+ *
+ * The track is tall (one viewport plus --p-step per extra quote) and the stage sticks inside it. One view
+ * timeline (--proof) covers the track; the stage is pinned between offsets --p-from and --p-from + --p-run,
+ * and that window is cut into n equal slots, one per quote. At the boundary i/n the old card fades out
+ * (done by the boundary itself) while the new portrait opens over it. The first quote has no entrance (it is simply there when the
+ * stage arrives) and the last has no exit.
+ *
+ * Entrance, in order: portrait opens like an iris with its violet disc popping behind it, then, once the
+ * old words have gone, the meta line, the quote (masked rise) and the name arrive one after another
+ * (--p-lag, in cross-fade widths). The rail below lights the current name and fills one bar per slot.
+ *
+ * Only opacity, translate, scale and clip-path animate. Gated by [data-8b-live] and [data-stack]: reduced
+ * motion, no scroll timelines, or a single quote all get the plain list from section-testimonials.css.
+ */
+@layer scenes {
+[data-8b-live] #testimonials[data-stack] {
+  --p-step: 95svh;               /* scroll spent on each quote after the first */
+  --p-from: 100vh;               /* where the stage pins: one viewport into the cover range */
+  --p-run: calc(100% - 200vh);   /* pinned distance: (n - 1) * --p-step */
+  padding-bottom: 0;
+}
+[data-8b-live] #testimonials[data-stack] .proof__head { margin-bottom: clamp(24px, 4svh, 48px); }
+[data-8b-live] #testimonials[data-stack] .proof__track {
+  height: calc(100svh + (var(--n) - 1) * var(--p-step));
+  view-timeline: --proof block;
+}
+[data-8b-live] #testimonials[data-stack] .proof__stage {
+  position: sticky; top: 0; height: 100svh;
+  display: grid; align-content: center;
+  padding-block: 76px 104px;
+}
+/* A soft violet wash behind the content: static, so it costs nothing while scrolling. It reaches past the
+   stage's side padding and fades to nothing before every edge, so no hard line shows. */
+[data-8b-live] #testimonials[data-stack] .proof__stage::before {
+  content: ""; position: absolute; inset: 0 calc(var(--space-1) * -1); z-index: -1; pointer-events: none;
+  background: radial-gradient(30% 46% at 70% 48%, color-mix(in srgb, var(--color-3) 30%, transparent), transparent);
+}
+@media (max-width: 899px) {
+  [data-8b-live] #testimonials[data-stack] .proof__stage::before {
+    background: radial-gradient(60% 34% at 50% 42%, color-mix(in srgb, var(--color-3) 30%, transparent), transparent);
+  }
+}
+[data-8b-live] #testimonials[data-stack] .proof__quotes { display: grid; gap: 0; }
+[data-8b-live] #testimonials[data-stack] .quote { grid-area: 1 / 1; padding-top: 0; border-top: 0; }
+[data-8b-live] #testimonials[data-stack] .proof__rail {
+  position: absolute; inset: auto 0 clamp(20px, 5svh, 56px);
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: clamp(8px, 1.6vw, 20px);
+}
+
+/* Slot maths. --p-at / --p-next are the slot edges; --p-fade is half a cross-fade, as a share of the run. */
+[data-8b-live] #testimonials[data-stack] :is(.quote, .proof__tab) {
+  --p-at: calc(var(--i) / var(--n));
+  --p-next: calc((var(--i) + 1) / var(--n));
+  --p-fade: calc(0.22 / var(--n));
+}
+/* Each animated element reads its own window out of that. --p-lag pushes the entrance later. */
+[data-8b-live] #testimonials[data-stack] :is(.quote, .quote__photo, .quote__photo img, .quote__body > *) {
+  --p-in:
+    cover calc(var(--p-from) + (var(--p-at) - var(--p-fade) + var(--p-lag, 0) * var(--p-fade)) * var(--p-run))
+    cover calc(var(--p-from) + (var(--p-at) + var(--p-fade) + var(--p-lag, 0) * var(--p-fade)) * var(--p-run));
+  --p-out:
+    cover calc(var(--p-from) + (var(--p-next) - var(--p-fade)) * var(--p-run))
+    cover calc(var(--p-from) + var(--p-next) * var(--p-run));
+  animation-timeline: --proof, --proof;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+}
+/* Words start once the outgoing quote has gone (lag 1 = the middle of the hand-over), then arrive in order. */
+[data-8b-live] #testimonials[data-stack] .quote__body > :nth-child(1) { --p-lag: 0.9; }
+[data-8b-live] #testimonials[data-stack] .quote__body > :nth-child(2) { --p-lag: 1.1; }
+[data-8b-live] #testimonials[data-stack] .quote__body > :nth-child(3) { --p-lag: 1.4; }
+
+/*
+ * The quote card only animates OUT. It never fades in: its parts start hidden (iris closed, text
+ * transparent), so the incoming portrait opens as a clean wipe over the outgoing card, which fades
+ * underneath (later quotes sit later in the stack). Fading both would ghost two faces over each other.
+ */
+[data-8b-live] #testimonials[data-stack] .quote {
+  animation-name: proof-out;
+  animation-range: var(--p-out);
+  animation-fill-mode: forwards;
+}
+[data-8b-live] #testimonials[data-stack] .quote:last-child { animation-name: none; }
+
+/* Entrance of the parts. The first quote has none, so its parts stay put. */
+[data-8b-live] #testimonials[data-stack] .quote__photo img { animation-name: proof-iris; animation-range: var(--p-in); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); animation-fill-mode: both; }
+[data-8b-live] #testimonials[data-stack] .quote__photo::before {
+  animation-name: proof-pop; animation-timeline: --proof; animation-range: var(--p-in); animation-fill-mode: both;
+  animation-timing-function: linear(0, 0.35, 0.8, 1.08, 1.15, 1.09, 1.03, 1);
+}
+[data-8b-live] #testimonials[data-stack] .quote__body > * { animation-name: proof-rise; animation-range: var(--p-in); animation-fill-mode: both; }
+[data-8b-live] #testimonials[data-stack] .quote__body > .quote__text { animation-name: proof-rise-mask; }
+[data-8b-live] #testimonials[data-stack] .quote:first-child :is(.quote__photo img, .quote__body > *),
+[data-8b-live] #testimonials[data-stack] .quote:first-child .quote__photo::before { animation-name: none; }
+
+/* Rail: the current name lights up, its bar fills across the slot. */
+[data-8b-live] #testimonials[data-stack] .proof__label,
+[data-8b-live] #testimonials[data-stack] .proof__bar::after {
+  animation-timeline: --proof;
+  animation-range:
+    cover calc(var(--p-from) + var(--p-at) * var(--p-run))
+    cover calc(var(--p-from) + var(--p-next) * var(--p-run));
+  animation-fill-mode: both;
+  animation-timing-function: linear;
+}
+[data-8b-live] #testimonials[data-stack] .proof__label { animation-name: proof-tab; }
+[data-8b-live] #testimonials[data-stack] .proof__tab:first-child .proof__label { animation-name: proof-tab-first; }
+[data-8b-live] #testimonials[data-stack] .proof__tab:last-child .proof__label { animation-name: proof-tab-last; }
+[data-8b-live] #testimonials[data-stack] .proof__bar::after { animation-name: proof-fill; }
+
+@keyframes proof-out { 0% { opacity: 1; translate: 0 0; } 100% { opacity: 0; translate: 0 -28px; } }
+@keyframes proof-iris { 0% { clip-path: circle(0% at 50% 55%); scale: 1.08; } 100% { clip-path: circle(80% at 50% 55%); scale: 1; } }
+@keyframes proof-pop { 0% { scale: 0; } 100% { scale: 1; } }
+@keyframes proof-rise { 0% { opacity: 0; translate: 0 28px; } 100% { opacity: 1; translate: 0 0; } }
+@keyframes proof-rise-mask { 0% { opacity: 0; translate: 0 36px; clip-path: inset(0 0 100% 0); } 99.9% { clip-path: inset(-12% -4% -12% -4%); } 100% { opacity: 1; translate: 0 0; clip-path: none; } }
+@keyframes proof-tab { 0% { opacity: 0.45; } 12%, 88% { opacity: 1; } 100% { opacity: 0.45; } }
+@keyframes proof-tab-first { 0%, 88% { opacity: 1; } 100% { opacity: 0.45; } }
+@keyframes proof-tab-last { 0% { opacity: 0.45; } 12%, 100% { opacity: 1; } }
+@keyframes proof-fill { 0% { scale: 0 1; } 100% { scale: 1 1; } }
+}

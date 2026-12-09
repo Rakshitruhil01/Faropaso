@@ -26,9 +26,14 @@ export function caseHref(slug: string): string {
   return `/work-we-do/${slug}`;
 }
 
+/** Lands directly on the artifact (the guided preview) on the case page. */
+export function previewHref(slug: string): string {
+  return `${caseHref(slug)}#preview`;
+}
+
 /** Label shown beside a case; placeholders are dev-only because production excludes them. */
 export function caseLabel(c: WorkCase): string | null {
-  if (c.selfInitiated) return "Self-initiated demo with sample data";
+  if (c.selfInitiated) return "Self-initiated demo";
   if (c.status !== "published" || !c.publicationApproved) return "Placeholder, not for publication";
   return null;
 }

@@ -464,7 +464,7 @@ export function EnquiryForm({
       </div>
 
       {/* Honeypot: hidden from people and assistive tech; bots fill it. */}
-      <div className={styles.trap} aria-hidden="true">
+      <div className={styles.trap} aria-hidden="true" inert>
         <label htmlFor="enq-contactPreference">Leave this field empty</label>
         <input id="enq-contactPreference" name="contactPreference" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
       </div>
