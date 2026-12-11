@@ -13,12 +13,15 @@ const TALK = site.cta.href;
 export const homeContent = {
   nav: [
     { label: "Work", href: "#work" },
+    { label: "Projects", href: "/projects" },
     { label: "Services", href: "#capabilities" },
     { label: "Process", href: "#method" },
     { label: "Team", href: "#studio" },
     { label: "Engagement", href: "#journal" },
   ] as Link[],
   navCta: { label: site.cta.label, href: TALK } as Link,
+  /** Top-right of the home bar only. The hero keeps navCta ("Start your launch"). */
+  navContact: "Contact us",
   menuFoot: "Landing page and web build studio",
 
   hero: {
@@ -130,32 +133,6 @@ export const homeContent = {
       title: "Ready to discuss your project with us?",
       text: "Let’s talk about how we can design, build, and grow a product that puts you in the top 1%",
       button: { label: "Get in touch", href: TALK } as Link,
-      /** The small email box in the footer: it opens /talk with the address already filled in. */
-      quick: { label: "Start with your email", placeholder: "you@company.com", button: "Continue", hint: "We open the brief with it filled in." },
     },
-  },
-
-  footer: {
-    explore: [
-      { label: "Work", href: "#work" },
-      { label: "Services", href: "#capabilities" },
-      { label: "Process", href: "#method" },
-      { label: "Team", href: "#studio" },
-      { label: "How engagements work", href: "#journal" },
-      { label: "FAQ", href: "#faq" },
-    ] as Link[],
-    pages: [
-      { label: "Services in detail", href: "/services" },
-      { label: "How engagements work", href: "/engagement" },
-      { label: "About", href: "/about" },
-      { label: "FAQ", href: "/faq" },
-    ] as Link[],
-    legal: [
-      { label: "Privacy", href: "/privacy" },
-      { label: "Terms", href: "/terms" },
-    ] as Link[],
-    ctaTitle: "Send your design or tell us what you’re launching",
-    ctaNote: "We’ll review the scope and reply with the next step.",
-    line: "Landing pages that launch fast and convert",
   },
 };

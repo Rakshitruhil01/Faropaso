@@ -25,7 +25,7 @@
 // section-script:hero
 (() => {
   const hero = document.getElementById('hero');
-  if (!('IntersectionObserver' in window)) return;
+  if (!hero || !('IntersectionObserver' in window)) return;
   new IntersectionObserver(([entry]) => hero.classList.toggle('is-offscreen', !entry.isIntersecting)).observe(hero);
 })();
 
@@ -228,6 +228,7 @@ document.addEventListener('animationstart', scan, true);
 // scene-script:hero
 motionKit.scene('hero', () => {
   const hero = document.getElementById('hero');
+  if (!hero) return;
   const aperture = hero.querySelector('.hero__aperture');
   const sections = () => [...document.querySelectorAll('[data-8b-section]')].filter(section => section.getAttribute('data-8b-section') !== 'navigation');
   motionKit.measure(() => {
@@ -247,6 +248,7 @@ motionKit.scene('hero', () => {
 // scene-script:work
 motionKit.scene('work', () => {
   const work = document.getElementById('work');
+  if (!work) return;
   const stage = work.querySelector('.work__stage');
   const frame = work.querySelector('.work__window');
   const track = work.querySelector('.work__track');
@@ -271,6 +273,7 @@ motionKit.scene('work', () => {
 // scene-script:again
 motionKit.scene('again', () => {
   const again = document.getElementById('again');
+  if (!again) return;
   const stage = again.querySelector('.again__stage');
   const head = again.querySelector('.again__head');
   const wheel = again.querySelector('.again__wheel');
@@ -300,6 +303,7 @@ motionKit.scene('again', () => {
 // scene-script:studio
 motionKit.scene('studio', () => {
   const collage = document.querySelector('#studio .studio__collage');
+  if (!collage) return;
   const tilt = [-8, 6, -4, 9, -6];
   motionKit.measure(() => {
     const shots = [...collage.querySelectorAll('.shot')];
@@ -321,7 +325,8 @@ motionKit.scene('studio', () => {
 // scene-script:footer
 motionKit.scene('footer', () => {
   const footer = document.getElementById('footer');
-  const aperture = footer.querySelector('.footer__aperture');
-  const period = footer.querySelector('.footer__period');
+  const aperture = footer && footer.querySelector('.footer__aperture');
+  const period = footer && footer.querySelector('.footer__period');
+  if (!aperture || !period) return;
   motionKit.measure(() => motionKit.set(footer, { '--footer-dot': (period.offsetWidth / aperture.offsetWidth).toFixed(4) }));
 });

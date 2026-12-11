@@ -37,9 +37,6 @@ export const site = {
     support:
       "We help founders launch their product site and design teams turn approved Figma files into responsive websites.",
   },
-  footer: {
-    note: "Send your design or tell us what you’re launching. We’ll review the scope and reply with the next step.",
-  },
   description:
     "Faropaso designs and builds high-converting landing pages and launch websites, from an approved Figma file or a launch brief.",
 };

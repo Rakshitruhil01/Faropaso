@@ -1,0 +1,5 @@
+/*
+ * Replaces the generated scene:footer (the scroll-driven "Bye" word). The footer is now static apart from its
+ * own looping glow, which lives in section-footer.css, so this scene has no rules.
+ */
+@layer scenes {}

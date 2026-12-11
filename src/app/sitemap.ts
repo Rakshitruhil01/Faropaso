@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { navRoutes, work } from "@/content";
+import { projects } from "@/content/projects";
 import { getSiteOrigin, isProduction } from "@/lib/seo";
 
 /**
@@ -18,5 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     if (r.enabled && (!r.requiresWork || hasWork)) paths.add(r.href.split("#")[0] || "/");
   }
   for (const c of cases) paths.add(`/work-we-do/${c.slug}`);
+  paths.add("/projects");
+  for (const p of projects) paths.add(`/projects/${p.slug}`);
   return [...paths].map((p) => ({ url: new URL(p, origin).toString() }));
 }

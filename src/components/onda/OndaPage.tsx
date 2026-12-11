@@ -5,7 +5,7 @@ import { OndaEngagement, OndaFaq, OndaStudio } from "./OndaStory";
 import { OndaTestimonials } from "./OndaTestimonials";
 import { OndaStats } from "./OndaStats";
 import { OndaContact } from "./OndaContact";
-import { OndaFooter } from "./OndaFooter";
+import { SiteFooter } from "@/components/footer/SiteFooter";
 
 /** Home page body in the Onda design. Section ids, data-8b-* attributes and class names drive its CSS and motion script. */
 export function OndaPage() {
@@ -27,7 +27,7 @@ export function OndaPage() {
         <OndaFaq />
         <OndaContact />
       </main>
-      <OndaFooter />
+      <SiteFooter />
     </>
   );
 }

@@ -24,7 +24,7 @@ export const media: Record<string, MediaItem> = {
 
 const UNSPLASH_CREDIT = "Unsplash (Unsplash License). Photographer credit to add or replace with owner media.";
 
-function unsplash(key: string, id: string, alt: string, width = 1600, height = 1067): MediaItem {
+export function unsplash(key: string, id: string, alt: string, width = 1600, height = 1067): MediaItem {
   return {
     key,
     src: `https://images.unsplash.com/photo-${id}?w=${width}&h=${height}&fit=crop&auto=format&q=80`,

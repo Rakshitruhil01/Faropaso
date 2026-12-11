@@ -1,0 +1,68 @@
+/*
+ * The site footer (components/footer/SiteFooter.tsx). Replaces the generated section:footer and is also imported
+ * by the main site layout, so it is written to stand on its own: every rule starts with .ft, uses its own colours
+ * and fonts (with fallbacks for the other layout), and sits outside any @layer so no page reset can override it.
+ *
+ * The glow behind it (.ft__aurora) reaches up past the footer's top edge by --rise and fades to nothing at the
+ * top of that stretch, so it melts into the "Let's talk" section above without covering any of it. Three soft
+ * violet blobs drift slowly with transform only; they are decorative, never take clicks, and stop when the
+ * footer is off screen or the visitor prefers reduced motion. No link in the footer is ever underlined.
+ */
+.ft {
+  --ft-ink: #0d0c11;
+  --ft-violet: #6c3cff;
+  --ft-muted: #b9b6c6;
+  --ft-line: rgb(255 255 255 / .16);
+  --ft-rise: clamp(180px, 24vw, 360px);
+  --ft-font: var(--font-2, var(--font-onest, system-ui, sans-serif));
+  position: relative; isolation: isolate; z-index: 1;
+  padding: clamp(72px, 9vw, 140px) clamp(20px, 4.93vw, 96px) 28px;
+  background: var(--ft-ink); color: #fff;
+  font-family: var(--ft-font); font-size: 17px; line-height: 1.4; text-align: left;
+}
+.ft .ft__aurora {
+  position: absolute; z-index: -1; inset: calc(var(--ft-rise) * -1) 0 0; overflow: hidden; pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, rgb(0 0 0 / .55) calc(var(--ft-rise) * .6), #000 var(--ft-rise));
+  mask-image: linear-gradient(180deg, transparent 0, rgb(0 0 0 / .55) calc(var(--ft-rise) * .6), #000 var(--ft-rise));
+}
+.ft .ft__aurora i { position: absolute; display: block; aspect-ratio: 1; border-radius: 50%; will-change: transform; }
+.ft .ft__aurora i:nth-child(1) { left: -12%; top: 0; width: min(70vw, 900px); background: radial-gradient(closest-side, rgb(108 60 255 / .7), rgb(108 60 255 / 0)); }
+.ft .ft__aurora i:nth-child(2) { right: -14%; top: -6%; width: min(62vw, 800px); background: radial-gradient(closest-side, rgb(150 115 255 / .6), rgb(150 115 255 / 0)); }
+.ft .ft__aurora i:nth-child(3) { left: 28%; bottom: -34%; width: min(66vw, 840px); background: radial-gradient(closest-side, rgb(80 40 200 / .55), rgb(80 40 200 / 0)); }
+
+.ft .ft__inner { position: relative; width: min(100%, 1560px); margin-inline: auto; }
+.ft .ft__top { display: grid; gap: clamp(48px, 6vw, 80px); }
+.ft .ft__title { margin: 0; font-family: var(--ft-font); font-size: clamp(56px, 11vw, 176px); font-weight: 600; line-height: .95; letter-spacing: -0.055em; }
+.ft .ft__contact { display: grid; gap: 10px; margin: clamp(24px, 3vw, 40px) 0 0; padding: 0; list-style: none; font-size: clamp(19px, 1.7vw, 26px); font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; }
+.ft .ft__address { display: grid; margin: 0; color: var(--ft-muted); font-size: clamp(17px, 1.3vw, 20px); font-style: normal; font-weight: 400; line-height: 1.45; letter-spacing: 0; }
+.ft .ft__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; align-content: start; }
+.ft .ft__col ul { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.ft .ft__label { margin: 0 0 18px; color: var(--ft-muted); font-family: var(--ft-font); font-size: 14px; font-weight: 600; letter-spacing: .12em; line-height: 1.2; text-transform: uppercase; }
+.ft .ft__col a { font-size: 18px; font-weight: 500; line-height: 1.3; }
+
+.ft a, .ft a:hover, .ft a:focus-visible { color: inherit; text-decoration: none; }
+.ft a { transition: color .3s; }
+.ft a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 4px; }
+@media (hover: hover) { .ft a:hover { color: #c9b8ff; } }
+
+.ft .ft__legal { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px; margin-top: clamp(56px, 7vw, 104px); padding-top: 24px; border-top: 1px solid var(--ft-line); color: var(--ft-muted); font-size: 15px; }
+.ft .ft__copy { display: inline-flex; align-items: center; gap: 10px; margin: 0; }
+.ft .ft__small { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; padding: 0; list-style: none; }
+
+@media (min-width: 900px) {
+  .ft .ft__top { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; }
+  .ft .ft__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1200px) {
+  .ft .ft__top { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ft .ft__aurora i:nth-child(1) { animation: ft-drift-a 26s ease-in-out infinite alternate; }
+  .ft .ft__aurora i:nth-child(2) { animation: ft-drift-b 32s ease-in-out infinite alternate; }
+  .ft .ft__aurora i:nth-child(3) { animation: ft-drift-c 38s ease-in-out infinite alternate; }
+  .ft.is-offscreen .ft__aurora i { animation-play-state: paused; }
+  @keyframes ft-drift-a { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(14%, 16%, 0) scale(1.15); } }
+  @keyframes ft-drift-b { from { transform: translate3d(0, 0, 0) scale(1.1); } to { transform: translate3d(-16%, 20%, 0) scale(.92); } }
+  @keyframes ft-drift-c { from { transform: translate3d(0, 0, 0) scale(.95); } to { transform: translate3d(-12%, -14%, 0) scale(1.12); } }
+}

@@ -2,11 +2,12 @@ import type { Metadata, Viewport } from "next";
 import { Gabarito, IBM_Plex_Mono, Onest } from "next/font/google";
 import { baseMetadata } from "@/lib/seo";
 import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
+import { SiteFooter } from "@/components/footer/SiteFooter";
 import { ConsentNotice } from "@/components/consent";
 import { ScrollProgress } from "@/components/motion";
 import { THEME_COLORS, themeInitScript } from "@/lib/theme";
 import "@/styles/globals.css";
+import "@/styles/onda-local/section-footer.css";
 
 /** Same families as the Onda home page, so both root layouts feel like one site. */
 const gabarito = Gabarito({ subsets: ["latin"], variable: "--font-gabarito", display: "swap" });
@@ -50,7 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ScrollProgress />
         <Header />
         <main id="main">{children}</main>
-        <Footer />
+        <SiteFooter />
         <ConsentNotice />
       </body>
     </html>
