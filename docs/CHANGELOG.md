@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-11
+- Privacy and Terms pages rewritten in plain words (eight and nine sections), with the draft banner removed and the contact email taken from `src/content/footer.ts`. Needs a lawyer's review before launch.
 - Project pages: one font family, plain-language copy, no underline effects, no Sample labels or extra buttons on photos. Added a Branding section (with brand kit) and a Website Design and Development section, moved the process photo before "Our process", and added a right-to-left photo strip before "Other projects".
 - Footer (all pages): new `SiteFooter` with a large "Let's talk" heading, email, phone and address (placeholders), readable link columns and a slow violet glow that fades up into the section above. Removed "Bye", the old `Footer`, `OndaFooter`, the quick-email box and their styles.
 - Projects section: "Projects" link in the Onda navigation, /projects (five-card index) and /projects/[slug] (case page: pinned left titles, 388:879 grid, step accordions, stats, results, other cases). Reuses the home OndaNav and OndaContact. Sample content and stand-in photos in src/content/projects.ts.

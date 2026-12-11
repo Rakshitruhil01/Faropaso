@@ -1,4 +1,4 @@
-﻿import { privacyPage as p, legalCommon as c } from "@/content/pages";
+import { privacyPage as p, legalCommon as c } from "@/content/pages";
 import { Section } from "@/components/ui";
 import { PageHeader } from "../_components/PageHeader";
 import { pageMetadata } from "@/lib/seo";
@@ -9,15 +9,7 @@ export const metadata = pageMetadata("/privacy", p.title, p.description);
 export default function Page() {
   return (
     <>
-      <PageHeader title={p.title} lead={p.lead} badge={c.draftBadge} />
-      <Section variant="raised">
-        <div className={styles.prose}>
-          <section role="note" aria-labelledby="notice-title">
-            <h2 id="notice-title" className={styles.h3}>{c.draftBadge}</h2>
-            <p className={styles.text}>{c.draftNotice}</p>
-          </section>
-        </div>
-      </Section>
+      <PageHeader title={p.title} lead={p.lead} />
       <Section>
         <div className={styles.prose}>
           {p.sections.map((s) => (

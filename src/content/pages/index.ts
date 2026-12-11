@@ -1,3 +1,5 @@
+import { footerContact } from "../footer";
+
 /**
  * Copy for the extra pages (task 017). Everything here is drawn from Faropaso-Cursor-Brief.md.
  * No prices, clients, testimonials, metrics or legal entities. Edit text here, not in JSX.
@@ -137,14 +139,9 @@ export const engagementPage = {
   pricing: "We do not publish prices on this site. After you send your brief we review the scope and reply with the next step.",
 };
 
-const DRAFT = "Draft pending owner/legal review";
-
 export const legalCommon = {
-  draftBadge: DRAFT,
-  draftNotice:
-    "This is a plain-language draft. It has not been reviewed by the site owner or a lawyer and must not be treated as final. Company details, registered address, governing law and a contact address will be added once confirmed.",
-  contact: "Questions about this page: use the brief form on the home page.",
-  updated: "Draft prepared 2 December 2026.",
+  updated: "Last updated 11 December 2026.",
+  contact: `Questions about this page: write to ${footerContact.email}.`,
 };
 
 export interface LegalSection {
@@ -154,78 +151,124 @@ export interface LegalSection {
 
 export const privacyPage = {
   title: "Privacy",
-  description: "A plain-language draft of how Faropaso handles the details you send in an enquiry. Pending owner and legal review.",
-  lead: "A short, plain-language explanation of what happens to the details you send us.",
+  description: "How Faropaso collects, uses and protects the details you send us, in plain words.",
+  lead: "A short, plain explanation of what happens to the details you share with us, and the choices you have.",
   sections: [
     {
       heading: "What we collect",
       body: [
-        "When you send an enquiry we receive your name, your reply email and a short description of your project. You may also add a company, website or Figma link, a project type, a target launch date and a scope summary.",
-        "Please do not include passwords, personal data about other people or confidential material in the form.",
+        "When you send us a brief we receive your name, your email and a short description of your project. You may also add a company, a website or Figma link, a project type, a launch date and a summary of what you need.",
+        "We do not ask for passwords, payment details or private information about other people. Please do not put them in the form.",
       ],
     },
     {
       heading: "Why we use it",
-      body: ["We use these details to review your scope and reply with the next step. We do not use them for anything else without asking you."],
-    },
-    {
-      heading: "Who sees it",
       body: [
-        "Your enquiry goes to the people at Faropaso who handle enquiries and, where the form is delivered by a provider, to that provider so it can reach us. The provider and where the data is stored will be named here once confirmed.",
+        "We use your details to read your brief, work out the scope and reply with the next step. If we start a project together, we also use them to run it and to stay in touch about it.",
+        "We do not sell your details, and we do not use them for anything else without asking you first.",
       ],
     },
     {
-      heading: "Analytics and cookies",
+      heading: "Who can see it",
       body: [
-        "Analytics is not enabled until the provider and privacy requirements are confirmed. Enquiry text is never sent to analytics or placed in page addresses. This section will be updated if that changes.",
+        "Your brief goes to the people at Faropaso who handle new projects. The services that carry the form to us, such as our email and hosting providers, can process it on our behalf so that it reaches us.",
+        "We only share your details with others if the law requires it, or if you ask us to.",
+      ],
+    },
+    {
+      heading: "Cookies and analytics",
+      body: [
+        "We only measure how the site is used if you say yes in the analytics notice, and you can change your mind at any time. Saying no does not change what you can do on the site.",
+        "What you write in the form is never sent to analytics and is never put in a page address.",
+      ],
+    },
+    {
+      heading: "How we protect it",
+      body: [
+        "The site uses a secure connection, and the form has checks that help keep out automated spam. Only the people who need your details to reply to you can see them.",
+        "No website can promise perfect security, but we take sensible care and keep access small.",
+      ],
+    },
+    {
+      heading: "How long we keep it",
+      body: [
+        "If we do not work together, we keep your brief only as long as we need it to reply and follow up, and then we delete it. If we do work together, we keep the project records for as long as we need them to support the work and meet our legal duties.",
       ],
     },
     {
       heading: "Your choices",
-      body: ["You can ask us what we hold about you, or ask us to delete it. Until a contact address is confirmed, use the brief form on the home page and say what you need."],
+      body: [
+        "You can ask us what we hold about you, ask us to correct it, or ask us to delete it. You can also ask us to stop contacting you. Write to us and tell us what you need, and we will reply as soon as we can.",
+      ],
     },
     {
-      heading: "How long we keep it",
-      body: ["Retention periods are still to be set by the owner. This draft does not promise a period."],
+      heading: "Changes to this page",
+      body: ["If we change how we handle your details, we will update this page and the date below."],
     },
   ] as LegalSection[],
 };
 
 export const termsPage = {
   title: "Terms",
-  description: "A plain-language draft of the terms for using this site and starting a project with Faropaso. Pending owner and legal review.",
-  lead: "A short, plain-language draft of how this site and an engagement are intended to work.",
+  description: "The terms for using the Faropaso site and for starting a project with us, in plain words.",
+  lead: "A short, plain explanation of how this site and a project with us work.",
   sections: [
     {
       heading: "This site",
-      body: ["The information on this site describes our services in general terms. It is not an offer or a quote. Any project is agreed in writing after we review your scope."],
+      body: [
+        "The information on this site describes our services in general terms. It is not an offer or a quote. Any project is agreed in writing after we review what you need.",
+        "Examples and sample projects shown here are for illustration. They are not client work unless we say so.",
+      ],
     },
     {
       heading: "Starting a project",
       body: [
-        "After you send a brief we review the scope and reply with the next step. Scope, price, timing, deliverables and acceptance criteria are agreed in writing before work starts.",
+        "After you send a brief we review it and reply with the next step. Scope, price, timing, what you will receive and how it is approved are agreed in writing before any work starts.",
         "Timings on this site are typical estimates, not guarantees.",
       ],
     },
     {
       heading: "What you provide",
-      body: ["You are responsible for the design, copy and access you supply and for having the right to use them. Delays in supplying inputs move the schedule."],
+      body: [
+        "You are responsible for the designs, words, images and access you give us, and for having the right to use them. If something arrives late, the schedule moves with it.",
+      ],
     },
     {
       heading: "Feedback and changes",
-      body: ["Work includes one consolidated round of revisions from one named reviewer, unless agreed otherwise in writing. Further changes and anything outside the agreed scope are quoted separately."],
+      body: [
+        "A project includes one combined round of changes from one named person on your side, unless we agree something different in writing. Further changes, and anything outside the agreed scope, are quoted separately.",
+      ],
     },
     {
       heading: "Handover and ownership",
-      body: ["Handover includes source, access and a recording. The exact terms on ownership, attribution and white-label use will be set out in the written agreement for each project."],
+      body: [
+        "When the project is finished and paid for, we hand over the files, the access and a short recording that shows how everything works. Ownership, credit and white-label use are set out in the written agreement for each project.",
+      ],
     },
     {
-      heading: "Payment, liability and governing law",
-      body: ["Payment terms, limits of liability and governing law are not set in this draft. They will be added after owner and legal review."],
+      heading: "Payment",
+      body: [
+        "How much you pay, and when, is set out in your written agreement. Work outside the agreed scope is quoted before it starts.",
+      ],
+    },
+    {
+      heading: "Our responsibility",
+      body: [
+        "We take care with every project and fix problems that come from our work. We cannot be responsible for problems caused by material or access you supply, by third-party services, or by changes made after handover. Any limit on our liability is set out in your written agreement.",
+      ],
+    },
+    {
+      heading: "Governing law",
+      body: [
+        "Your written agreement names the law that applies and where any dispute would be heard. If it does not, the law of the place where Faropaso is registered applies.",
+      ],
+    },
+    {
+      heading: "Changes to these terms",
+      body: ["We may update these terms from time to time. The date below shows the latest version. A signed project agreement is not changed by an update to this page."],
     },
   ] as LegalSection[],
 };
-
 export const errorPages = {
   notFound: {
     title: "Page not found",

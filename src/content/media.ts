@@ -38,6 +38,11 @@ export function unsplash(key: string, id: string, alt: string, width = 1600, hei
   };
 }
 
+/** Owner-supplied homepage image in public/home (WebP). Approved, so it is shown as is. */
+function local(key: string, file: string, alt: string, width: number, height: number): MediaItem {
+  return { key, src: `/home/${file}.webp`, width, height, alt, permission: "approved", placeholder: false };
+}
+
 /**
  * Temporary stock photography (atmosphere only, never presented as client work or as the team).
  * To swap: replace an entry with an owner-supplied local file and permission "approved".
@@ -64,28 +69,28 @@ export function isDisplayable(m: MediaItem | undefined): m is MediaItem {
 
 /* ---- Home page (Onda design) stock photography. Same rules as above: atmosphere only, swap for owner media later. ---- */
 export const homeStock = {
-  hero: unsplash("home-hero", "1754738381783-f9a2847bfef2", "Purple abstract 3D shape", 940, 940),
+  hero: local("home-hero", "hero", "A violet beacon of light rings seen through a lens", 1254, 1254),
   cases: [
-    unsplash("home-case-1", "1620802090791-fd9420668913", "A rider on an electric bike on a seaside promenade under a wide blue sky", 1140, 713),
-    unsplash("home-case-2", "1713371690087-baafaf440240", "A smiling woman in an orange sweater against a lilac wall", 1140, 713),
-    unsplash("home-case-3", "1587241321921-91a834d6d191", "A baker in front of warmly lit wooden shelves of bread", 1140, 713),
-    unsplash("home-case-4", "1544213456-bc37cb97df74", "Visitors walking among white statues in a gallery with blue walls", 1140, 713),
-    unsplash("home-case-5", "1614149162883-504ce4d13909", "Black wireless headphones lit in red and blue", 1360, 850),
+    local("home-case-1", "work-1", "Tidemark guides page: a guide called Plan your week beside blue glass blocks", 1600, 1000),
+    local("home-case-2", "work-2", "Portflow landing page: freight in focus, with an orange container above a ship", 1600, 1000),
+    local("home-case-3", "work-3", "Atco Studio page on a tablet: light and form in a warm stone archway", 1600, 1000),
+    local("home-case-4", "work-4", "Night Mile website: a race-day card and a runner in a yellow vest", 1600, 1000),
+    local("home-case-5", "work-5", "Voxline phone launch page: speech to text with a waitlist button", 1600, 1000),
   ],
   partners: [
-    unsplash("home-partner-1", "1594386245199-289c2fe0bd0a", "A sunset sky and a wing seen through an airplane window", 1460, 1826),
-    unsplash("home-partner-2", "1532713107108-dfb5d8d2fc42", "A barista pouring milk into a latte", 1460, 1826),
-    unsplash("home-partner-3", "1658296777645-0f389d06867c", "A hiker with a backpack standing on a rock above green mountains", 1460, 1826),
-    unsplash("home-partner-4", "1558324190-c940eb141401", "Rows of arcade machines glowing with neon light", 1460, 1826),
-    unsplash("home-partner-5", "1641675301559-468f9f4ca037", "A cyclist riding past a red-brick city hall under a blue sky", 1460, 1826),
-    unsplash("home-partner-6", "1761234852163-23f2ededd04e", "A nurse comforting a young child on a sofa", 1460, 1826),
+    local("home-partner-1", "bring-1", "A hand pinning blue architectural contact sheets to a wall", 1460, 1826),
+    local("home-partner-2", "bring-2", "Violet letterpress type seen close up", 1460, 1826),
+    local("home-partner-3", "bring-3", "A person checking a blue arch print with a pencil", 1460, 1826),
+    local("home-partner-4", "bring-4", "A red flip calendar showing the number 24", 1460, 1826),
+    local("home-partner-5", "bring-5", "A silver security key lit by a blue light", 1460, 1826),
+    local("home-partner-6", "bring-6", "Hands holding a violet envelope with an archway proof", 1460, 1826),
   ],
   services: [
-    unsplash("home-service-1", "1617825295690-28ae56c56135", "Pink and green printed boxes stacked together", 1440, 1080),
-    unsplash("home-service-2", "1601972599720-36938d4ecd31", "A hand holding a phone that shows a food ordering app", 1440, 1080),
-    unsplash("home-service-3", "1720175646447-e37d994007fc", "A large advertisement on the side of a city building", 1440, 1080),
-    unsplash("home-service-4", "1512758017271-d7b84c2113f1", "A wall of printed sticky notes from a research workshop", 1440, 1080),
-    unsplash("home-service-5", "1769675353367-e581059c7c43", "Violet light trails curving across a dark background", 1440, 1080),
+    local("home-service-1", "service-1", "A runner in a chartreuse vest sprinting on a burgundy track", 1440, 1080),
+    local("home-service-2", "service-2", "An orange shipping container above stacks of teal containers", 1440, 1080),
+    local("home-service-3", "service-3", "Nested arches in warm stone with soft light", 1440, 1080),
+    local("home-service-4", "service-4", "Cobalt glass blocks beside an amber bridge", 1440, 1080),
+    local("home-service-5", "service-5", "A presenter in headphones at a coral studio microphone", 1440, 1080),
   ],
   studio: [
     unsplash("home-studio-1", "1787647559705-d2ad3322020e", "A team working together around a desk in a colourful studio", 900, 600),
@@ -106,15 +111,15 @@ export const homeStock = {
    * They are stand-ins for future project screens, never presented as client work.
    */
   closing: [
-    unsplash("home-closing-1", "1617825295690-28ae56c56135", "Pink and green printed boxes stacked together", 640, 480),
-    unsplash("home-closing-2", "1558324190-c940eb141401", "Rows of arcade machines glowing with neon light", 480, 600),
-    unsplash("home-closing-3", "1614149162883-504ce4d13909", "Black wireless headphones lit in red and blue", 640, 480),
-    unsplash("home-closing-4", "1769675353367-e581059c7c43", "Violet light trails curving across a dark background", 640, 480),
-    unsplash("home-closing-5", "1658296777645-0f389d06867c", "A hiker with a backpack standing on a rock above green mountains", 480, 600),
-    unsplash("home-closing-6", "1713371690087-baafaf440240", "A smiling woman in an orange sweater against a lilac wall", 640, 480),
-    unsplash("home-closing-7", "1544213456-bc37cb97df74", "Visitors walking among white statues in a gallery with blue walls", 480, 600),
-    unsplash("home-closing-8", "1601972599720-36938d4ecd31", "A hand holding a phone that shows a food ordering app", 640, 480),
-    unsplash("home-closing-9", "1587241321921-91a834d6d191", "A baker in front of warmly lit wooden shelves of bread", 640, 480),
+    local("home-closing-1", "work-1", "Tidemark guides page", 640, 480),
+    local("home-closing-2", "bring-4", "A red flip calendar showing the number 24", 480, 600),
+    local("home-closing-3", "work-2", "Portflow landing page", 640, 480),
+    local("home-closing-4", "work-4", "Night Mile website", 640, 480),
+    local("home-closing-5", "bring-5", "A silver security key lit by a blue light", 480, 600),
+    local("home-closing-6", "work-3", "Atco Studio page on a tablet", 640, 480),
+    local("home-closing-7", "bring-6", "Hands holding a violet envelope with an archway proof", 480, 600),
+    local("home-closing-8", "service-4", "Cobalt glass blocks beside an amber bridge", 640, 480),
+    local("home-closing-9", "service-1", "A runner in a chartreuse vest sprinting on a burgundy track", 640, 480),
   ],
 
   /** Stand-in portraits for the testimonials layout preview only. Real quotes use the client's own approved photo, or none. */
