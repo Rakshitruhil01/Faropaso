@@ -1,33 +1,70 @@
 import { homeContent as c } from "@/content/home";
 import { homeStock } from "@/content/media";
-import { Dot, Stock, vars } from "./parts";
+import { projects } from "@/content/projects";
+import type { MediaItem } from "@/content/types";
+import { ArrowLink, ArrowOut, Dot, Stock, vars } from "./parts";
 
 /**
  * The counts below are fixed by the Onda CSS: 5 work cards, 6 wheel cards, 5 service cards, 4 process steps
  * (data-8b-fixed). Keep the content arrays in step with them.
  */
 
+/** A card photo cropped at card size: the registered 1920px stock URL is requested at 1200px instead. */
+function cardPhoto(item: MediaItem): MediaItem {
+  return { ...item, src: item.src.replace(/w=\d+&h=\d+/, "w=1200&h=750"), width: 1200, height: 750 };
+}
+
+/**
+ * Selected work: one card per concept project, each a single link (the call-to-action label is the link and its
+ * ::after covers the card). Tidemark has its own sample route; the rest come from content/projects.ts so name,
+ * industry, services and photo never drift from the /projects pages. Nothing here is client work.
+ */
 export function OndaWork() {
   const { work } = c;
+  const cards = work.cards.map((card, i) => {
+    const project = card.project ? projects.find((p) => p.slug === card.project) : undefined;
+    if (card.project && !project) return null;
+    return {
+      ...card,
+      name: project?.name ?? card.name ?? "",
+      category: project?.industry ?? card.category ?? "",
+      services: project?.services ?? card.services ?? [],
+      href: project ? `/projects/${project.slug}` : card.href ?? "/projects",
+      photo: project ? cardPhoto(project.images.hero) : homeStock.cases[i],
+    };
+  }).filter((card) => card !== null);
+
   return (
     <section id="work" data-8b-section="work" aria-labelledby="work-title">
       <div className="work__plate" aria-hidden="true" />
       <div className="work__stage">
         <div className="work__head">
           <h2 className="m-text-3" id="work-title">{work.title}<Dot /></h2>
-          <p className="m-text-5 work__lead">{work.lead}</p>
+          <div className="work__aside">
+            <p className="m-text-5 work__lead">{work.lead}</p>
+            <ArrowLink className="m-link work__all" href={work.all.href} label={work.all.label} out />
+          </div>
         </div>
         <div className="work__window">
-          <ul className="work__track" data-8b-items=":scope > .case" data-8b-fixed="5">
-            {work.cards.map((card, i) => (
+          <ul className="work__track" data-8b-items=":scope > .case" data-8b-fixed={cards.length}>
+            {cards.map((card) => (
               <li className="case" key={card.name}>
                 <div className="case__media">
-                  <Stock item={homeStock.cases[i]} className="case__img" width={1600} height={1000} />
+                  <Stock item={card.photo} className="case__img" width={card.photo.width} height={card.photo.height} />
                 </div>
                 <span className="m-badge case__tag">{card.tag}</span>
                 <div className="case__text">
+                  <p className="m-text-6 case__category">{card.category}</p>
                   <h3 className="m-text-4 case__name">{card.name}</h3>
-                  <p className="m-text-5 case__line">{card.line}</p>
+                  <p className="m-text-5 case__line">{card.challenge}</p>
+                  <p className="m-text-6 case__role">{card.role}</p>
+                  <ul className="case__services" aria-label="Services">
+                    {card.services.map((s) => <li className="m-badge" key={s}>{s}</li>)}
+                  </ul>
+                  <a className="case__cta" href={card.href} aria-label={`${card.cta}: ${card.name}`}>
+                    <span>{card.cta}</span>
+                    <ArrowOut />
+                  </a>
                 </div>
               </li>
             ))}
@@ -37,7 +74,6 @@ export function OndaWork() {
     </section>
   );
 }
-
 /** Six cards on a wheel that turns with scroll. Here: what the client brings, and what they get. */
 export function OndaBring() {
   const { bring } = c;

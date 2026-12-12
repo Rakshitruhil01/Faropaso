@@ -28,13 +28,8 @@ export function OndaNav({ offHome = false, current }: { offHome?: boolean; curre
         </ul>
       </nav>
       <a className="nav__cta" href={c.navCta.href}>
-        <span className="nav__cta-label">{c.navContact}</span>
-        <span className="nav__cta-pen" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
-            <path d="m15 5 4 4" />
-          </svg>
-        </span>
+        <span className="nav__cta-label">{c.navCta.label}</span>
+        <svg className="nav__cta-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" /></svg>
       </a>
       <button className="m-btn-2 nav__menu" type="button" aria-expanded="false" aria-controls="menu">
         <span className="m-btn__label">Menu</span>

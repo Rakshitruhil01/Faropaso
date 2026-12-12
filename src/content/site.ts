@@ -21,22 +21,24 @@ export const site = {
     emailApproved: false,
   },
   cta: {
-    label: "Start your launch",
+    label: "Start a Project",
     href: "/talk",
   },
   secondaryCta: {
-    label: "See it in action",
-    href: "/work-we-do/tidemark-sample-landing-page#preview",
+    label: "View Our Work",
+    href: "/projects",
   },
   nav: [
-    { label: "Work", href: "/work-we-do" },
-    { label: "Services", href: "/services" },
+    { label: "Our Work", href: "/projects" },
+    { label: "Services", href: "/#capabilities" },
+    { label: "Process", href: "/#method" },
+    { label: "About", href: "/#studio" },
   ] as NavLink[],
   hero: {
-    title: "Landing pages that launch fast and convert.",
+    title: "We design & build SaaS websites.",
     support:
-      "We help founders launch their product site and design teams turn approved Figma files into responsive websites.",
+      "Landing pages and product websites for SaaS founders. Figma-to-code development for design agencies.",
   },
   description:
-    "Faropaso designs and builds high-converting landing pages and launch websites, from an approved Figma file or a launch brief.",
+    "FAROPASO designs and builds SaaS websites: landing pages and product websites for founders, and Figma-to-code development for design agencies.",
 };

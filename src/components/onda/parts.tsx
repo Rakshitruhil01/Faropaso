@@ -19,12 +19,52 @@ export function Arrow({ className = "m-link__arrow" }: { className?: string }) {
   );
 }
 
-/** Text link with the template's trailing arrow. */
-export function ArrowLink({ href, label, className = "m-link" }: { href: string; label: string; className?: string }) {
+/** Up-and-right arrow for links that lead to a different page or section of work. Hover nudges it along its own axis. */
+export function ArrowOut({ className = "m-link__arrow m-link__arrow--out" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M4 12 12 4M5.5 4H12v6.5" />
+    </svg>
+  );
+}
+
+function BtnArrow() {
+  return (
+    <svg className="btn-arrow" viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M4 12 12 4M5.5 4H12v6.5" />
+    </svg>
+  );
+}
+
+/**
+ * The one primary call to action: solid violet, 54px tall, arrow that nudges on hover. One per group of actions.
+ * Styles: `.m-btn--cta` in onda-local/chrome.css.
+ */
+export function PrimaryCta({ href, label, className = "" }: { href: string; label: string; className?: string }) {
+  return (
+    <a className={`m-btn m-btn--cta${className ? ` ${className}` : ""}`} href={href}>
+      <span className="m-btn__label">{label}</span>
+      <BtnArrow />
+    </a>
+  );
+}
+
+/** Secondary action beside a PrimaryCta: outlined, same height, lower emphasis. */
+export function GhostCta({ href, label, className = "" }: { href: string; label: string; className?: string }) {
+  return (
+    <a className={`m-btn-ghost${className ? ` ${className}` : ""}`} href={href}>
+      <span>{label}</span>
+      <BtnArrow />
+    </a>
+  );
+}
+
+/** Text link with the template's trailing arrow. `out` swaps in the up-right arrow used for portfolio links. */
+export function ArrowLink({ href, label, className = "m-link", out = false }: { href: string; label: string; className?: string; out?: boolean }) {
   return (
     <a className={className} href={href}>
       <span className="m-link__label">{label}</span>
-      <Arrow />
+      {out ? <ArrowOut /> : <Arrow />}
     </a>
   );
 }

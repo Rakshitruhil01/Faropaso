@@ -90,10 +90,10 @@ export const projectServices = [
 ] as const;
 
 export const projectsPage = {
-  title: "Projects",
+  title: "Our Work",
   lead: "A look at how we take a launch from first idea to live website: the problem, the choices we made, how we built it and how we handed it over. Every project follows the same path, so you can see how yours would go.",
-  note: "Sample projects with stand-in photos. Real client work is added once the client approves it.",
-  caseCta: { title: "Want to talk about your product with our team?", button: "Start your brief" },
+  note: "Concept projects: original FAROPASO work for invented brands, shown with stand-in photos. Real client work is added once the client approves it.",
+  caseCta: { title: "Want to talk about your product with our team?", button: "Start a Project" },
   otherCases: "Other projects",
   stripLabel: "More from our projects",
 } as const;

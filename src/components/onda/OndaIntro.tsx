@@ -1,43 +1,42 @@
 import { homeContent as c } from "@/content/home";
 import { homeStock } from "@/content/media";
-import { ArrowLink, Dot, Stock, vars } from "./parts";
+import { ArrowLink, Dot, GhostCta, PrimaryCta, Stock } from "./parts";
 import { OndaHeroFx } from "./OndaHeroFx";
 
-/** First screen: a one-word greeting whose full stop is a round photo that travels down the page. */
+/**
+ * First screen: who we are, what we do and how to start, with the violet lens artwork beside it. The greeting is
+ * the eyebrow; the one h1 carries the proposition. The artwork's photo is the sphere that travels down the page
+ * and becomes the full stop of "convert." in the next section (see scene-hero.css and the hero scene in onda.js).
+ */
 export function OndaHero() {
   const { hero } = c;
   return (
     <section id="hero" data-8b-section="hero" aria-labelledby="hero-title">
       <OndaHeroFx />
       <div className="hero__intro">
-        <p className="m-text-5 hero__lead">{hero.lead}</p>
+        <p className="hero__eyebrow"><span className="hero__eyebrow-dot" aria-hidden="true" />{hero.eyebrow}</p>
+        <h1 className="hero__title" id="hero-title">
+          <span className="hero__line">{hero.lines[0]}</span>
+          <span className="hero__line">{hero.lines[1]}<Dot /></span>
+        </h1>
+        <p className="hero__lead">{hero.lead}</p>
         <div className="hero__actions">
-          <a className="m-btn hero__cta" href={c.navCta.href}>
-            <span className="m-btn__label">{c.navCta.label}</span>
-          </a>
-          <ArrowLink className="m-link hero__link" href={hero.link.href} label={hero.link.label} />
+          <PrimaryCta className="hero__cta" href={c.navCta.href} label={c.navCta.label} />
+          <GhostCta className="hero__link" href={hero.link.href} label={hero.link.label} />
         </div>
       </div>
-      <h1 className="m-text-2 hero__title" id="hero-title" style={vars({ "--len": hero.word.length })}>
-        <span className="hero__word">
-          <span className="hero__mask">
-            <span className="hero__glyphs">{hero.word}</span>
-          </span>
-        </span>
-        <span className="hero__period" aria-hidden="true">
-          <span className="hero__stage">
-            <span className="hero__orbit"><span className="hero__moon" /></span>
-            <span className="hero__aperture">
-              <span className="hero__clip">
-                <Stock item={homeStock.hero} className="hero__img" eager width={1200} height={1200} />
-                <span className="hero__tint" />
-              </span>
-              <span className="hero__ping" />
+      <div className="hero__art" role="img" aria-label={hero.artLabel}>
+        <span className="hero__stage">
+          <span className="hero__orbit"><span className="hero__moon" /></span>
+          <span className="hero__aperture">
+            <span className="hero__clip">
+              <Stock item={homeStock.hero} className="hero__img" eager width={1200} height={1200} />
+              <span className="hero__tint" />
             </span>
+            <span className="hero__ping" />
           </span>
         </span>
-        <span className="sr-only">. {hero.seo}</span>
-      </h1>
+      </div>
       <a className="hero__cue" href="#statement">
         <span>{hero.cue}</span>
         <span className="hero__cue-line" aria-hidden="true" />
@@ -45,7 +44,6 @@ export function OndaHero() {
     </section>
   );
 }
-
 /** Two-line statement, a lead paragraph and an index of links into the page. */
 export function OndaStatement() {
   const { statement: s } = c;

@@ -34,7 +34,7 @@ export default function ProjectsLayout({ children }: { children: React.ReactNode
       </head>
       <body className="m-text">
         {children}
-        <Script src="/onda/onda.js?v=3" strategy="afterInteractive" />
+        <Script src="/onda/onda.js?v=4" strategy="afterInteractive" />
       </body>
     </html>
   );

@@ -6,6 +6,7 @@
   const close = menu.querySelector('.menu__close');
   const setOpen = open => {
     menu.hidden = !open;
+    document.documentElement.classList.toggle('menu-open', open);
     toggle.setAttribute('aria-expanded', String(open));
     if (open) { window.motionKit?.wheel?.stop(); close.focus(); } else { window.motionKit?.wheel?.start(); toggle.focus(); }
   };
@@ -19,7 +20,9 @@
     if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
     else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
   });
-  menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { menu.hidden = true; toggle.setAttribute('aria-expanded', 'false'); window.motionKit?.wheel?.start(); }));
+  menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { menu.hidden = true; document.documentElement.classList.remove('menu-open'); toggle.setAttribute('aria-expanded', 'false'); window.motionKit?.wheel?.start(); }));
+  // Resizing up to the desktop bar while the overlay is open would leave the page locked behind a hidden menu.
+  matchMedia('(min-width: 900px)').addEventListener('change', event => { if (event.matches && !menu.hidden) { menu.hidden = true; document.documentElement.classList.remove('menu-open'); toggle.setAttribute('aria-expanded', 'false'); window.motionKit?.wheel?.start(); } });
 })();
 
 // section-script:hero

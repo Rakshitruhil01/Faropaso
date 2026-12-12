@@ -28,7 +28,7 @@ export default function HomeLayout({ children }: { children: React.ReactNode }) 
       <body className="m-text">
         {children}
         {/* Runs after hydration so it never races React; the v= suffix busts the cache when the file changes. */}
-        <Script src="/onda/onda.js?v=3" strategy="afterInteractive" />
+        <Script src="/onda/onda.js?v=4" strategy="afterInteractive" />
       </body>
     </html>
   );

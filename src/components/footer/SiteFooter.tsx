@@ -1,5 +1,6 @@
 import { site } from "@/content/site";
-import { footerColumns, footerContact, footerLegal } from "@/content/footer";
+import { footerColumns, footerLegal } from "@/content/footer";
+import { contactConfig } from "@/content/contact";
 import { LogoMark } from "@/components/onda/LogoMark";
 
 /**
@@ -20,13 +21,16 @@ export function SiteFooter() {
           <div className="ft__lead">
             <h2 className="ft__title"><a href={site.cta.href}>Let’s talk</a></h2>
             <ul className="ft__contact">
-              <li><a href={`mailto:${footerContact.email}`}>{footerContact.email}</a></li>
-              <li><a href={footerContact.phone.href}>{footerContact.phone.label}</a></li>
-              <li>
-                <address className="ft__address">
-                  {footerContact.address.map((line) => <span key={line}>{line}</span>)}
-                </address>
-              </li>
+              <li><a href={`mailto:${contactConfig.email}`}>{contactConfig.email}</a></li>
+              {contactConfig.phone ? <li><a href={contactConfig.phone.href}>{contactConfig.phone.label}</a></li> : null}
+              {contactConfig.whatsapp ? <li><a href={contactConfig.whatsapp}>WhatsApp</a></li> : null}
+              {contactConfig.address ? (
+                <li>
+                  <address className="ft__address">
+                    {contactConfig.address.map((line) => <span key={line}>{line}</span>)}
+                  </address>
+                </li>
+              ) : null}
             </ul>
           </div>
 

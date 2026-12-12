@@ -15,7 +15,7 @@ export default function GlobalError({ reset }: { error: Error & { digest?: strin
               Try again
             </button>
             <a href="/" style={{ alignSelf: "center", color: "inherit" }}>Back to home</a>
-            <a href="/talk" style={{ alignSelf: "center", color: "inherit" }}>Start your brief</a>
+            <a href="/talk" style={{ alignSelf: "center", color: "inherit" }}>Start a Project</a>
           </p>
         </main>
       </body>

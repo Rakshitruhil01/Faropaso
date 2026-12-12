@@ -7,4 +7,31 @@
 @layer base {
   html { scrollbar-width: none; -ms-overflow-style: none; }
   html::-webkit-scrollbar { display: none; width: 0; height: 0; }
+  /* Set by the menu script while the phone menu is open, so the page behind it cannot scroll. */
+  html.menu-open { overflow: hidden; }
+}
+
+/*
+ * Calls to action. One primary (`.m-btn--cta`, solid violet) and one secondary (`.m-btn-ghost`, outlined) share
+ * a height, a radius and an arrow that nudges along its own diagonal on hover. Only colour and transform
+ * change, so nothing shifts layout. The generated dot-and-fill hover of `.m-btn` is switched off for the primary
+ * because the arrow replaces it.
+ */
+@layer atoms {
+  .m-btn.m-btn--cta, .m-btn-ghost { gap: 12px; min-height: 54px; padding: 0 26px 0 28px; font-family: var(--font-2); font-size: 16px; font-weight: 600; line-height: 1; letter-spacing: -0.01em; text-decoration: none; }
+  .m-btn.m-btn--cta { color: #fff; background: var(--color-3); transition: background-color .2s ease, box-shadow .2s ease; }
+  .m-btn.m-btn--cta::before, .m-btn.m-btn--cta::after { display: none; }
+  .m-btn-ghost { position: relative; display: inline-flex; align-items: center; justify-content: center; border: 1px solid color-mix(in srgb, currentColor 32%, transparent); border-radius: var(--radius-2); color: inherit; background: transparent; cursor: pointer; transition: border-color .2s ease, background-color .2s ease; }
+  .btn-arrow { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .22s ease; }
+  .m-btn--cta:focus-visible, .m-btn-ghost:focus-visible { outline: 3px solid color-mix(in srgb, var(--color-3) 55%, white); outline-offset: 3px; }
+  @media (hover: hover) {
+    .m-btn.m-btn--cta:hover { background: color-mix(in srgb, var(--color-3) 82%, white); }
+    .m-btn-ghost:hover { border-color: color-mix(in srgb, currentColor 70%, transparent); background: color-mix(in srgb, currentColor 8%, transparent); }
+    .m-btn--cta:hover .btn-arrow, .m-btn-ghost:hover .btn-arrow { transform: translate(2px, -2px); }
+    .m-link:hover .m-link__arrow.m-link__arrow--out { transform: translate(3px, -3px); }
+  }
+  .m-link:focus-visible, .m-link-2:focus-visible { outline: 3px solid color-mix(in srgb, var(--color-3) 55%, white); outline-offset: 4px; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) {
+    .m-btn--cta, .m-btn-ghost, .btn-arrow { transition: none; }
+  }
 }

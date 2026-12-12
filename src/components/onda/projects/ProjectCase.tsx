@@ -9,7 +9,7 @@ import { ProjectImage } from "./ProjectImage";
 import { ProjectMark } from "./ProjectMark";
 import { ProjectStrip } from "./ProjectStrip";
 import { ProjectsShell } from "./ProjectsShell";
-import { vars } from "../parts";
+import { PrimaryCta, vars } from "../parts";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -180,9 +180,7 @@ export function ProjectCase({ project }: { project: Project }) {
               <ProjectImage item={avatarTwo} className="pj-cta__face" />
             </span>
             <p className="pj-cta__title">{projectsPage.caseCta.title}</p>
-            <a className="m-btn" href={site.cta.href}>
-              <span className="m-btn__label">{projectsPage.caseCta.button}</span>
-            </a>
+            <PrimaryCta href={site.cta.href} label={projectsPage.caseCta.button} />
           </aside>
         </div>
       </section>

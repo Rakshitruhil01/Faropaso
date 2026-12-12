@@ -7,7 +7,7 @@ const ARROW = "M2.5 8h10.5M8.5 3.5 13 8l-4.5 4.5";
 /**
  * One project card: photo, the brand line, the headline and the services. The whole card is one link.
  * `compact` is the "Other projects" row on a case page: just the photo, brand line and headline, with nothing
- * laid over the photo. The full card adds a number, a Sample label and an arrow on the photo.
+ * laid over the photo. The full card adds a number, a Concept Project label and an arrow on the photo.
  */
 export function ProjectCard({ project, index, compact = false, eager = false }: { project: Project; index: number; compact?: boolean; eager?: boolean }) {
   return (
@@ -18,7 +18,7 @@ export function ProjectCard({ project, index, compact = false, eager = false }: 
           {compact ? null : (
             <>
               <span className="pj-card__index m-text-6" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-              {project.sample ? <span className="m-badge pj-card__badge">Sample</span> : null}
+              {project.sample ? <span className="m-badge pj-card__badge">Concept Project</span> : null}
               <span className="pj-card__go" aria-hidden="true">
                 <svg viewBox="0 0 16 16"><path d={ARROW} /></svg>
                 <svg viewBox="0 0 16 16"><path d={ARROW} /></svg>

@@ -7,6 +7,7 @@
   { "name": "scene:footer", "file": "scene-footer.css" },
   { "name": "section:contact", "file": "section-contact.css" },
   { "name": "scene:contact", "file": "scene-contact.css" },
+  { "name": "section:work-cards", "file": "section-work-cards.css", "after": "section:work" },
   { "name": "section:hero", "file": "section-hero.css" },
   { "name": "scene:hero", "file": "scene-hero.css" },
   { "name": "section:method", "file": "section-method.css" },

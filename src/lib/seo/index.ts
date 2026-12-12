@@ -35,7 +35,7 @@ export const robotsMeta: Metadata["robots"] = isProduction ? undefined : { index
  */
 export { ogConfig } from "./og-config";
 
-export const siteTitle = `${site.brand.name} | Landing pages and launch websites`;
+export const siteTitle = `${site.brand.name} | SaaS website design and development`;
 
 /** Metadata for the root layout. */
 export function baseMetadata(): Metadata {

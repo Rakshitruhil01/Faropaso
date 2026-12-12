@@ -1,4 +1,4 @@
-import { footerContact } from "../footer";
+import { contactConfig } from "../contact";
 
 /**
  * Copy for the extra pages (task 017). Everything here is drawn from Faropaso-Cursor-Brief.md.
@@ -88,7 +88,7 @@ export const faqPage = {
 };
 
 export const engagementPage = {
-  title: "How engagements work",
+  title: "Scope & Timeline",
   description:
     "What you supply, who reviews, the single consolidated revision round and what you receive at handover when you work with Faropaso.",
   lead: "Everything a producer or founder needs to know before writing: what we ask for, how feedback works and what you get at the end.",
@@ -141,7 +141,7 @@ export const engagementPage = {
 
 export const legalCommon = {
   updated: "Last updated 11 December 2026.",
-  contact: `Questions about this page: write to ${footerContact.email}.`,
+  contact: `Questions about this page: write to ${contactConfig.email}.`,
 };
 
 export interface LegalSection {
@@ -280,7 +280,7 @@ export const errorPages = {
     retry: "Try again",
   },
   home: "Back to home",
-  brief: "Start your brief",
+  brief: "Start a Project",
 };
 
 export const pageCta = {

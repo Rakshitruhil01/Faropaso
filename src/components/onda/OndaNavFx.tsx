@@ -54,7 +54,32 @@ export function OndaNavFx() {
     update();
     addEventListener("scroll", queue, { passive: true });
     addEventListener("resize", queue);
+
+    // Arriving with a hash (/#capabilities from another page): the browser scrolls before the pinned scenes have
+    // been measured, and they then grow the page, so the hash lands several sections early. Once the motion script
+    // reports ready, scroll to the section again, unless the reader has already started scrolling.
+    const hash = decodeURIComponent(location.hash.slice(1));
+    let realign = 0;
+    let settled = false;
+    const stop = () => { settled = true; };
+    if (hash) {
+      for (const type of ["wheel", "touchstart", "keydown"] as const) addEventListener(type, stop, { once: true, passive: true });
+      let tries = 0;
+      const wait = () => {
+        const ready = (window as unknown as { motionReady?: Promise<void> }).motionReady;
+        if (!ready && ++tries < 40) { realign = window.setTimeout(wait, 100); return; }
+        void (ready ?? Promise.resolve()).then(() => {
+          realign = window.setTimeout(() => {
+            if (!settled) document.getElementById(hash)?.scrollIntoView({ behavior: "instant", block: "start" });
+          }, 150);
+        });
+      };
+      wait();
+    }
+
     return () => {
+      clearTimeout(realign);
+      for (const type of ["wheel", "touchstart", "keydown"] as const) removeEventListener(type, stop);
       removeEventListener("scroll", queue);
       removeEventListener("resize", queue);
       cancelAnimationFrame(frame);

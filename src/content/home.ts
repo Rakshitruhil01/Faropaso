@@ -7,55 +7,110 @@ import { site } from "./site";
  */
 export interface Link { label: string; href: string }
 
+/** A Selected work card. With `project`, name, category, services and href come from content/projects.ts. */
+export interface WorkCard {
+  project: string | null;
+  tag: string;
+  name?: string;
+  category?: string;
+  challenge: string;
+  role: string;
+  services?: string[];
+  href?: string;
+  cta: string;
+}
+
 /** The brief lives on its own page; every "start" call to action on the home page goes straight there. */
 const TALK = site.cta.href;
 
 export const homeContent = {
+  /**
+   * The four primary links, in order. Home-page anchors are written as "#id"; every other page points them back
+   * at the home page (see home-href.ts). "Engagement" is not here: it is reached as "Scope & Timeline" from the
+   * footer and from the page index in the statement section.
+   */
   nav: [
-    { label: "Work", href: "#work" },
-    { label: "Projects", href: "/projects" },
+    { label: "Our Work", href: "/projects" },
     { label: "Services", href: "#capabilities" },
     { label: "Process", href: "#method" },
-    { label: "Team", href: "#studio" },
-    { label: "Engagement", href: "#journal" },
+    { label: "About", href: "#studio" },
   ] as Link[],
   navCta: { label: site.cta.label, href: TALK } as Link,
-  /** Top-right of the home bar only. The hero keeps navCta ("Start your launch"). */
-  navContact: "Contact us",
-  menuFoot: "Landing page and web build studio",
+  menuFoot: "SaaS websites, designed and built",
 
   hero: {
-    word: "Hello",
-    lead: `We’re ${site.brand.name}, a landing page and web build studio. ${site.hero.support}`,
+    eyebrow: `Hello, we’re ${site.brand.name.toUpperCase()}.`,
+    /** One h1, set on two lines. */
+    lines: ["We design & build", "SaaS websites"] as [string, string],
+    lead: site.hero.support,
     link: site.secondaryCta as Link,
-    /** Visually hidden, read after "Hello" so the h1 says what the studio does (search engines, screen readers). */
-    seo: `${site.brand.name}: landing pages that launch fast and convert`,
     cue: "Scroll",
+    artLabel: "A violet beacon of light seen through a lens",
   },
 
   statement: {
     lines: ["Landing pages that", "launch fast and\u00a0convert"] as [string, string],
     lead: "We build two things: focused SaaS landing pages and connected product marketing websites. One audience, one launch, one main action. A typical landing page ships in about five working days after your inputs arrive. Dashboards, MVPs and mobile apps are not what we do.",
     index: [
-      { label: "See it in action", href: "#work" },
+      { label: "Selected work", href: "#work" },
       { label: "What we build", href: "#capabilities" },
       { label: "How a project runs", href: "#method" },
       { label: "The team", href: "#studio" },
-      { label: "How engagements work", href: "#journal" },
+      { label: "Scope & Timeline", href: "#journal" },
       { label: site.cta.label, href: TALK },
     ] as Link[],
   },
 
   work: {
     title: "Selected work",
-    lead: "One sample build, reviewed the way we would review yours: the task, our contribution and the page itself. Real client work joins it once publication is approved.",
+    lead: "Concept projects we designed and built ourselves, with the challenge and our part in each. Real client work joins them once the client approves its publication.",
+    all: { label: "View All Projects", href: "/projects" } as Link,
+    /**
+     * Each card is one project the site can link to. `project` is a slug from content/projects.ts (name, industry,
+     * services and photo come from there); Tidemark has its own sample route. Every card is an original concept,
+     * labelled as one: none of them is client work.
+     */
     cards: [
-      { tag: "Sample build", name: "Tidemark", line: "A planning-tool landing page with one promise, three features and one signup. Invented sample data, not a client project." },
-      { tag: "Next slot", name: "Your launch page", line: "One audience, one launch, one main action, built from an approved design or a clear brief." },
-      { tag: "Next slot", name: "Your marketing website", line: "A connected home, product and supporting pages on reusable templates." },
-      { tag: "Next slot", name: "Your Figma file, built", line: "Approved designs become responsive pages with a staging link and editable source." },
-      { tag: "Next slot", name: "Your campaign page", line: "A page built for the ad or invite that brought the visitor, ending in one action." },
-    ],
+      {
+        project: null,
+        tag: "Independent Concept",
+        name: "Tidemark",
+        category: "Planning tool",
+        challenge: "Explain a planning tool and earn one signup in a single page.",
+        role: "Designed and built by FAROPASO as a sample, with invented data.",
+        services: ["Landing page", "Responsive build"],
+        href: "/work-we-do/tidemark-sample-landing-page#preview",
+        cta: "View Sample Website",
+      },
+      {
+        project: "northwind-pay",
+        tag: "Concept Project",
+        challenge: "Make a payments product easy to understand in one scroll.",
+        role: "Concept brand, website design and development.",
+        cta: "Explore Case Study",
+      },
+      {
+        project: "lumen-health",
+        tag: "Concept Project",
+        challenge: "Give a medicine reminder app a calm, readable look.",
+        role: "Concept brand, website design and development.",
+        cta: "Explore Case Study",
+      },
+      {
+        project: "brightloop-analytics",
+        tag: "Concept Project",
+        challenge: "Turn a pile of pages into one clear company website.",
+        role: "Concept brand, website redesign and development.",
+        cta: "Explore Case Study",
+      },
+      {
+        project: "parcelly-logistics",
+        tag: "Concept Project",
+        challenge: "Build a parcel tracking brand exactly as designed.",
+        role: "Concept brand, website design and development.",
+        cta: "Explore Case Study",
+      },
+    ] as WorkCard[],
   },
 
   bring: {
@@ -104,11 +159,11 @@ export const homeContent = {
       { name: "Front-end engineering", owns: "Figma to code, forms" },
       { name: "Quality and accessibility", owns: "Devices, handover" },
     ],
-    cta: { label: "Start your brief", href: TALK } as Link,
+    cta: { label: site.cta.label, href: TALK } as Link,
   },
 
   engagement: {
-    title: "How engagements work",
+    title: "Scope & Timeline",
     stories: [
       { kind: "Scope", note: "A typical first engagement", title: "One page, six sections, one clear destination", text: "One responsive page with up to six agreed sections, one form to one existing destination, one agreed analytics event, one consolidated round of revisions, deployment and a handover recording." },
       { kind: "Timing", note: "Typical, not guaranteed", title: "About five working days, plus your review", text: "Typically about five working days after all inputs arrive, plus about two business days for your review. We confirm the timing after reviewing your design." },
@@ -132,7 +187,7 @@ export const homeContent = {
     closing: {
       title: "Ready to discuss your project with us?",
       text: "Let’s talk about how we can design, build, and grow a product that puts you in the top 1%",
-      button: { label: "Get in touch", href: TALK } as Link,
+      button: { label: site.cta.label, href: TALK } as Link,
     },
   },
 };
